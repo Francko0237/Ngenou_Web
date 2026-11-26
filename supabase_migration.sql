@@ -25,6 +25,9 @@ CREATE TABLE IF NOT EXISTS public.app_releases (
     title TEXT NOT NULL,                         -- Ex: "Mise à jour majeure : Ngenou Assets"
     notes TEXT NOT NULL,                         -- Description globale / changelog
     apk_url TEXT,                                -- URL de téléchargement du fichier APK
+    apk_url_arm64 TEXT,                          -- URL APK Android 64 bits (ARM64)
+    apk_url_arm32 TEXT,                          -- URL APK Android 32 bits (ARMv7)
+    windows_url TEXT,                            -- URL installateur Windows (.exe / .msix / .zip)
     force_update BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, l'application mobile bloque jusqu'à màj
     is_published BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, visible sur le site et renvoyé à l'app
     published_at TIMESTAMPTZ,                    -- Date effective de publication

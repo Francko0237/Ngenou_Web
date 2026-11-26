@@ -29,12 +29,18 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   final _titleController = TextEditingController();
   final _notesController = TextEditingController();
   final _apkUrlController = TextEditingController();
+  final _apkUrlArm64Controller = TextEditingController();
+  final _apkUrlArm32Controller = TextEditingController();
+  final _windowsUrlController = TextEditingController();
 
   bool _forceUpdate = false;
   bool _isPublished = false;
   bool _isLoading = false;
   bool _isInitialLoading = true;
   bool _isUploadingApk = false;
+  bool _isUploadingArm64 = false;
+  bool _isUploadingArm32 = false;
+  bool _isUploadingWindows = false;
 
   int _highestExistingVersionCode = 0;
   List<ReleaseFeature> _features = [];
@@ -55,6 +61,9 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     _titleController.dispose();
     _notesController.dispose();
     _apkUrlController.dispose();
+    _apkUrlArm64Controller.dispose();
+    _apkUrlArm32Controller.dispose();
+    _windowsUrlController.dispose();
     super.dispose();
   }
 
@@ -77,6 +86,9 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           _titleController.text = release.title;
           _notesController.text = release.notes;
           _apkUrlController.text = release.apkUrl ?? '';
+          _apkUrlArm64Controller.text = release.apkUrlArm64 ?? '';
+          _apkUrlArm32Controller.text = release.apkUrlArm32 ?? '';
+          _windowsUrlController.text = release.windowsUrl ?? '';
           _forceUpdate = release.forceUpdate;
           _isPublished = release.isPublished;
           _features = List.from(release.features);
@@ -102,10 +114,15 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     }
   }
 
-  Future<void> _pickAndUploadApk() async {
+  Future<void> _pickAndUploadBuild({
+    required TextEditingController targetController,
+    required List<String> allowedExtensions,
+    required ValueChanged<bool> setUploading,
+    required bool isWindows,
+  }) async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['apk'],
+      allowedExtensions: allowedExtensions,
       withData: true,
     );
 
@@ -113,24 +130,32 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     final file = result.files.first;
     if (file.bytes == null) return;
 
-    setState(() => _isUploadingApk = true);
+    setState(() => setUploading(true));
 
     try {
       final repo = ref.read(releaseRepositoryProvider);
-      final publicUrl = await repo.uploadApk(
-        bytes: file.bytes!,
-        fileName: file.name,
-      );
+      final publicUrl = isWindows
+          ? await repo.uploadWindowsBuild(
+              bytes: file.bytes!,
+              fileName: file.name,
+            )
+          : await repo.uploadApk(
+              bytes: file.bytes!,
+              fileName: file.name,
+            );
 
       setState(() {
-        _apkUrlController.text = publicUrl;
+        targetController.text = publicUrl;
       });
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content:
-                Text('Fichier APK téléversé avec succès dans le bucket apks !'),
+          SnackBar(
+            content: Text(
+              isWindows
+                  ? 'Installateur Windows téléversé avec succès !'
+                  : 'Fichier APK téléversé avec succès dans le bucket apks !',
+            ),
             backgroundColor: AppColors.success,
           ),
         );
@@ -139,14 +164,14 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Échec du téléversement de l\'APK : $e'),
+            content: Text('Échec du téléversement : $e'),
             backgroundColor: AppColors.error,
           ),
         );
       }
     } finally {
       if (mounted) {
-        setState(() => _isUploadingApk = false);
+        setState(() => setUploading(false));
       }
     }
   }
@@ -425,6 +450,15 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
         apkUrl: _apkUrlController.text.trim().isNotEmpty
             ? _apkUrlController.text.trim()
             : null,
+        apkUrlArm64: _apkUrlArm64Controller.text.trim().isNotEmpty
+            ? _apkUrlArm64Controller.text.trim()
+            : null,
+        apkUrlArm32: _apkUrlArm32Controller.text.trim().isNotEmpty
+            ? _apkUrlArm32Controller.text.trim()
+            : null,
+        windowsUrl: _windowsUrlController.text.trim().isNotEmpty
+            ? _windowsUrlController.text.trim()
+            : null,
         forceUpdate: _forceUpdate,
         isPublished: _isPublished,
         publishedAt: _isPublished ? DateTime.now() : null,
@@ -612,41 +646,69 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                 ),
                 const SizedBox(height: 28),
 
-                // Bloc Fichier APK & Téléchargement
+                // Bloc Fichiers & Téléchargements (Android 64/32 bits + Windows)
                 _buildCardSection(
-                  title: 'Fichier APK & Téléchargement',
-                  icon: Icons.android_rounded,
+                  title: 'Téléchargements (Android & Windows)',
+                  icon: Icons.cloud_download_rounded,
                   children: [
-                    const Text(
-                        'Lien du fichier APK (URL externe ou upload dans le bucket "apks")',
-                        style: TextStyle(fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: _apkUrlController,
-                            decoration: const InputDecoration(
-                              hintText: 'https://ngenou.top/Ngenou.apk',
-                              prefixIcon: Icon(Icons.link_rounded,
-                                  color: AppColors.textMuted),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        ElevatedButton.icon(
-                          onPressed: _isUploadingApk ? null : _pickAndUploadApk,
-                          icon: _isUploadingApk
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : const Icon(Icons.upload_file_rounded),
-                          label: const Text('Uploader APK'),
-                        ),
-                      ],
+                    _buildBuildUrlField(
+                      label: 'Android 64 bits (ARM64) — Recommandé',
+                      hint: 'https://.../ngenou-arm64.apk',
+                      controller: _apkUrlArm64Controller,
+                      isUploading: _isUploadingArm64,
+                      buttonLabel: 'Uploader ARM64',
+                      icon: Icons.android_rounded,
+                      onUpload: () => _pickAndUploadBuild(
+                        targetController: _apkUrlArm64Controller,
+                        allowedExtensions: ['apk'],
+                        setUploading: (v) => _isUploadingArm64 = v,
+                        isWindows: false,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    _buildBuildUrlField(
+                      label: 'Android 32 bits (ARMv7)',
+                      hint: 'https://.../ngenou-arm32.apk',
+                      controller: _apkUrlArm32Controller,
+                      isUploading: _isUploadingArm32,
+                      buttonLabel: 'Uploader ARM32',
+                      icon: Icons.android_rounded,
+                      onUpload: () => _pickAndUploadBuild(
+                        targetController: _apkUrlArm32Controller,
+                        allowedExtensions: ['apk'],
+                        setUploading: (v) => _isUploadingArm32 = v,
+                        isWindows: false,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    _buildBuildUrlField(
+                      label: 'Android générique / Fallback (apk_url)',
+                      hint: 'https://ngenou.top/Ngenou.apk',
+                      controller: _apkUrlController,
+                      isUploading: _isUploadingApk,
+                      buttonLabel: 'Uploader APK',
+                      icon: Icons.link_rounded,
+                      onUpload: () => _pickAndUploadBuild(
+                        targetController: _apkUrlController,
+                        allowedExtensions: ['apk'],
+                        setUploading: (v) => _isUploadingApk = v,
+                        isWindows: false,
+                      ),
+                    ),
+                    const Divider(height: 32),
+                    _buildBuildUrlField(
+                      label: 'Windows PC (.exe, .msix, .zip)',
+                      hint: 'https://.../Ngenou-Setup.exe',
+                      controller: _windowsUrlController,
+                      isUploading: _isUploadingWindows,
+                      buttonLabel: 'Uploader Windows',
+                      icon: Icons.desktop_windows_rounded,
+                      onUpload: () => _pickAndUploadBuild(
+                        targetController: _windowsUrlController,
+                        allowedExtensions: ['exe', 'msix', 'zip'],
+                        setUploading: (v) => _isUploadingWindows = v,
+                        isWindows: true,
+                      ),
                     ),
                     const SizedBox(height: 20),
                     // Switches Force update & Publier
@@ -848,6 +910,49 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildBuildUrlField({
+    required String label,
+    required String hint,
+    required TextEditingController controller,
+    required bool isUploading,
+    required String buttonLabel,
+    required IconData icon,
+    required VoidCallback onUpload,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: controller,
+                decoration: InputDecoration(
+                  hintText: hint,
+                  prefixIcon: Icon(icon, color: AppColors.textMuted),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            ElevatedButton.icon(
+              onPressed: isUploading ? null : onUpload,
+              icon: isUploading
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.upload_file_rounded),
+              label: Text(buttonLabel),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

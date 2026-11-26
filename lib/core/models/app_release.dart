@@ -108,6 +108,13 @@ class AppRelease {
     return 'https://github.com/Francko0237/Ngenou_Web/releases/latest/download/ngenou-arm32.apk';
   }
 
+  String? get effectiveWindowsUrl {
+    if (windowsUrl != null && windowsUrl!.trim().isNotEmpty) {
+      return windowsUrl!.trim();
+    }
+    return null;
+  }
+
   AppRelease copyWith({
     String? id,
     String? versionName,
@@ -115,6 +122,9 @@ class AppRelease {
     String? title,
     String? notes,
     String? apkUrl,
+    String? apkUrlArm64,
+    String? apkUrlArm32,
+    String? windowsUrl,
     bool? forceUpdate,
     bool? isPublished,
     DateTime? publishedAt,
@@ -128,6 +138,9 @@ class AppRelease {
       title: title ?? this.title,
       notes: notes ?? this.notes,
       apkUrl: apkUrl ?? this.apkUrl,
+      apkUrlArm64: apkUrlArm64 ?? this.apkUrlArm64,
+      apkUrlArm32: apkUrlArm32 ?? this.apkUrlArm32,
+      windowsUrl: windowsUrl ?? this.windowsUrl,
       forceUpdate: forceUpdate ?? this.forceUpdate,
       isPublished: isPublished ?? this.isPublished,
       publishedAt: publishedAt ?? this.publishedAt,

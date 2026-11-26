@@ -295,8 +295,8 @@ class AppStrings {
       ? 'Politique de confidentialité et CGU'
       : 'Privacy Policy & Terms of Service';
   String get legalPageSubtitle => isFr
-      ? 'Dernière mise à jour : 28 octobre 2026. Application Ngenou, version 1.1.'
-      : 'Last updated: October 28, 2026. Ngenou Application, version 1.1.';
+      ? 'Dernière mise à jour : 26 novembre 2026. Application Ngenou, version 1.1.'
+      : 'Last updated: November 26, 2026. Ngenou Application, version 1.1.';
   String get legalSideSummary => isFr ? 'Sommaire' : 'Summary';
   String get legalSection1Nav =>
       isFr ? '1. Politique de confidentialité' : '1. Privacy Policy';

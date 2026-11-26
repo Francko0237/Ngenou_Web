@@ -70,7 +70,8 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
       );
     }
 
-    String releaseMeta = strings.isFr ? 'Version Android' : 'Android Version';
+    String releaseMeta =
+        strings.isFr ? 'Android & Windows' : 'Android & Windows';
     if (release != null) {
       String dateStr = strings.latestBadge;
       if (release.publishedAt != null) {
@@ -151,7 +152,9 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          strings.isFr ? 'Application mobile' : 'Mobile Application',
+                          strings.isFr
+                              ? 'Android & Windows'
+                              : 'Android & Windows',
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: Color(0xFF55607C),

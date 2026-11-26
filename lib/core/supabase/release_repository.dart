@@ -244,13 +244,34 @@ class ReleaseRepository {
     return publicUrl;
   }
 
+  /// Upload d'un installateur Windows (.exe / .msix / .zip) dans le bucket "apks"
+  Future<String> uploadWindowsBuild({
+    required Uint8List bytes,
+    required String fileName,
+  }) async {
+    final client = _client;
+    if (client == null) {
+      throw Exception('Supabase n\'est pas configuré pour le téléversement.');
+    }
+
+    final path = 'windows/${DateTime.now().millisecondsSinceEpoch}_$fileName';
+    await client.storage.from('apks').uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
+        );
+
+    final publicUrl = client.storage.from('apks').getPublicUrl(path);
+    return publicUrl;
+  }
+
   /// Données statiques de démonstration en local ou hors-ligne
   List<AppRelease> _getFallbackReleases() {
     return [
       AppRelease(
         id: 'fallback-1',
-        versionName: '1.1.1',
-        versionCode: 12,
+        versionName: '1.1.2',
+        versionCode: 13,
         title: 'Lancement officiel de Ngenou avec Ngenou Assets & Mode Hors-Ligne',
         notes:
             'Cette version apporte le catalogue d\'extensions Ngenou Assets, les défis d\'apprentissage avec série de jours et le tuteur IA avec entrée vocale.',
