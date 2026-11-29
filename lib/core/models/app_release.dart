@@ -1,16 +1,30 @@
 import 'release_feature.dart';
 
-/// Modèle représentant une version (release) de l'application Ngenou
+/// Modèle représentant une version (release) de l'application Ngenou.
+/// Supporte un APK universel Android, un binaire Windows et un binaire Linux,
+/// chacun avec sa taille de fichier affichée sous le bouton de téléchargement.
 class AppRelease {
   final String id;
   final String versionName;
   final int versionCode;
   final String title;
   final String notes;
+
+  // --- URLs de téléchargement par plateforme ---
+  /// APK universel Android (un seul fichier, compatible ARM32 & ARM64)
   final String? apkUrl;
-  final String? apkUrlArm64;
-  final String? apkUrlArm32;
+
+  /// Installateur Windows (.exe ou .msix)
   final String? windowsUrl;
+
+  /// Paquet Linux (.deb, .AppImage, etc.)
+  final String? linuxUrl;
+
+  // --- Tailles affichées sous chaque bouton (ex: "52 MB") ---
+  final String? apkSize;
+  final String? windowsSize;
+  final String? linuxSize;
+
   final bool forceUpdate;
   final bool isPublished;
   final DateTime? publishedAt;
@@ -24,9 +38,11 @@ class AppRelease {
     required this.title,
     required this.notes,
     this.apkUrl,
-    this.apkUrlArm64,
-    this.apkUrlArm32,
     this.windowsUrl,
+    this.linuxUrl,
+    this.apkSize,
+    this.windowsSize,
+    this.linuxSize,
     this.forceUpdate = false,
     this.isPublished = false,
     this.publishedAt,
@@ -45,9 +61,11 @@ class AppRelease {
       title: json['title'] as String? ?? '',
       notes: json['notes'] as String? ?? '',
       apkUrl: json['apk_url'] as String?,
-      apkUrlArm64: json['apk_url_arm64'] as String?,
-      apkUrlArm32: json['apk_url_arm32'] as String?,
       windowsUrl: json['windows_url'] as String?,
+      linuxUrl: json['linux_url'] as String?,
+      apkSize: json['apk_size'] as String?,
+      windowsSize: json['windows_size'] as String?,
+      linuxSize: json['linux_size'] as String?,
       forceUpdate: json['force_update'] as bool? ?? false,
       isPublished: json['is_published'] as bool? ?? false,
       publishedAt: json['published_at'] != null
@@ -67,9 +85,11 @@ class AppRelease {
       'title': title,
       'notes': notes,
       'apk_url': apkUrl,
-      'apk_url_arm64': apkUrlArm64,
-      'apk_url_arm32': apkUrlArm32,
       'windows_url': windowsUrl,
+      'linux_url': linuxUrl,
+      'apk_size': apkSize,
+      'windows_size': windowsSize,
+      'linux_size': linuxSize,
       'force_update': forceUpdate,
       'is_published': isPublished,
       'published_at': publishedAt?.toIso8601String(),
@@ -80,33 +100,11 @@ class AppRelease {
     return map;
   }
 
-  String get effectiveArm64Url {
-    if (apkUrlArm64 != null && apkUrlArm64!.isNotEmpty) return apkUrlArm64!;
-    if (apkUrl != null && apkUrl!.isNotEmpty) {
-      if (apkUrl!.contains('.apk')) {
-        return apkUrl!.replaceAll('.apk', '-arm64.apk');
-      }
-      return apkUrl!;
-    }
-    if (versionName.isNotEmpty) {
-      return 'https://github.com/Francko0237/Ngenou_Web/releases/download/v$versionName/ngenou-v$versionName-arm64.apk';
-    }
-    return 'https://github.com/Francko0237/Ngenou_Web/releases/latest/download/ngenou-arm64.apk';
-  }
-
-  String get effectiveArm32Url {
-    if (apkUrlArm32 != null && apkUrlArm32!.isNotEmpty) return apkUrlArm32!;
-    if (apkUrl != null && apkUrl!.isNotEmpty) {
-      if (apkUrl!.contains('.apk')) {
-        return apkUrl!.replaceAll('.apk', '-arm32.apk');
-      }
-      return apkUrl!;
-    }
-    if (versionName.isNotEmpty) {
-      return 'https://github.com/Francko0237/Ngenou_Web/releases/download/v$versionName/ngenou-v$versionName-arm32.apk';
-    }
-    return 'https://github.com/Francko0237/Ngenou_Web/releases/latest/download/ngenou-arm32.apk';
-  }
+  /// Indique si au moins une plateforme de téléchargement est disponible
+  bool get hasAnyDownload =>
+      (apkUrl != null && apkUrl!.isNotEmpty) ||
+      (windowsUrl != null && windowsUrl!.isNotEmpty) ||
+      (linuxUrl != null && linuxUrl!.isNotEmpty);
 
   AppRelease copyWith({
     String? id,
@@ -115,6 +113,11 @@ class AppRelease {
     String? title,
     String? notes,
     String? apkUrl,
+    String? windowsUrl,
+    String? linuxUrl,
+    String? apkSize,
+    String? windowsSize,
+    String? linuxSize,
     bool? forceUpdate,
     bool? isPublished,
     DateTime? publishedAt,
@@ -128,6 +131,11 @@ class AppRelease {
       title: title ?? this.title,
       notes: notes ?? this.notes,
       apkUrl: apkUrl ?? this.apkUrl,
+      windowsUrl: windowsUrl ?? this.windowsUrl,
+      linuxUrl: linuxUrl ?? this.linuxUrl,
+      apkSize: apkSize ?? this.apkSize,
+      windowsSize: windowsSize ?? this.windowsSize,
+      linuxSize: linuxSize ?? this.linuxSize,
       forceUpdate: forceUpdate ?? this.forceUpdate,
       isPublished: isPublished ?? this.isPublished,
       publishedAt: publishedAt ?? this.publishedAt,

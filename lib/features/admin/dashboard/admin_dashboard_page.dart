@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -412,6 +413,8 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
   Widget _buildStatsRow(List<AppRelease> releases, bool isMobile) {
     final publishedCount = releases.where((r) => r.isPublished).length;
     final draftCount = releases.where((r) => !r.isPublished).length;
+    final withApkCount =
+        releases.where((r) => r.apkUrl != null && r.apkUrl!.isNotEmpty).length;
 
     return Wrap(
       spacing: 16,
@@ -436,6 +439,13 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
           value: draftCount.toString(),
           icon: Icons.edit_note_rounded,
           accent: AppColors.gold,
+          isMobile: isMobile,
+        ),
+        _buildStatCard(
+          title: 'Avec fichier Android',
+          value: withApkCount.toString(),
+          icon: Icons.android_rounded,
+          accent: const Color(0xFF3DDC84),
           isMobile: isMobile,
         ),
       ],
@@ -635,25 +645,96 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               '${release.features.length} fonctionnalité(s)',
               style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
-            if (release.apkUrl != null && release.apkUrl!.isNotEmpty) ...[
-              const SizedBox(width: 16),
-              const Icon(Icons.link_rounded, size: 14, color: AppColors.cyan),
-              const SizedBox(width: 4),
-              const Text(
-                'APK disponible',
-                style: TextStyle(color: AppColors.cyan, fontSize: 12),
-              ),
-            ],
+          ],
+        ),
+        const SizedBox(height: 12),
+        // Badges de disponibilité par plateforme
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            _buildPlatformChip(
+              available: release.apkUrl != null && release.apkUrl!.isNotEmpty,
+              label:
+                  'Android${release.apkSize != null ? ' · ${release.apkSize}' : ''}',
+              icon: Icons.android_rounded,
+              color: const Color(0xFF3DDC84),
+            ),
+            _buildPlatformChip(
+              available:
+                  release.windowsUrl != null && release.windowsUrl!.isNotEmpty,
+              label:
+                  'Windows${release.windowsSize != null ? ' · ${release.windowsSize}' : ''}',
+              icon: Icons.window_rounded,
+              color: const Color(0xFF0078D4),
+            ),
+            _buildPlatformChip(
+              available:
+                  release.linuxUrl != null && release.linuxUrl!.isNotEmpty,
+              label:
+                  'Linux${release.linuxSize != null ? ' · ${release.linuxSize}' : ''}',
+              icon: Icons.terminal_rounded,
+              color: const Color(0xFFE8A034),
+            ),
           ],
         ),
       ],
     );
   }
 
+  /// Petit badge indiquant si une plateforme a un fichier de disponible
+  Widget _buildPlatformChip({
+    required bool available,
+    required String label,
+    required IconData icon,
+    required Color color,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: available
+            ? color.withValues(alpha: 0.12)
+            : Colors.white.withValues(alpha: 0.03),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: available
+              ? color.withValues(alpha: 0.4)
+              : Colors.white.withValues(alpha: 0.08),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: available ? color : AppColors.textMuted),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: available ? color : AppColors.textMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildReleaseActions(AppRelease release) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      alignment: WrapAlignment.end,
       children: [
+        // Bouton Mettre à jour par plateforme
+        _PlatformUpdateButton(
+          release: release,
+          onComplete: () {
+            ref.invalidate(adminReleasesProvider);
+            ref.invalidate(publishedReleasesProvider);
+            ref.invalidate(latestReleaseProvider);
+          },
+        ),
         // Bouton Publier / Dépublier
         IconButton(
           tooltip: release.isPublished
@@ -681,6 +762,415 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
           onPressed: () => _handleDelete(release),
         ),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bouton de mise à jour par plateforme (depuis le dashboard)
+// ---------------------------------------------------------------------------
+
+/// Bouton compact dans le dashboard qui ouvre un dialogue de choix de plateforme
+/// pour uploader un nouveau fichier sans aller dans le formulaire complet.
+class _PlatformUpdateButton extends ConsumerStatefulWidget {
+  final AppRelease release;
+  final VoidCallback onComplete;
+
+  const _PlatformUpdateButton({
+    required this.release,
+    required this.onComplete,
+  });
+
+  @override
+  ConsumerState<_PlatformUpdateButton> createState() =>
+      _PlatformUpdateButtonState();
+}
+
+class _PlatformUpdateButtonState extends ConsumerState<_PlatformUpdateButton> {
+  bool _isHovered = false;
+
+  void _openPlatformDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => _PlatformUpdateDialog(
+        release: widget.release,
+        onComplete: () {
+          widget.onComplete();
+          if (ctx.mounted) Navigator.pop(ctx);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        decoration: BoxDecoration(
+          color: _isHovered
+              ? AppColors.cyan.withValues(alpha: 0.15)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: IconButton(
+          tooltip: 'Mettre à jour un fichier par plateforme',
+          icon: const Icon(Icons.cloud_sync_rounded, color: AppColors.cyan),
+          onPressed: _openPlatformDialog,
+        ),
+      ),
+    );
+  }
+}
+
+/// Dialogue de sélection de la plateforme à mettre à jour
+class _PlatformUpdateDialog extends ConsumerStatefulWidget {
+  final AppRelease release;
+  final VoidCallback onComplete;
+
+  const _PlatformUpdateDialog({
+    required this.release,
+    required this.onComplete,
+  });
+
+  @override
+  ConsumerState<_PlatformUpdateDialog> createState() =>
+      _PlatformUpdateDialogState();
+}
+
+class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
+  String? _selectedPlatform; // 'android' | 'windows' | 'linux' | null
+  bool _isUploading = false;
+
+  static const _platforms = [
+    _PlatformInfo(
+      key: 'android',
+      label: 'Android',
+      sublabel: 'APK universel',
+      icon: Icons.android_rounded,
+      color: Color(0xFF3DDC84),
+      extensions: ['apk'],
+    ),
+    _PlatformInfo(
+      key: 'windows',
+      label: 'Windows',
+      sublabel: '.exe / .msix / .msi',
+      icon: Icons.window_rounded,
+      color: Color(0xFF0078D4),
+      extensions: ['exe', 'msix', 'msi'],
+    ),
+    _PlatformInfo(
+      key: 'linux',
+      label: 'Linux',
+      sublabel: '.deb / .AppImage',
+      icon: Icons.terminal_rounded,
+      color: Color(0xFFE8A034),
+      extensions: ['deb', 'AppImage', 'tar', 'gz'],
+    ),
+  ];
+
+  Future<void> _uploadForPlatform() async {
+    final pInfo = _platforms.firstWhere((p) => p.key == _selectedPlatform);
+
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: pInfo.extensions,
+      withData: true,
+    );
+
+    if (result == null ||
+        result.files.isEmpty ||
+        result.files.first.bytes == null) {
+      return;
+    }
+
+    setState(() => _isUploading = true);
+
+    try {
+      final file = result.files.first;
+      final repo = ref.read(releaseRepositoryProvider);
+
+      // Upload du fichier
+      final publicUrl = await repo.uploadBinary(
+        bytes: file.bytes!,
+        fileName: file.name,
+        subFolder: pInfo.key,
+      );
+
+      // Mise à jour de la release avec la nouvelle URL
+      final updatedRelease = widget.release.copyWith(
+        apkUrl: pInfo.key == 'android' ? publicUrl : widget.release.apkUrl,
+        windowsUrl:
+            pInfo.key == 'windows' ? publicUrl : widget.release.windowsUrl,
+        linuxUrl: pInfo.key == 'linux' ? publicUrl : widget.release.linuxUrl,
+      );
+
+      await repo.saveRelease(updatedRelease);
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                'Fichier ${pInfo.label} mis à jour pour la version ${widget.release.versionName} !'),
+            backgroundColor: AppColors.success,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        widget.onComplete();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Erreur lors de la mise à jour : $e'),
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isUploading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 480),
+        child: Container(
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0F1A33),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFF1E2E52), width: 1.5),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.5),
+                blurRadius: 40,
+                offset: const Offset(0, 16),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // En-tête
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.cyan.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.cloud_sync_rounded,
+                        color: AppColors.cyan, size: 24),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Mettre à jour un fichier',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.text,
+                          ),
+                        ),
+                        Text(
+                          'Version ${widget.release.versionName}',
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded,
+                        color: AppColors.textMuted, size: 20),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Sélectionnez la plateforme à mettre à jour :',
+                style: TextStyle(
+                    fontSize: 13, color: AppColors.textMuted, height: 1.4),
+              ),
+              const SizedBox(height: 16),
+
+              // Cartes de plateforme
+              ..._platforms.map((p) {
+                final isSelected = _selectedPlatform == p.key;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _PlatformSelectCard(
+                    info: p,
+                    isSelected: isSelected,
+                    onTap: () => setState(() => _selectedPlatform = p.key),
+                  ),
+                );
+              }),
+
+              const SizedBox(height: 20),
+
+              // Bouton de confirmation
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: (_selectedPlatform == null || _isUploading)
+                      ? null
+                      : _uploadForPlatform,
+                  icon: _isUploading
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.background),
+                        )
+                      : const Icon(Icons.upload_file_rounded, size: 20),
+                  label: Text(
+                    _isUploading
+                        ? 'Upload en cours...'
+                        : _selectedPlatform == null
+                            ? 'Choisissez une plateforme'
+                            : 'Choisir le fichier et uploader',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlatformInfo {
+  final String key;
+  final String label;
+  final String sublabel;
+  final IconData icon;
+  final Color color;
+  final List<String> extensions;
+
+  const _PlatformInfo({
+    required this.key,
+    required this.label,
+    required this.sublabel,
+    required this.icon,
+    required this.color,
+    required this.extensions,
+  });
+}
+
+class _PlatformSelectCard extends StatefulWidget {
+  final _PlatformInfo info;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _PlatformSelectCard({
+    required this.info,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  State<_PlatformSelectCard> createState() => _PlatformSelectCardState();
+}
+
+class _PlatformSelectCardState extends State<_PlatformSelectCard> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.info.color;
+    final sel = widget.isSelected;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: sel
+                ? c.withValues(alpha: 0.14)
+                : (_isHovered
+                    ? c.withValues(alpha: 0.07)
+                    : const Color(0xFF0C142A)),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: sel
+                  ? c
+                  : (_isHovered
+                      ? c.withValues(alpha: 0.5)
+                      : const Color(0xFF1E2E52)),
+              width: sel ? 1.8 : 1.2,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: c.withValues(alpha: sel ? 0.2 : 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(widget.info.icon, color: c, size: 20),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.info.label,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: sel ? c : AppColors.text,
+                      ),
+                    ),
+                    Text(
+                      widget.info.sublabel,
+                      style: const TextStyle(
+                          fontSize: 11.5, color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+              AnimatedOpacity(
+                opacity: sel ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 150),
+                child: Icon(Icons.check_circle_rounded, color: c, size: 22),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

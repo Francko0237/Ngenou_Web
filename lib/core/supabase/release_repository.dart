@@ -9,7 +9,8 @@ class ReleaseRepository {
   final SupabaseClient? _client;
 
   ReleaseRepository([SupabaseClient? client])
-      : _client = client ?? (SupabaseConfig.isConfigured ? SupabaseConfig.client : null);
+      : _client = client ??
+            (SupabaseConfig.isConfigured ? SupabaseConfig.client : null);
 
   /// Récupère toutes les versions publiées avec leurs fonctionnalités (Public)
   Future<List<AppRelease>> getPublishedReleases() async {
@@ -142,11 +143,8 @@ class ReleaseRepository {
     final data = release.toJson(includeId: false);
     if (release.id.isEmpty) {
       // Insertion
-      final res = await client
-          .from('app_releases')
-          .insert(data)
-          .select()
-          .single();
+      final res =
+          await client.from('app_releases').insert(data).select().single();
       return AppRelease.fromJson(res);
     } else {
       // Mise à jour
@@ -178,7 +176,8 @@ class ReleaseRepository {
   }
 
   /// Enregistre les fonctionnalités d'une version
-  Future<void> saveFeatures(String releaseId, List<ReleaseFeature> features) async {
+  Future<void> saveFeatures(
+      String releaseId, List<ReleaseFeature> features) async {
     final client = _client;
     if (client == null) return;
 
@@ -223,17 +222,20 @@ class ReleaseRepository {
     return publicUrl;
   }
 
-  /// Upload d'un APK dans le bucket public "apks"
-  Future<String> uploadApk({
+  /// Upload d'un APK / binaire dans le bucket public "apks"
+  /// [subFolder] : 'android', 'windows' ou 'linux'
+  Future<String> uploadBinary({
     required Uint8List bytes,
     required String fileName,
+    String subFolder = 'android',
   }) async {
     final client = _client;
     if (client == null) {
       throw Exception('Supabase n\'est pas configuré pour le téléversement.');
     }
 
-    final path = 'builds/${DateTime.now().millisecondsSinceEpoch}_$fileName';
+    final path =
+        '$subFolder/${DateTime.now().millisecondsSinceEpoch}_$fileName';
     await client.storage.from('apks').uploadBinary(
           path,
           bytes,
@@ -244,6 +246,13 @@ class ReleaseRepository {
     return publicUrl;
   }
 
+  /// Alias conservé pour la compatibilité ascendante
+  Future<String> uploadApk({
+    required Uint8List bytes,
+    required String fileName,
+  }) =>
+      uploadBinary(bytes: bytes, fileName: fileName, subFolder: 'android');
+
   /// Données statiques de démonstration en local ou hors-ligne
   List<AppRelease> _getFallbackReleases() {
     return [
@@ -251,11 +260,13 @@ class ReleaseRepository {
         id: 'fallback-1',
         versionName: '1.1.1',
         versionCode: 12,
-        title: 'Lancement officiel de Ngenou avec Ngenou Assets & Mode Hors-Ligne',
+        title:
+            'Lancement officiel de Ngenou avec Ngenou Assets & Mode Hors-Ligne',
         notes:
             'Cette version apporte le catalogue d\'extensions Ngenou Assets, les défis d\'apprentissage avec série de jours et le tuteur IA avec entrée vocale.',
         apkUrl:
             'https://github.com/Francko0237/Ngenou_Web/releases/latest/download/Ngenou.apk',
+        apkSize: '52 MB',
         forceUpdate: false,
         isPublished: true,
         publishedAt: DateTime(2026, 11, 17),
