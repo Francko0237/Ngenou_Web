@@ -1134,7 +1134,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: activeColor,
+          activeThumbColor: activeColor,
         ),
       ],
     );

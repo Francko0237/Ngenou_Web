@@ -24,7 +24,12 @@ CREATE TABLE IF NOT EXISTS public.app_releases (
     version_code INT NOT NULL UNIQUE,            -- Ex: 12 (sert à comparer les versions)
     title TEXT NOT NULL,                         -- Ex: "Mise à jour majeure : Ngenou Assets"
     notes TEXT NOT NULL,                         -- Description globale / changelog
-    apk_url TEXT,                                -- URL de téléchargement du fichier APK
+    apk_url TEXT,                                -- URL APK universel Android (ARM32 + ARM64)
+    windows_url TEXT,                            -- URL installateur Windows (.exe / .msix)
+    linux_url TEXT,                              -- URL paquet Linux (.deb / .AppImage)
+    apk_size TEXT,                               -- Taille affichée du fichier Android (ex: "52 MB")
+    windows_size TEXT,                           -- Taille affichée du fichier Windows
+    linux_size TEXT,                             -- Taille affichée du fichier Linux
     force_update BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, l'application mobile bloque jusqu'à màj
     is_published BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, visible sur le site et renvoyé à l'app
     published_at TIMESTAMPTZ,                    -- Date effective de publication
@@ -199,6 +204,7 @@ INSERT INTO public.app_releases (
     title,
     notes,
     apk_url,
+    apk_size,
     force_update,
     is_published,
     published_at
@@ -208,6 +214,7 @@ INSERT INTO public.app_releases (
     'Lancement officiel de Ngenou avec Ngenou Assets & Mode Hors-Ligne',
     'Cette version inaugure le nouveau catalogue d’extensions Ngenou Assets, les défis quotidiens avec système de série et le tuteur IA avec dictée vocale.',
     'https://ngenou.top/Ngenou.apk',
+    '52 MB',
     false,
     true,
     NOW() - INTERVAL '2 days'
@@ -229,3 +236,30 @@ BEGIN
         ON CONFLICT DO NOTHING;
     END IF;
 END $$;
+
+
+-- ==============================================================================
+-- 8. MIGRATION INCRÉMENTALE — Ajout des colonnes multi-plateformes
+--    Exécutez ce bloc si votre base existe déjà (migration depuis l'ancienne version
+--    qui ne gérait que apk_url sans windows_url/linux_url/tailles)
+-- ==============================================================================
+
+ALTER TABLE public.app_releases
+    ADD COLUMN IF NOT EXISTS windows_url  TEXT,
+    ADD COLUMN IF NOT EXISTS linux_url    TEXT,
+    ADD COLUMN IF NOT EXISTS apk_size     TEXT,
+    ADD COLUMN IF NOT EXISTS windows_size TEXT,
+    ADD COLUMN IF NOT EXISTS linux_size   TEXT;
+
+-- Les anciennes colonnes apk_url_arm64 et apk_url_arm32 peuvent être supprimées
+-- si elles existent dans une version précédente du schéma :
+-- ALTER TABLE public.app_releases
+--     DROP COLUMN IF EXISTS apk_url_arm64,
+--     DROP COLUMN IF EXISTS apk_url_arm32;
+
+COMMENT ON COLUMN public.app_releases.apk_url     IS 'APK universel Android (ARM32 + ARM64 dans un seul fichier)';
+COMMENT ON COLUMN public.app_releases.windows_url IS 'Installateur Windows (.exe / .msix / .msi)';
+COMMENT ON COLUMN public.app_releases.linux_url   IS 'Paquet Linux (.deb / .AppImage / .tar.gz)';
+COMMENT ON COLUMN public.app_releases.apk_size    IS 'Taille affichée du fichier Android (ex: "52 MB")';
+COMMENT ON COLUMN public.app_releases.windows_size IS 'Taille affichée du fichier Windows';
+COMMENT ON COLUMN public.app_releases.linux_size  IS 'Taille affichée du fichier Linux';
