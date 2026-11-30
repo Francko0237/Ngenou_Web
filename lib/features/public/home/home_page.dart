@@ -221,8 +221,7 @@ class _HeroSectionState extends State<_HeroSection>
                 : Column(
                     children: [
                       _buildCopy(context),
-                      const SizedBox(height: 56),
-                      _buildVisual(context),
+                      // Sur mobile, le visuel est déjà intégré dans _buildCopy
                     ],
                   ),
           ),
@@ -269,26 +268,13 @@ class _HeroSectionState extends State<_HeroSection>
             .fadeIn(duration: 500.ms, delay: 750.ms);
 
     if (isMobile) {
-      // Sur mobile : titre → bouton télécharger → description → specs → bouton explorer
-      final mobileDownload = widget.disableAnimations
-          ? const DownloadButton()
-          : const DownloadButton()
+      // ── Layout mobile : titre → specs → mockups → bouton télécharger ──
+      final visualWidget = widget.disableAnimations
+          ? _buildVisual(context)
+          : _buildVisual(context)
               .animate()
-              .fadeIn(duration: 500.ms, delay: 400.ms)
-              .slideY(begin: 0.06, end: 0, duration: 500.ms, delay: 400.ms);
-
-      final mobileExplore = widget.disableAnimations
-          ? _ExploreButton(
-              label: widget.strings.heroExploreButton,
-              onPressed: widget.onExplorePressed,
-            )
-          : _ExploreButton(
-              label: widget.strings.heroExploreButton,
-              onPressed: widget.onExplorePressed,
-            )
-              .animate()
-              .fadeIn(duration: 500.ms, delay: 650.ms)
-              .slideY(begin: 0.06, end: 0, duration: 500.ms, delay: 650.ms);
+              .fadeIn(duration: 700.ms, delay: 500.ms)
+              .slideY(begin: 0.04, end: 0, duration: 700.ms, delay: 500.ms);
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -296,20 +282,23 @@ class _HeroSectionState extends State<_HeroSection>
           badgeWidget,
           const SizedBox(height: 20),
           titleWidget,
-          const SizedBox(height: 28),
-          // Bouton télécharger directement après le titre sur mobile
-          mobileDownload,
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
+          // Specs juste sous le titre
+          specsWidget,
+          const SizedBox(height: 36),
+          // Mockups téléphone
+          visualWidget,
+          const SizedBox(height: 36),
+          // Description
           descWidget,
           const SizedBox(height: 32),
-          specsWidget,
-          const SizedBox(height: 24),
-          mobileExplore,
+          // Bouton Télécharger en bas
+          ctaWidget,
         ],
       );
     }
 
-    // Desktop / tablet : ordre inchangé
+    // ── Layout desktop : ordre classique ──
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
