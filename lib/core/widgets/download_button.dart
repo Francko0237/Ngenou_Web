@@ -375,74 +375,58 @@ class _PlatformPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final versionName = release?.versionName;
     final hasAndroid = release?.apkUrl != null && release!.apkUrl!.isNotEmpty;
     final hasWindows =
         release?.windowsUrl != null && release!.windowsUrl!.isNotEmpty;
     final hasLinux = release?.linuxUrl != null && release!.linuxUrl!.isNotEmpty;
 
-    final buttons = <Widget>[];
+    final entries = <_PlatformEntry>[];
 
     if (hasAndroid) {
-      buttons.add(_PlatformButton(
+      entries.add(_PlatformEntry(
         platform: _Platform.android,
         url: release!.apkUrl!,
         fileSize: release!.apkSize,
+        versionName: versionName,
         onDownloaded: onDownloaded,
       ));
     }
     if (hasWindows) {
-      buttons.add(_PlatformButton(
+      entries.add(_PlatformEntry(
         platform: _Platform.windows,
         url: release!.windowsUrl!,
         fileSize: release!.windowsSize,
+        versionName: versionName,
         onDownloaded: onDownloaded,
       ));
     }
     if (hasLinux) {
-      buttons.add(_PlatformButton(
+      entries.add(_PlatformEntry(
         platform: _Platform.linux,
         url: release!.linuxUrl!,
         fileSize: release!.linuxSize,
+        versionName: versionName,
         onDownloaded: onDownloaded,
       ));
     }
 
-    // Si aucune URL n'est encore renseignée
-    if (buttons.isEmpty) {
-      buttons.add(
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              const Icon(Icons.info_outline_rounded,
-                  color: AppColors.textMuted, size: 18),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  strings.isFr
-                      ? 'Aucun fichier disponible pour l\'instant.'
-                      : 'No files available yet.',
-                  style:
-                      const TextStyle(color: AppColors.textMuted, fontSize: 13),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F1A33),
-        borderRadius: BorderRadius.circular(18),
+        color: const Color(0xFF0A1428),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.cardBorder, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.5),
-            blurRadius: 32,
-            offset: const Offset(0, 12),
+            color: Colors.black.withValues(alpha: 0.55),
+            blurRadius: 36,
+            offset: const Offset(0, 14),
+          ),
+          BoxShadow(
+            color: AppColors.cyan.withValues(alpha: 0.04),
+            blurRadius: 40,
+            offset: const Offset(0, 0),
           ),
         ],
       ),
@@ -450,45 +434,78 @@ class _PlatformPanel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 12),
-            child: Text(
-              strings.isFr
-                  ? 'Choisissez votre plateforme'
-                  : 'Choose your platform',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textMuted,
-                letterSpacing: 0.5,
+          // En-tête du panneau
+          Row(
+            children: [
+              const Icon(Icons.download_for_offline_rounded,
+                  color: AppColors.cyan, size: 16),
+              const SizedBox(width: 7),
+              Text(
+                strings.isFr
+                    ? 'Choisissez votre plateforme'
+                    : 'Choose your platform',
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textMuted,
+                  letterSpacing: 0.6,
+                ),
               ),
-            ),
+            ],
           ),
-          // Responsive : 1 colonne sur mobile, ligne sur desktop
-          LayoutBuilder(builder: (context, constraints) {
-            final isNarrow = constraints.maxWidth < 420;
-            if (isNarrow || compact) {
-              return Column(
-                children: buttons
-                    .map((b) => Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: b,
-                        ))
-                    .toList(),
-              );
-            }
-            return Row(
-              children: buttons
-                  .map((b) => Expanded(
+          const SizedBox(height: 14),
+
+          if (entries.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  const Icon(Icons.info_outline_rounded,
+                      color: AppColors.textMuted, size: 17),
+                  const SizedBox(width: 10),
+                  Text(
+                    strings.isFr
+                        ? 'Aucun fichier disponible pour l\'instant.'
+                        : 'No files available yet.',
+                    style: const TextStyle(
+                        color: AppColors.textMuted, fontSize: 13),
+                  ),
+                ],
+              ),
+            )
+          else
+            // Responsive : lignes sur desktop (≥420px), colonne sur mobile
+            LayoutBuilder(builder: (ctx, constraints) {
+              final useRow = !compact && constraints.maxWidth >= 420;
+              if (useRow) {
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: entries.indexed.map((e) {
+                      final i = e.$1;
+                      final entry = e.$2;
+                      return Expanded(
                         child: Padding(
-                          padding: EdgeInsets.only(
-                              right: b == buttons.last ? 0 : 10),
-                          child: b,
+                          padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
+                          child: _PlatformTile(entry: entry),
                         ),
-                      ))
-                  .toList(),
-            );
-          }),
+                      );
+                    }).toList(),
+                  ),
+                );
+              }
+              // Colonne mobile : style "app store row" horizontal compact
+              return Column(
+                children: entries.indexed.map((e) {
+                  final i = e.$1;
+                  final entry = e.$2;
+                  return Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+                    child: _PlatformRow(entry: entry),
+                  );
+                }).toList(),
+              );
+            }),
         ],
       ),
     );
@@ -496,180 +513,232 @@ class _PlatformPanel extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Bouton individuel d'une plateforme
+// Données d'une entrée plateforme
 // ---------------------------------------------------------------------------
 
 enum _Platform { android, windows, linux }
 
-class _PlatformButton extends StatefulWidget {
+class _PlatformEntry {
   final _Platform platform;
   final String url;
   final String? fileSize;
+  final String? versionName;
   final VoidCallback? onDownloaded;
 
-  const _PlatformButton({
+  const _PlatformEntry({
     required this.platform,
     required this.url,
     this.fileSize,
+    this.versionName,
     this.onDownloaded,
   });
-
-  @override
-  State<_PlatformButton> createState() => _PlatformButtonState();
 }
 
-class _PlatformButtonState extends State<_PlatformButton> {
+class _PlatformMeta {
+  final String label;
+  final String sublabel;
+  final Color accent;
+
+  const _PlatformMeta({
+    required this.label,
+    required this.sublabel,
+    required this.accent,
+  });
+}
+
+const _platformMeta = {
+  _Platform.android: _PlatformMeta(
+    label: 'Android',
+    sublabel: 'APK universel',
+    accent: Color(0xFF3DDC84),
+  ),
+  _Platform.windows: _PlatformMeta(
+    label: 'Windows',
+    sublabel: 'Installateur .exe',
+    accent: Color(0xFF0078D4),
+  ),
+  _Platform.linux: _PlatformMeta(
+    label: 'Linux',
+    sublabel: '.deb / AppImage',
+    accent: Color(0xFFE8A034),
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Tile desktop : carte verticale élégante avec version + taille
+// ---------------------------------------------------------------------------
+
+class _PlatformTile extends StatefulWidget {
+  final _PlatformEntry entry;
+  const _PlatformTile({required this.entry});
+
+  @override
+  State<_PlatformTile> createState() => _PlatformTileState();
+}
+
+class _PlatformTileState extends State<_PlatformTile> {
   bool _isHovered = false;
 
-  // Données visuelles par plateforme
-  static const _data = {
-    _Platform.android: _PlatformData(
-      label: 'Android',
-      sublabel: 'APK universel',
-      accentColor: Color(0xFF3DDC84), // Vert Android officiel
-      iconColor: Color(0xFF3DDC84),
-    ),
-    _Platform.windows: _PlatformData(
-      label: 'Windows',
-      sublabel: 'Installateur .exe',
-      accentColor: Color(0xFF0078D4), // Bleu Windows officiel
-      iconColor: Color(0xFF0078D4),
-    ),
-    _Platform.linux: _PlatformData(
-      label: 'Linux',
-      sublabel: 'Paquet .deb / AppImage',
-      accentColor: Color(0xFFE8A034), // Orange Linux
-      iconColor: Color(0xFFE8A034),
-    ),
-  };
-
-  Future<void> _launch(BuildContext context) async {
-    final uri = Uri.parse(widget.url);
+  Future<void> _launch() async {
+    final uri = Uri.parse(widget.entry.url);
     try {
-      final launched = await launchUrl(
-        uri,
-        mode: LaunchMode.platformDefault,
-        webOnlyWindowName: '_self',
-      );
-      if (launched) {
-        widget.onDownloaded?.call();
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Row(
-                children: [
-                  Icon(Icons.check_circle_rounded,
-                      color: AppColors.success, size: 20),
-                  SizedBox(width: 10),
-                  Text('Téléchargement en cours...'),
-                ],
-              ),
-              backgroundColor: const Color(0xFF0D172A),
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
-              duration: const Duration(seconds: 4),
-            ),
-          );
+      final ok = await launchUrl(uri,
+          mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
+      if (ok) {
+        widget.entry.onDownloaded?.call();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: const Row(children: [
+              Icon(Icons.check_circle_rounded,
+                  color: AppColors.success, size: 20),
+              SizedBox(width: 10),
+              Text('Téléchargement en cours...'),
+            ]),
+            backgroundColor: const Color(0xFF0D172A),
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            duration: const Duration(seconds: 4),
+          ));
         }
       }
     } catch (_) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Impossible de démarrer le téléchargement.'),
-            backgroundColor: AppColors.error,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Impossible de démarrer le téléchargement.'),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ));
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final d = _data[widget.platform]!;
+    final meta = _platformMeta[widget.entry.platform]!;
+    final c = meta.accent;
+    final ver = widget.entry.versionName;
+    final size = widget.entry.fileSize;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        onTap: () => _launch(context),
+        onTap: _launch,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
           decoration: BoxDecoration(
             color: _isHovered
-                ? d.accentColor.withValues(alpha: 0.14)
-                : d.accentColor.withValues(alpha: 0.07),
-            borderRadius: BorderRadius.circular(14),
+                ? c.withValues(alpha: 0.13)
+                : const Color(0xFF0D1A30),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: _isHovered
-                  ? d.accentColor.withValues(alpha: 0.7)
-                  : d.accentColor.withValues(alpha: 0.3),
-              width: 1.4,
+                  ? c.withValues(alpha: 0.75)
+                  : c.withValues(alpha: 0.22),
+              width: _isHovered ? 1.6 : 1.2,
             ),
             boxShadow: _isHovered
                 ? [
                     BoxShadow(
-                      color: d.accentColor.withValues(alpha: 0.2),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
+                      color: c.withValues(alpha: 0.22),
+                      blurRadius: 20,
+                      offset: const Offset(0, 6),
+                    )
                   ]
                 : [],
           ),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Icône plateforme SVG-like
-              _PlatformIcon(
-                platform: widget.platform,
-                color: d.iconColor,
-                size: 28,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                d.label,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: _isHovered ? d.accentColor : AppColors.text,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                d.sublabel,
-                style: TextStyle(
-                  fontSize: 10.5,
-                  color: AppColors.textMuted
-                      .withValues(alpha: _isHovered ? 1.0 : 0.75),
-                  letterSpacing: 0.1,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              // Taille du fichier (si renseignée)
-              if (widget.fileSize != null && widget.fileSize!.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: d.accentColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    widget.fileSize!,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: d.accentColor.withValues(alpha: 0.85),
-                      letterSpacing: 0.2,
+              // Icône + nom plateforme
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(9),
+                    decoration: BoxDecoration(
+                      color: c.withValues(alpha: _isHovered ? 0.2 : 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: _PlatformIcon(
+                      platform: widget.entry.platform,
+                      color: c,
+                      size: 22,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          meta.label,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: _isHovered ? c : AppColors.text,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
+                        Text(
+                          meta.sublabel,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+
+              // Version + taille + flèche
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (ver != null) ...[
+                        Text(
+                          'v$ver',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: c,
+                          ),
+                        ),
+                      ],
+                      if (size != null && size.isNotEmpty)
+                        Text(
+                          size,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            color: AppColors.textMuted.withValues(alpha: 0.75),
+                          ),
+                        ),
+                    ],
+                  ),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: c.withValues(alpha: _isHovered ? 0.25 : 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.arrow_downward_rounded,
+                      color: c,
+                      size: 14,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -678,18 +747,184 @@ class _PlatformButtonState extends State<_PlatformButton> {
   }
 }
 
-class _PlatformData {
-  final String label;
-  final String sublabel;
-  final Color accentColor;
-  final Color iconColor;
+// ---------------------------------------------------------------------------
+// Row mobile : style "app store" ligne horizontale compacte
+// ---------------------------------------------------------------------------
 
-  const _PlatformData({
-    required this.label,
-    required this.sublabel,
-    required this.accentColor,
-    required this.iconColor,
-  });
+class _PlatformRow extends StatefulWidget {
+  final _PlatformEntry entry;
+  const _PlatformRow({required this.entry});
+
+  @override
+  State<_PlatformRow> createState() => _PlatformRowState();
+}
+
+class _PlatformRowState extends State<_PlatformRow> {
+  bool _isHovered = false;
+
+  Future<void> _launch() async {
+    final uri = Uri.parse(widget.entry.url);
+    try {
+      final ok = await launchUrl(uri,
+          mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
+      if (ok) {
+        widget.entry.onDownloaded?.call();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: const Row(children: [
+              Icon(Icons.check_circle_rounded,
+                  color: AppColors.success, size: 20),
+              SizedBox(width: 10),
+              Text('Téléchargement en cours...'),
+            ]),
+            backgroundColor: const Color(0xFF0D172A),
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            duration: const Duration(seconds: 4),
+          ));
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Impossible de démarrer le téléchargement.'),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final meta = _platformMeta[widget.entry.platform]!;
+    final c = meta.accent;
+    final ver = widget.entry.versionName;
+    final size = widget.entry.fileSize;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: _launch,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: _isHovered
+                ? c.withValues(alpha: 0.12)
+                : const Color(0xFF0D1A30),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: _isHovered
+                  ? c.withValues(alpha: 0.7)
+                  : c.withValues(alpha: 0.2),
+              width: 1.3,
+            ),
+          ),
+          child: Row(
+            children: [
+              // Icône plateforme
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: c.withValues(alpha: _isHovered ? 0.2 : 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: _PlatformIcon(
+                  platform: widget.entry.platform,
+                  color: c,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+
+              // Nom + sous-label
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      meta.label,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: _isHovered ? c : AppColors.text,
+                      ),
+                    ),
+                    Text(
+                      meta.sublabel,
+                      style: const TextStyle(
+                          fontSize: 10.5, color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Version + taille (centre-droit)
+              if (ver != null || (size != null && size.isNotEmpty)) ...[
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (ver != null)
+                      Text(
+                        'v$ver',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: c,
+                        ),
+                      ),
+                    if (size != null && size.isNotEmpty)
+                      Text(
+                        size,
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          color: AppColors.textMuted.withValues(alpha: 0.7),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(width: 12),
+              ],
+
+              // Bouton download
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: c.withValues(alpha: _isHovered ? 1.0 : 0.15),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.download_rounded,
+                      color: _isHovered ? Colors.white : c,
+                      size: 15,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      'Télécharger',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: _isHovered ? Colors.white : c,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
