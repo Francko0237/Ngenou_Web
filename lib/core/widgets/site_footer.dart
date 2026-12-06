@@ -47,6 +47,7 @@ class SiteFooter extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Image.asset(
                             'assets/images/logo.png',
@@ -59,12 +60,15 @@ class SiteFooter extends ConsumerWidget {
                             ),
                           ),
                           const SizedBox(width: 10),
-                          Text(
-                            'Ngenou',
-                            style: GoogleFonts.fraunces(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.text,
+                          Flexible(
+                            child: Text(
+                              'Ngenou',
+                              style: GoogleFonts.fraunces(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.text,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -157,20 +161,36 @@ class SiteFooter extends ConsumerWidget {
             const SizedBox(height: 40),
             const Divider(color: AppColors.cardBorder),
             const SizedBox(height: 24),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  strings.footerCopyright,
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
-                ),
-                if (!isMobile)
-                  Text(
-                    strings.footerTagline,
-                    style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+            isMobile
+                ? Text(
+                    strings.footerCopyright,
+                    style: const TextStyle(
+                        color: AppColors.textMuted, fontSize: 12),
+                    textAlign: TextAlign.center,
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          strings.footerCopyright,
+                          style: const TextStyle(
+                              color: AppColors.textMuted, fontSize: 12),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Flexible(
+                        child: Text(
+                          strings.footerTagline,
+                          style: const TextStyle(
+                              color: AppColors.textMuted, fontSize: 12),
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
           ],
         ),
       ),

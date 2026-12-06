@@ -221,8 +221,7 @@ class _HeroSectionState extends State<_HeroSection>
                 : Column(
                     children: [
                       _buildCopy(context),
-                      const SizedBox(height: 56),
-                      _buildVisual(context),
+                      // Sur mobile, le visuel est déjà intégré dans _buildCopy
                     ],
                   ),
           ),
@@ -268,9 +267,40 @@ class _HeroSectionState extends State<_HeroSection>
             .animate()
             .fadeIn(duration: 500.ms, delay: 750.ms);
 
+    if (isMobile) {
+      // ── Layout mobile : titre → specs → mockups → bouton télécharger ──
+      final visualWidget = widget.disableAnimations
+          ? _buildVisual(context)
+          : _buildVisual(context)
+              .animate()
+              .fadeIn(duration: 700.ms, delay: 500.ms)
+              .slideY(begin: 0.04, end: 0, duration: 700.ms, delay: 500.ms);
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          badgeWidget,
+          const SizedBox(height: 20),
+          titleWidget,
+          const SizedBox(height: 24),
+          // Specs juste sous le titre
+          specsWidget,
+          const SizedBox(height: 36),
+          // Mockups téléphone
+          visualWidget,
+          const SizedBox(height: 36),
+          // Description
+          descWidget,
+          const SizedBox(height: 32),
+          // Bouton Télécharger en bas
+          ctaWidget,
+        ],
+      );
+    }
+
+    // ── Layout desktop : ordre classique ──
     return Column(
-      crossAxisAlignment:
-          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         badgeWidget,
         const SizedBox(height: 20),
@@ -690,7 +720,6 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
               disableAnimations: widget.disableAnimations,
             ),
             const SizedBox(height: 56),
-
             if (isDesktop)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -947,7 +976,6 @@ class _BentoFeaturesSection extends StatelessWidget {
               disableAnimations: disableAnimations,
             ),
             const SizedBox(height: 56),
-
             if (isDesktop)
               IntrinsicHeight(
                 child: Row(
@@ -1411,7 +1439,8 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
           ),
           Row(
             children: [
-              const Icon(Icons.cloud_done_rounded, color: AppColors.gold, size: 18),
+              const Icon(Icons.cloud_done_rounded,
+                  color: AppColors.gold, size: 18),
               const SizedBox(width: 8),
               Text(
                 widget.strings.bentoSyncAccount,
@@ -1688,7 +1717,8 @@ class _FaqSectionState extends State<_FaqSection> {
               children: [
                 Text(
                   widget.strings.faqContactPrefix,
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 15),
+                  style:
+                      const TextStyle(color: AppColors.textMuted, fontSize: 15),
                 ),
                 MouseRegion(
                   cursor: SystemMouseCursors.click,
@@ -1707,7 +1737,6 @@ class _FaqSectionState extends State<_FaqSection> {
               ],
             ),
             const SizedBox(height: 52),
-
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 820),
               child: Column(
