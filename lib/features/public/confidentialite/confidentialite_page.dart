@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -74,7 +73,8 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     Text(
                       strings.legalPageTitle,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.fraunces(
+                      style: TextStyle(
+                        fontFamily: 'Fraunces',
                         fontSize: isMobile ? 30 : 44,
                         fontWeight: FontWeight.w700,
                         color: AppColors.text,
@@ -161,9 +161,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             onTap: () => _scrollTo(_privacyKey, 0),
           ),
           _TocButton(
-            title: strings.isFr
-                ? '2. Données collectées'
-                : '2. Collected Data',
+            title: strings.isFr ? '2. Données collectées' : '2. Collected Data',
             isActive: _activeSectionIndex == 1,
             onTap: () => _scrollTo(_dataKey, 1),
           ),
@@ -263,7 +261,8 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     isFr
                         ? 'Pour toute question relative à la protection de votre vie privée ou pour exercer vos droits légaux (accès, rectification, suppression), vous pouvez nous contacter directement par courriel à : '
                         : 'For any inquiry regarding privacy or to exercise your rights (access, rectification, erasure), contact us directly at: ',
-                    style: const TextStyle(color: AppColors.textMuted, height: 1.6),
+                    style: const TextStyle(
+                        color: AppColors.textMuted, height: 1.6),
                   ),
                   InkWell(
                     onTap: _openEmail,
@@ -407,9 +406,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     : 'Open the Settings tab > Scroll to the bottom > Tap "Permanently delete my account".',
               ),
               _BulletPoint(
-                title: isFr
-                    ? 'Effacement immédiat : '
-                    : 'Immediate deletion: ',
+                title: isFr ? 'Effacement immédiat : ' : 'Immediate deletion: ',
                 body: isFr
                     ? 'Cette action entraîne la suppression instantanée et irréversible de l\'ensemble de vos données locales et de tous vos enregistrements sur les serveurs distants.'
                     : 'This action triggers the immediate, irreversible deletion of all local storage and all remote cloud records.',
@@ -420,7 +417,8 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     isFr
                         ? 'Vous pouvez également formuler une demande de suppression par email à '
                         : 'You can also request account deletion by emailing ',
-                    style: const TextStyle(color: AppColors.textMuted, height: 1.6),
+                    style: const TextStyle(
+                        color: AppColors.textMuted, height: 1.6),
                   ),
                   InkWell(
                     onTap: _openEmail,
@@ -436,7 +434,8 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     isFr
                         ? '. Votre demande sera traitée sous 48 heures ouvrées.'
                         : '. Your request will be fulfilled within 48 business hours.',
-                    style: const TextStyle(color: AppColors.textMuted, height: 1.6),
+                    style: const TextStyle(
+                        color: AppColors.textMuted, height: 1.6),
                   ),
                 ],
               ),
@@ -628,7 +627,8 @@ class _LegalArticle extends StatelessWidget {
               Expanded(
                 child: Text(
                   '$number. $title',
-                  style: GoogleFonts.fraunces(
+                  style: TextStyle(
+                    fontFamily: 'Fraunces',
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -34,23 +33,37 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.didChangeDependencies();
     if (!_imagesPrecached) {
       _imagesPrecached = true;
-      const assetImages = [
+
+      // Uniquement les images visibles sans scroll (above-the-fold)
+      // Les autres sont chargées en différé après que le Hero est affiché
+      const criticalImages = [
         'assets/screenshots/Dashboard.png',
-        'assets/screenshots/Cours.png',
         'assets/screenshots/phone_frame.png',
-        'assets/screenshots/Ngenou2.png',
-        'assets/screenshots/Defis1.png',
-        'assets/screenshots/Defis2.png',
-        'assets/screenshots/Assets1.png',
-        'assets/screenshots/Assets2.png',
-        'assets/screenshots/EmploieDetemps1.png',
-        'assets/screenshots/EmploieDEtemps2.png',
         'assets/images/logo.png',
-        'assets/images/logo_full.png',
       ];
-      for (final asset in assetImages) {
+      for (final asset in criticalImages) {
         precacheImage(AssetImage(asset), context);
       }
+
+      // Images secondaires chargées en différé (après 500ms) pour ne pas
+      // bloquer l'affichage initial du Hero
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (!mounted) return;
+        const deferredImages = [
+          'assets/screenshots/Cours.png',
+          'assets/screenshots/Ngenou2.png',
+          'assets/screenshots/Defis1.png',
+          'assets/screenshots/Defis2.png',
+          'assets/screenshots/Assets1.png',
+          'assets/screenshots/Assets2.png',
+          'assets/screenshots/EmploieDetemps1.png',
+          'assets/screenshots/EmploieDEtemps2.png',
+          'assets/images/logo_full.png',
+        ];
+        for (final asset in deferredImages) {
+          precacheImage(AssetImage(asset), context);
+        }
+      });
     }
   }
 
@@ -340,7 +353,8 @@ class _HeroSectionState extends State<_HeroSection>
           const SizedBox(width: 8),
           Text(
             widget.strings.heroBadge,
-            style: GoogleFonts.manrope(
+            style: const TextStyle(
+              fontFamily: 'Manrope',
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: AppColors.cyan,
@@ -356,7 +370,8 @@ class _HeroSectionState extends State<_HeroSection>
     return RichText(
       textAlign: isMobile ? TextAlign.center : TextAlign.start,
       text: TextSpan(
-        style: GoogleFonts.fraunces(
+        style: TextStyle(
+          fontFamily: 'Fraunces',
           fontSize: isMobile ? 36 : 56,
           fontWeight: FontWeight.w800,
           color: AppColors.text,
@@ -388,7 +403,8 @@ class _HeroSectionState extends State<_HeroSection>
     return Text(
       widget.strings.heroDesc,
       textAlign: isMobile ? TextAlign.center : TextAlign.start,
-      style: GoogleFonts.manrope(
+      style: TextStyle(
+        fontFamily: 'Manrope',
         fontSize: isMobile ? 15 : 17,
         color: AppColors.textMuted,
         height: 1.65,
@@ -556,7 +572,8 @@ class _ExploreButtonState extends State<_ExploreButton> {
             children: [
               Text(
                 widget.label,
-                style: GoogleFonts.manrope(
+                style: const TextStyle(
+                  fontFamily: 'Manrope',
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.text,
@@ -861,7 +878,8 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                 Expanded(
                   child: Text(
                     tab.title,
-                    style: GoogleFonts.manrope(
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: isSelected ? AppColors.text : AppColors.textMuted,
@@ -1188,7 +1206,8 @@ class _BentoCardState extends State<_BentoCard> {
                 const SizedBox(height: 18),
                 Text(
                   widget.title,
-                  style: GoogleFonts.fraunces(
+                  style: const TextStyle(
+                    fontFamily: 'Fraunces',
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
@@ -1616,7 +1635,8 @@ class _DownloadCtaSection extends StatelessWidget {
       children: [
         Text(
           strings.ctaTitle,
-          style: GoogleFonts.fraunces(
+          style: const TextStyle(
+            fontFamily: 'Fraunces',
             fontSize: 28,
             fontWeight: FontWeight.w700,
             color: AppColors.text,
@@ -1787,7 +1807,8 @@ class _FaqSectionState extends State<_FaqSection> {
                           ),
                           title: Text(
                             item.question,
-                            style: GoogleFonts.manrope(
+                            style: const TextStyle(
+                              fontFamily: 'Manrope',
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: AppColors.text,
@@ -1858,7 +1879,8 @@ class _SectionHeader extends StatelessWidget {
     Widget titleWidget = Text(
       title,
       textAlign: TextAlign.center,
-      style: GoogleFonts.fraunces(
+      style: TextStyle(
+        fontFamily: 'Fraunces',
         fontSize: isMobile ? 26 : 34,
         fontWeight: FontWeight.w700,
         color: AppColors.text,
@@ -1880,7 +1902,8 @@ class _SectionHeader extends StatelessWidget {
         child: Text(
           subtitle!,
           textAlign: TextAlign.center,
-          style: GoogleFonts.manrope(
+          style: TextStyle(
+            fontFamily: 'Manrope',
             fontSize: isMobile ? 15 : 16.5,
             color: AppColors.textMuted,
             height: 1.6,

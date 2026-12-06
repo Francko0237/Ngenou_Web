@@ -3,7 +3,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../../core/models/app_release.dart';
 import '../../../core/models/release_feature.dart';
 import '../../../core/supabase/providers.dart';
@@ -207,7 +206,8 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               existing == null
                   ? 'Ajouter une fonctionnalité'
                   : 'Modifier la fonctionnalité',
-              style: GoogleFonts.fraunces(fontSize: 20, color: AppColors.text),
+              style: const TextStyle(
+                  fontFamily: 'Fraunces', fontSize: 20, color: AppColors.text),
             ),
             content: SingleChildScrollView(
               child: SizedBox(
@@ -527,7 +527,8 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             const SizedBox(width: 12),
             Text(
               isEditing ? 'Modifier la version' : 'Créer une nouvelle version',
-              style: GoogleFonts.fraunces(
+              style: const TextStyle(
+                fontFamily: 'Fraunces',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text,
@@ -926,7 +927,8 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             const SizedBox(width: 10),
             Text(
               platform,
-              style: GoogleFonts.manrope(
+              style: const TextStyle(
+                fontFamily: 'Manrope',
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text,
@@ -1186,7 +1188,8 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     children: [
                       Text(
                         title,
-                        style: GoogleFonts.manrope(
+                        style: const TextStyle(
+                          fontFamily: 'Manrope',
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,

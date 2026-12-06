@@ -2040,7 +2040,6 @@ cross_file
 cupertino_ui
 flutter_plugin_android_lifecycle
 flutter_shaders
-google_fonts
 listen
 material_ui
 path_provider

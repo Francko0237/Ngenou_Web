@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/models/app_release.dart';
@@ -77,7 +76,8 @@ class NouveautesPage extends ConsumerWidget {
                     Text(
                       strings.changelogTitle,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.fraunces(
+                      style: TextStyle(
+                        fontFamily: 'Fraunces',
                         fontSize: isMobile ? 32 : 44,
                         fontWeight: FontWeight.w700,
                         color: AppColors.text,
@@ -326,7 +326,8 @@ class _ReleaseCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   release.title,
-                  style: GoogleFonts.fraunces(
+                  style: TextStyle(
+                    fontFamily: 'Fraunces',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
@@ -356,7 +357,8 @@ class _ReleaseCard extends StatelessWidget {
                     strings.isFr
                         ? 'Fonctionnalités & Améliorations'
                         : 'Features & Improvements',
-                    style: GoogleFonts.manrope(
+                    style: const TextStyle(
+                      fontFamily: 'Manrope',
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.text,

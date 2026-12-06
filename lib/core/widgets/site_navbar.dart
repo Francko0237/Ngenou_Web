@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
 import 'download_button.dart';
@@ -76,7 +75,8 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
             // Barre de navigation flottante en pilule avec backdrop blur
             Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(999),
                   child: BackdropFilter(
@@ -137,7 +137,8 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                                   const SizedBox(width: 8),
                                   Text(
                                     'Ngenou',
-                                    style: GoogleFonts.fraunces(
+                                    style: const TextStyle(
+                                      fontFamily: 'Fraunces',
                                       fontSize: 20,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.text,
@@ -156,7 +157,8 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                               const LanguageSwitcher(isCompact: true),
                               const SizedBox(width: 6),
                               _AnimatedMenuButton(
-                                onPressed: () => _openMobileMenu(context, strings),
+                                onPressed: () =>
+                                    _openMobileMenu(context, strings),
                               ),
                             ],
                           ),
@@ -217,7 +219,8 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                         const SizedBox(width: 12),
                         Text(
                           'Ngenou',
-                          style: GoogleFonts.fraunces(
+                          style: const TextStyle(
+                            fontFamily: 'Fraunces',
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
                             color: AppColors.text,
@@ -319,7 +322,9 @@ class _AnimatedMenuButtonState extends State<_AnimatedMenuButton> {
           ),
           child: Icon(
             Icons.menu_rounded,
-            color: _hovering ? AppColors.text : AppColors.text.withValues(alpha: 0.85),
+            color: _hovering
+                ? AppColors.text
+                : AppColors.text.withValues(alpha: 0.85),
             size: 24,
           ),
         ),
@@ -378,7 +383,8 @@ class _MobileMenuSheet extends StatelessWidget {
                       children: [
                         Text(
                           strings.navNavigationTitle,
-                          style: GoogleFonts.fraunces(
+                          style: const TextStyle(
+                            fontFamily: 'Fraunces',
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textMuted,
@@ -498,7 +504,8 @@ class _MenuTileState extends State<_MenuTile> {
               Expanded(
                 child: Text(
                   widget.title,
-                  style: GoogleFonts.manrope(
+                  style: const TextStyle(
+                    fontFamily: 'Manrope',
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.text,
@@ -553,7 +560,9 @@ class _NavLinkState extends State<_NavLink> {
             child: Text(
               widget.title,
               style: TextStyle(
-                color: _hovering ? AppColors.text : AppColors.text.withValues(alpha: 0.80),
+                color: _hovering
+                    ? AppColors.text
+                    : AppColors.text.withValues(alpha: 0.80),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),

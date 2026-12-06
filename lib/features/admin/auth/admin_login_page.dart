@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
@@ -179,7 +178,8 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                     Center(
                       child: Text(
                         'Espace Administration',
-                        style: GoogleFonts.fraunces(
+                        style: const TextStyle(
+                          fontFamily: 'Fraunces',
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,

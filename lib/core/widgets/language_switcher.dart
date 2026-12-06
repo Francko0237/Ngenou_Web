@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../localization/app_language.dart';
 import '../theme/app_colors.dart';
 
@@ -143,7 +142,8 @@ class _Slot extends StatelessWidget {
           child: Center(
             child: AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 180),
-              style: GoogleFonts.manrope(
+              style: TextStyle(
+                fontFamily: 'Manrope',
                 fontSize: isCompact ? 11.0 : 12.0,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                 color: isSelected

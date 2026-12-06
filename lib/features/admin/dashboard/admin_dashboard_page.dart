@@ -2,7 +2,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../../../core/models/app_release.dart';
 import '../../../core/supabase/providers.dart';
@@ -162,7 +161,8 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
             const SizedBox(width: 12),
             Text(
               'Console Admin Ngenou',
-              style: GoogleFonts.fraunces(
+              style: const TextStyle(
+                fontFamily: 'Fraunces',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.text,
@@ -483,7 +483,8 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
             children: [
               Text(
                 value,
-                style: GoogleFonts.manrope(
+                style: const TextStyle(
+                  fontFamily: 'Manrope',
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                   color: AppColors.text,
@@ -622,7 +623,8 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         const SizedBox(height: 12),
         Text(
           release.title,
-          style: GoogleFonts.manrope(
+          style: const TextStyle(
+            fontFamily: 'Manrope',
             fontSize: 17,
             fontWeight: FontWeight.w700,
             color: AppColors.text,

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
@@ -63,7 +62,8 @@ class SiteFooter extends ConsumerWidget {
                           Flexible(
                             child: Text(
                               'Ngenou',
-                              style: GoogleFonts.fraunces(
+                              style: const TextStyle(
+                                fontFamily: 'Fraunces',
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.text,

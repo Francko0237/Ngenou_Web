@@ -1,14 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 /// Configuration du thème global Material 3 de Ngenou Web
+/// Les polices Manrope et Fraunces sont bundlées localement (assets/fonts/)
+/// et déclarées dans pubspec.yaml — plus de dépendance google_fonts au runtime.
 class AppTheme {
   AppTheme._();
 
   static ThemeData get darkTheme {
-    // Évite le conflit TextTheme entre material_ui et flutter
-    // en construisant chaque style directement.
     final base = ThemeData.dark();
 
     return ThemeData(
@@ -26,70 +25,83 @@ class AppTheme {
         onError: Colors.white,
       ),
       textTheme: base.textTheme.copyWith(
-        displayLarge: GoogleFonts.fraunces(
+        displayLarge: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.5,
           fontSize: base.textTheme.displayLarge?.fontSize,
         ),
-        displayMedium: GoogleFonts.fraunces(
+        displayMedium: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.5,
           fontSize: base.textTheme.displayMedium?.fontSize,
         ),
-        displaySmall: GoogleFonts.fraunces(
+        displaySmall: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.3,
           fontSize: base.textTheme.displaySmall?.fontSize,
         ),
-        headlineLarge: GoogleFonts.fraunces(
+        headlineLarge: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w700,
           fontSize: base.textTheme.headlineLarge?.fontSize,
         ),
-        headlineMedium: GoogleFonts.fraunces(
+        headlineMedium: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w600,
           fontSize: base.textTheme.headlineMedium?.fontSize,
         ),
-        headlineSmall: GoogleFonts.fraunces(
+        headlineSmall: TextStyle(
+          fontFamily: 'Fraunces',
           color: AppColors.text,
           fontWeight: FontWeight.w600,
           fontSize: base.textTheme.headlineSmall?.fontSize,
         ),
-        titleLarge: GoogleFonts.manrope(
+        titleLarge: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.text,
           fontWeight: FontWeight.w700,
           fontSize: base.textTheme.titleLarge?.fontSize,
         ),
-        titleMedium: GoogleFonts.manrope(
+        titleMedium: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.text,
           fontWeight: FontWeight.w600,
           fontSize: base.textTheme.titleMedium?.fontSize,
         ),
-        titleSmall: GoogleFonts.manrope(
+        titleSmall: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.textMuted,
           fontWeight: FontWeight.w500,
           fontSize: base.textTheme.titleSmall?.fontSize,
         ),
-        bodyLarge: GoogleFonts.manrope(
+        bodyLarge: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.text,
           height: 1.6,
           fontSize: base.textTheme.bodyLarge?.fontSize,
         ),
-        bodyMedium: GoogleFonts.manrope(
+        bodyMedium: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.textMuted,
           height: 1.5,
           fontSize: base.textTheme.bodyMedium?.fontSize,
         ),
-        bodySmall: GoogleFonts.manrope(
+        bodySmall: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.textMuted,
           height: 1.4,
           fontSize: base.textTheme.bodySmall?.fontSize,
         ),
-        labelLarge: GoogleFonts.manrope(
+        labelLarge: TextStyle(
+          fontFamily: 'Manrope',
           color: AppColors.text,
           fontWeight: FontWeight.w600,
           fontSize: base.textTheme.labelLarge?.fontSize,
@@ -140,7 +152,8 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.manrope(
+          textStyle: const TextStyle(
+            fontFamily: 'Manrope',
             fontWeight: FontWeight.w700,
             fontSize: 15,
           ),
@@ -154,7 +167,8 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.manrope(
+          textStyle: const TextStyle(
+            fontFamily: 'Manrope',
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
