@@ -353,5 +353,53 @@
   </div>
 
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Masque le loading screen dès que Flutter est prêt à afficher
+    // Fonctionne sur tous les navigateurs, y compris Chrome mobile
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loading-indicator');
+      if (!loader) return;
+
+      // On patche _flutter.loader.load pour intercepter onEntrypointLoaded
+      var _originalLoad = window._flutter && window._flutter.loader && window._flutter.loader.load;
+
+      function hideLoader() {
+        if (!loader) return;
+        loader.style.transition = 'opacity 0.4s ease';
+        loader.style.opacity = '0';
+        setTimeout(function () {
+          if (loader && loader.parentNode) {
+            loader.parentNode.removeChild(loader);
+          }
+        }, 420);
+      }
+
+      // Stratégie 1 : MutationObserver — dès que Flutter injecte le canvas/flt-glass-pane
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var nodes = mutations[i].addedNodes;
+          for (var j = 0; j < nodes.length; j++) {
+            var n = nodes[j];
+            if (n.tagName === 'FLT-GLASS-PANE' || n.tagName === 'FLUTTER-VIEW' ||
+                (n.id && n.id === 'flutter_target') ||
+                (n.tagName === 'CANVAS') ||
+                (n.className && typeof n.className === 'string' && n.className.includes('flt'))) {
+              hideLoader();
+              observer.disconnect();
+              return;
+            }
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      // Stratégie 2 : Timeout de sécurité — au bout de 12s on force la disparition
+      // (cas extrême où l'observer rate l'événement)
+      setTimeout(function () {
+        observer.disconnect();
+        hideLoader();
+      }, 12000);
+    });
+  </script>
 </body>
 </html>
