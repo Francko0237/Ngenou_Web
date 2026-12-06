@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
+import 'blur_placeholder_image.dart';
 
 /// Widget de présentation double smartphone réaliste en composition décalée
 /// avec animations de flottement discrètes et effets de profondeur immersifs.
@@ -192,8 +193,8 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
     );
   }
 
-  Widget _buildStatic(
-      double phoneWidth, double phoneHeight, double totalHeight, Color accentGlow) {
+  Widget _buildStatic(double phoneWidth, double phoneHeight, double totalHeight,
+      Color accentGlow) {
     return SizedBox(
       width: widget.width,
       height: totalHeight,
@@ -332,8 +333,8 @@ class _RealisticPhone extends StatelessWidget {
           children: [
             // ── A. Fond d'écran sombre ──────────────────────────────────────
             Padding(
-              padding:
-                  EdgeInsets.fromLTRB(leftInset, topInset, rightInset, bottomInset),
+              padding: EdgeInsets.fromLTRB(
+                  leftInset, topInset, rightInset, bottomInset),
               child: Container(
                 decoration: BoxDecoration(
                   color: const Color(0xFF0A101D),
@@ -350,23 +351,10 @@ class _RealisticPhone extends StatelessWidget {
               bottom: bottomInset,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(screenRadius - 2),
-                child: Image.asset(
-                  imagePath,
-                  fit: BoxFit.cover,
-                  filterQuality: FilterQuality.medium,
-                  gaplessPlayback: true,
-                  cacheWidth: (width * 2.2).toInt(),
-                  cacheHeight: (height * 2.2).toInt(),
-                  errorBuilder: (context, error, _) => Container(
-                    color: const Color(0xFF0D172A),
-                    child: const Center(
-                      child: Icon(
-                        Icons.image_not_supported_rounded,
-                        color: Color(0xFF384E75),
-                        size: 28,
-                      ),
-                    ),
-                  ),
+                child: BlurPlaceholderImage(
+                  imagePath: imagePath,
+                  width: width,
+                  height: height,
                 ),
               ),
             ),
@@ -408,7 +396,8 @@ class _RealisticPhone extends StatelessWidget {
                 gaplessPlayback: true,
                 cacheWidth: (width * 2.2).toInt(),
                 cacheHeight: (height * 2.2).toInt(),
-                errorBuilder: (context, error, _) => _fallbackFrame(screenRadius),
+                errorBuilder: (context, error, _) =>
+                    _fallbackFrame(screenRadius),
               ),
             ),
           ],

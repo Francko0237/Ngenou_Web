@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
+import 'blur_placeholder_image.dart';
 
 /// Maquette de smartphone réaliste pour présenter les captures d'écran de l'application
 /// Utilise le châssis matériel réaliste avec reflets et caméra poinçon
@@ -101,23 +102,10 @@ class PhoneMockup extends StatelessWidget {
                               ),
                             ),
                           )
-                        : Image.asset(
-                            imagePath,
-                            fit: BoxFit.cover,
-                            filterQuality: FilterQuality.medium,
-                            gaplessPlayback: true,
-                            cacheWidth: (width * 2.2).toInt(),
-                            cacheHeight: (calculatedHeight * 2.2).toInt(),
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                              color: AppColors.card,
-                              child: const Center(
-                                child: Icon(
-                                  Icons.image_not_supported_rounded,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ),
+                        : BlurPlaceholderImage(
+                            imagePath: imagePath,
+                            width: width,
+                            height: calculatedHeight,
                           ),
                   ),
                 ),
