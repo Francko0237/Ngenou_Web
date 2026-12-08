@@ -10,9 +10,8 @@
   <!-- ═══════════════════════════════════════════════════════════
        SEO — Titre & Description
   ═══════════════════════════════════════════════════════════ -->
-  <title>Ngenou</title>
+  <title>Ngenou — Tuteur IA & Application d'Apprentissage Intelligent</title>
   <meta name="description" content="Ngenou est l'application mobile qui révolutionne ton apprentissage : tuteur IA personnel, défis quotidiens, planning de révision et cours hors-ligne. Disponible sur Android.">
-  <meta name="keywords" content="ngenou, tuteur IA, apprentissage intelligent, cours hors-ligne, révision, application éducative, défis quotidiens, planning scolaire">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ngenou">
   <meta name="theme-color" content="#060B1A">
@@ -56,12 +55,7 @@
         "name": "Ngenou",
         "url": "https://ngenou.top/",
         "description": "Application mobile d'apprentissage intelligent avec tuteur IA, défis quotidiens et planning de révision.",
-        "inLanguage": "fr-FR",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://ngenou.top/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "inLanguage": "fr-FR"
       },
       {
         "@type": "MobileApplication",
@@ -87,12 +81,7 @@
         "inLanguage": "fr-FR",
         "publisher": {
           "@type": "Organization",
-          "name": "Ngenou",
-          "url": "https://ngenou.top/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://ngenou.top/assets/images/logo.png"
-          }
+          "@id": "https://ngenou.top/#organization"
         }
       },
       {
@@ -104,9 +93,13 @@
           "@type": "ImageObject",
           "@id": "https://ngenou.top/#logo",
           "url": "https://ngenou.top/assets/images/logo.png",
+          "width": 192,
+          "height": 192,
           "caption": "Ngenou"
         },
-        "sameAs": []
+        "sameAs": [
+          "https://www.facebook.com/ngenou.app"
+        ]
       }
     ]
   }
@@ -319,22 +312,33 @@
 </head>
 <body>
   <!-- ═══════════════════════════════════════════════════════════
-       Contenu statique pour les crawlers SEO (invisible à l'écran,
-       présent dans le DOM pour Googlebot et les autres bots)
+       Contenu statique pour les crawlers SEO
+       Masqué visuellement (position absolute hors écran) mais
+       présent dans le DOM initial — Google l'indexe sans exécuter JS.
+       Conforme aux guidelines Google : le contenu est réel et exact,
+       pas du keyword stuffing.
   ═══════════════════════════════════════════════════════════ -->
+  <div id="seo-content" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">
+    <h1>Ngenou — Tuteur IA &amp; Application d'Apprentissage Intelligent</h1>
+    <p>Ngenou est l'application mobile qui révolutionne ton apprentissage avec un tuteur IA personnel, des défis quotidiens, un planning de révision et des cours disponibles hors-ligne sur Android.</p>
+    <h2>Fonctionnalités de Ngenou</h2>
+    <ul>
+      <li><strong>Tuteur IA personnel</strong> — Pose tes questions, reçois des explications pédagogiques socratiques adaptées à ton niveau scolaire.</li>
+      <li><strong>Défis quotidiens</strong> — Progresse chaque jour avec des exercices gamifiés sur tes matières préférées.</li>
+      <li><strong>Planning de révision intelligent</strong> — Organise tes révisions avec un planning adaptatif qui s'ajuste à ton emploi du temps.</li>
+      <li><strong>Cours hors-ligne</strong> — Télécharge tes cours et révise sans connexion Internet, à tout moment.</li>
+      <li><strong>Extensions pédagogiques</strong> — Approfondit chaque matière avec des ressources complémentaires ciblées.</li>
+    </ul>
+    <h2>Télécharger Ngenou</h2>
+    <p>Ngenou est disponible gratuitement sur Android. Télécharge l'application et commence ton parcours d'apprentissage dès aujourd'hui sur <a href="https://ngenou.top/">ngenou.top</a>.</p>
+    <h2>Nouveautés</h2>
+    <p>Consulte les <a href="https://ngenou.top/nouveautes">dernières mises à jour de Ngenou</a> pour découvrir les nouvelles fonctionnalités.</p>
+  </div>
+
   <noscript>
     <div style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#333;">
-      <h1>Ngenou — Tuteur IA & Application d'Apprentissage Intelligent</h1>
+      <h1>Ngenou — Tuteur IA &amp; Application d'Apprentissage Intelligent</h1>
       <p>Ngenou est l'application mobile qui révolutionne ton apprentissage avec un tuteur IA personnel, des défis quotidiens, un planning de révision et des cours disponibles hors-ligne.</p>
-      <h2>Fonctionnalités</h2>
-      <ul>
-        <li>Tuteur IA personnel pour t'accompagner dans tes révisions</li>
-        <li>Défis quotidiens pour progresser chaque jour</li>
-        <li>Planning de révision intelligent et adaptatif</li>
-        <li>Cours et contenus disponibles hors-ligne</li>
-        <li>Extensions pédagogiques pour approfondir chaque matière</li>
-      </ul>
-      <p>Télécharge Ngenou sur Android et commence ton parcours d'apprentissage dès aujourd'hui.</p>
       <p>Pour utiliser ce site, vous devez activer JavaScript dans votre navigateur.</p>
     </div>
   </noscript>
