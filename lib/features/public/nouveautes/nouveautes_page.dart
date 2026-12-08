@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/models/app_release.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/download_button.dart';
 import '../../../core/widgets/phone_mockup.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
@@ -441,35 +441,546 @@ class _ReleaseCard extends StatelessWidget {
               ),
             ),
 
-          // Action de téléchargement de l'APK de cette version
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-            decoration: const BoxDecoration(
-              color: Color(0xFF091124),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-              border: Border(
-                top: BorderSide(color: AppColors.cardBorder, width: 1),
+          // Action de téléchargement spécifique à cette version
+          _ReleaseDownloadBar(release: release, strings: strings),
+        ],
+      ),
+    );
+  }
+}
+
+// =============================================================================
+// Barre de téléchargement spécifique à une release
+// =============================================================================
+
+class _ReleaseDownloadBar extends StatelessWidget {
+  final AppRelease release;
+  final AppStrings strings;
+
+  const _ReleaseDownloadBar({
+    required this.release,
+    required this.strings,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final hasAny = release.hasAnyDownload;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+      decoration: const BoxDecoration(
+        color: Color(0xFF091124),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        border: Border(
+          top: BorderSide(color: AppColors.cardBorder, width: 1),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Info platefformes disponibles
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                strings.isFr
+                    ? 'Télécharger cette version'
+                    : 'Download this version',
+                style: const TextStyle(
+                  color: AppColors.text,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  if (release.apkUrl != null && release.apkUrl!.isNotEmpty)
+                    _PlatformBadge(
+                        label: 'Android', color: const Color(0xFF3DDC84)),
+                  if (release.windowsUrl != null &&
+                      release.windowsUrl!.isNotEmpty) ...[
+                    const SizedBox(width: 6),
+                    _PlatformBadge(
+                        label: 'Windows', color: const Color(0xFF0078D4)),
+                  ],
+                  if (release.linuxUrl != null &&
+                      release.linuxUrl!.isNotEmpty) ...[
+                    const SizedBox(width: 6),
+                    _PlatformBadge(
+                        label: 'Linux', color: const Color(0xFFE8A034)),
+                  ],
+                  if (!hasAny)
+                    Text(
+                      strings.isFr ? 'Bientôt disponible' : 'Coming soon',
+                      style: const TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+
+          // Bouton télécharger
+          if (hasAny)
+            _ReleaseDownloadButton(release: release, strings: strings),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlatformBadge extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _PlatformBadge({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+// =============================================================================
+// Bouton qui ouvre la bottom sheet de téléchargement
+// =============================================================================
+
+class _ReleaseDownloadButton extends StatefulWidget {
+  final AppRelease release;
+  final AppStrings strings;
+
+  const _ReleaseDownloadButton({
+    required this.release,
+    required this.strings,
+  });
+
+  @override
+  State<_ReleaseDownloadButton> createState() => _ReleaseDownloadButtonState();
+}
+
+class _ReleaseDownloadButtonState extends State<_ReleaseDownloadButton> {
+  bool _isHovered = false;
+
+  void _openSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => _ReleaseDownloadSheet(
+        release: widget.release,
+        strings: widget.strings,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: _openSheet,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: _isHovered
+                  ? [const Color(0xFF3CC8E8), const Color(0xFF29A8C8)]
+                  : [const Color(0xFF2BBAD8), const Color(0xFF1E9AB8)],
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  strings.isFr
-                      ? 'Fichier d\'installation Android'
-                      : 'Android Installation File',
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 13,
-                  ),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: _isHovered
+                ? [
+                    BoxShadow(
+                      color: AppColors.cyan.withValues(alpha: 0.4),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ]
+                : [],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.download_rounded, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                widget.strings.isFr ? 'Télécharger' : 'Download',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
                 ),
-                const DownloadButton(
-                  isCompact: true,
-                ),
-              ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// =============================================================================
+// Bottom sheet de téléchargement d'une version spécifique
+// =============================================================================
+
+class _ReleaseDownloadSheet extends StatelessWidget {
+  final AppRelease release;
+  final AppStrings strings;
+
+  const _ReleaseDownloadSheet({
+    required this.release,
+    required this.strings,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 600;
+
+    // Plateformes disponibles uniquement
+    final platforms = <_SheetPlatformEntry>[];
+    if (release.apkUrl != null && release.apkUrl!.isNotEmpty) {
+      platforms.add(_SheetPlatformEntry(
+        label: 'Android',
+        sublabel: 'APK universel',
+        icon: Icons.android_rounded,
+        color: const Color(0xFF3DDC84),
+        url: release.apkUrl!,
+        fileSize: release.apkSize,
+      ));
+    }
+    if (release.windowsUrl != null && release.windowsUrl!.isNotEmpty) {
+      platforms.add(_SheetPlatformEntry(
+        label: 'Windows',
+        sublabel: 'Installateur .exe',
+        icon: Icons.laptop_windows_rounded,
+        color: const Color(0xFF0078D4),
+        url: release.windowsUrl!,
+        fileSize: release.windowsSize,
+      ));
+    }
+    if (release.linuxUrl != null && release.linuxUrl!.isNotEmpty) {
+      platforms.add(_SheetPlatformEntry(
+        label: 'Linux',
+        sublabel: '.deb / AppImage',
+        icon: Icons.terminal_rounded,
+        color: const Color(0xFFE8A034),
+        url: release.linuxUrl!,
+        fileSize: release.linuxSize,
+      ));
+    }
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFF0A1428),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        border: Border(
+          top: BorderSide(color: AppColors.cardBorder),
+          left: BorderSide(color: AppColors.cardBorder),
+          right: BorderSide(color: AppColors.cardBorder),
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(
+        24,
+        20,
+        24,
+        24 + MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Handle
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: AppColors.cardBorder,
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
+          const SizedBox(height: 20),
+
+          // Titre : nom de l'app + version
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.cyan.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.download_for_offline_rounded,
+                  color: AppColors.cyan,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Ngenou',
+                      style: TextStyle(
+                        fontFamily: 'Fraunces',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                      ),
+                    ),
+                    Text(
+                      'Version ${release.versionName}',
+                      style: const TextStyle(
+                        color: AppColors.cyan,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Bouton fermer
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.cardBorder.withValues(alpha: 0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.close_rounded,
+                    color: AppColors.textMuted,
+                    size: 18,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Divider(color: AppColors.cardBorder),
+          const SizedBox(height: 16),
+
+          // Sous-titre plateforme
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              strings.isFr
+                  ? 'Choisissez votre plateforme'
+                  : 'Choose your platform',
+              style: const TextStyle(
+                color: AppColors.textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Plateformes — colonne sur mobile, row sur desktop
+          isMobile
+              ? Column(
+                  children: platforms
+                      .asMap()
+                      .entries
+                      .map((e) => Padding(
+                            padding: EdgeInsets.only(top: e.key == 0 ? 0 : 10),
+                            child: _SheetPlatformTile(entry: e.value),
+                          ))
+                      .toList(),
+                )
+              : Row(
+                  children: platforms
+                      .asMap()
+                      .entries
+                      .map((e) => Expanded(
+                            child: Padding(
+                              padding:
+                                  EdgeInsets.only(left: e.key == 0 ? 0 : 10),
+                              child: _SheetPlatformTile(entry: e.value),
+                            ),
+                          ))
+                      .toList(),
+                ),
+
+          const SizedBox(height: 8),
         ],
+      ),
+    );
+  }
+}
+
+// =============================================================================
+// Entrée de plateforme dans la sheet
+// =============================================================================
+
+class _SheetPlatformEntry {
+  final String label;
+  final String sublabel;
+  final IconData icon;
+  final Color color;
+  final String url;
+  final String? fileSize;
+
+  const _SheetPlatformEntry({
+    required this.label,
+    required this.sublabel,
+    required this.icon,
+    required this.color,
+    required this.url,
+    this.fileSize,
+  });
+}
+
+class _SheetPlatformTile extends StatefulWidget {
+  final _SheetPlatformEntry entry;
+  const _SheetPlatformTile({required this.entry});
+
+  @override
+  State<_SheetPlatformTile> createState() => _SheetPlatformTileState();
+}
+
+class _SheetPlatformTileState extends State<_SheetPlatformTile> {
+  bool _isHovered = false;
+
+  Future<void> _launch() async {
+    final uri = Uri.parse(widget.entry.url);
+    try {
+      await launchUrl(uri,
+          mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
+      if (mounted) Navigator.pop(context);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Impossible de démarrer le téléchargement.'),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.entry.color;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: _launch,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: _isHovered
+                ? c.withValues(alpha: 0.12)
+                : const Color(0xFF0D1A30),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: _isHovered
+                  ? c.withValues(alpha: 0.7)
+                  : c.withValues(alpha: 0.25),
+              width: _isHovered ? 1.6 : 1.2,
+            ),
+            boxShadow: _isHovered
+                ? [
+                    BoxShadow(
+                        color: c.withValues(alpha: 0.2),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4))
+                  ]
+                : [],
+          ),
+          child: Row(
+            children: [
+              // Icône
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: c.withValues(alpha: _isHovered ? 0.2 : 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(widget.entry.icon, color: c, size: 22),
+              ),
+              const SizedBox(width: 14),
+
+              // Label + sublabel
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.entry.label,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: _isHovered ? c : AppColors.text,
+                      ),
+                    ),
+                    Text(
+                      widget.entry.sublabel,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Taille + flèche
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (widget.entry.fileSize != null &&
+                      widget.entry.fileSize!.isNotEmpty)
+                    Text(
+                      widget.entry.fileSize!,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: c.withValues(alpha: _isHovered ? 0.25 : 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child:
+                        Icon(Icons.arrow_downward_rounded, color: c, size: 14),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
