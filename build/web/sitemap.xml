@@ -1,24 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://ngenou.top/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.ngenou.top/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ngenou.top/"/>
   </url>
 
   <url>
-    <loc>https://ngenou.top/nouveautes</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.ngenou.top/nouveautes</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://ngenou.top/confidentialite</loc>
+    <loc>https://www.ngenou.top/confidentialite</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

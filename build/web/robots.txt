@@ -3,8 +3,4 @@ Disallow: /admin
 Disallow: /admin/
 Allow: /
 
-# Sitemap
-Sitemap: https://ngenou.top/sitemap.xml
-
-# Google Verification (ajoute ton code après avoir vérifié dans Google Search Console)
-# google-site-verification: XXXXXXXXXXXXX
+Sitemap: https://www.ngenou.top/sitemap.xml
