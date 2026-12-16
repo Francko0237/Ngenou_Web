@@ -10,24 +10,25 @@
   <!-- ═══════════════════════════════════════════════════════════
        SEO — Titre & Description
   ═══════════════════════════════════════════════════════════ -->
-  <title>Ngenou — Tuteur IA & Application d'Apprentissage Intelligent</title>
-  <meta name="description" content="Ngenou est l'application mobile qui révolutionne ton apprentissage : tuteur IA personnel, défis quotidiens, planning de révision et cours hors-ligne. Disponible sur Android.">
+  <title>Ngenou — Application d'étude tout-en-un : cours, entraide, planning &amp; tuteur IA</title>
+  <meta name="description" content="Ngenou réunit au même endroit vos cours hors-ligne, groupes d'étude, planning de révision, défis quotidiens et un tuteur IA pédagogique. Apprenez sereinement du primaire à l'université sur Android et PC.">
+  <meta name="keywords" content="application d'étude, révision scolaire, entraide étudiante, groupes d'étude, planning de révision, cours hors-ligne, tuteur IA pédagogique, suivi progression scolaire, Ngenou">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ngenou">
   <meta name="theme-color" content="#060B1A">
-  <link rel="canonical" href="https://www.ngenou.top/">
+  <link id="canonical-link" rel="canonical" href="https://www.ngenou.top/">
 
   <!-- ═══════════════════════════════════════════════════════════
        Open Graph (Facebook, LinkedIn, WhatsApp…)
   ═══════════════════════════════════════════════════════════ -->
   <meta property="og:site_name" content="Ngenou">
-  <meta property="og:title" content="Ngenou — Tuteur IA & Application d'Apprentissage Intelligent">
-  <meta property="og:description" content="Tuteur IA personnel, défis quotidiens, planning de révision et cours hors-ligne. Télécharge Ngenou sur Android.">
-  <meta property="og:image" content="https://ngenou.top/assets/images/logo_full.png">
+  <meta property="og:title" content="Ngenou — Cours, entraide étudiante, planning &amp; tuteur IA">
+  <meta property="og:description" content="Centralisez vos cours hors-ligne, groupes d'étude, tâches de révision, défis quotidiens et un tuteur IA qui vous aide à comprendre. Disponible sur Android et Desktop.">
+  <meta property="og:image" content="https://www.ngenou.top/assets/images/logo_full.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ngenou — Application d'apprentissage intelligent">
-  <meta property="og:url" content="https://www.ngenou.top/">
+  <meta property="og:image:alt" content="Ngenou — Espace d'étude tout-en-un pour élèves et étudiants">
+  <meta id="og-url" property="og:url" content="https://www.ngenou.top/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
 
@@ -36,10 +37,10 @@
   ═══════════════════════════════════════════════════════════ -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ngenou_app">
-  <meta name="twitter:title" content="Ngenou — Tuteur IA & Apprentissage Intelligent">
-  <meta name="twitter:description" content="Tuteur IA personnel, défis quotidiens, planning de révision et cours hors-ligne. Télécharge Ngenou sur Android.">
-  <meta name="twitter:image" content="https://ngenou.top/assets/images/logo_full.png">
-  <meta name="twitter:image:alt" content="Ngenou — Application d'apprentissage intelligent">
+  <meta name="twitter:title" content="Ngenou — Application d'étude tout-en-un pour élèves et étudiants">
+  <meta name="twitter:description" content="Cours hors-ligne, groupes d'entraide, planning de révision, suivi de progression et tuteur IA pédagogique dans une seule application.">
+  <meta name="twitter:image" content="https://www.ngenou.top/assets/images/logo_full.png">
+  <meta name="twitter:image:alt" content="Ngenou — Espace d'étude tout-en-un">
 
   <!-- ═══════════════════════════════════════════════════════════
        JSON-LD — Données structurées Schema.org
@@ -110,12 +111,48 @@
        X-Robots-Tag dans vercel.json est la solution principale)
   ═══════════════════════════════════════════════════════════ -->
   <script>
-    if (window.location.pathname.startsWith('/admin')) {
-      var meta = document.createElement('meta');
-      meta.name = 'robots';
-      meta.content = 'noindex, nofollow';
-      document.head.appendChild(meta);
-    }
+    (function () {
+      var path = window.location.pathname || '/';
+      if (path.length > 1 && path.endsWith('/')) {
+        path = path.slice(0, -1);
+      }
+      var canonicalEl = document.getElementById('canonical-link');
+      var ogUrlEl = document.getElementById('og-url');
+      var descEl = document.querySelector('meta[name="description"]');
+      var robotsEl = document.querySelector('meta[name="robots"]');
+
+      if (path.startsWith('/admin')) {
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, nofollow');
+        if (canonicalEl) canonicalEl.setAttribute('href', 'https://www.ngenou.top' + path);
+        return;
+      }
+
+      var routeMeta = {
+        '/': {
+          title: 'Ngenou — Application d\'étude tout-en-un : cours, entraide, planning & tuteur IA',
+          desc: 'Ngenou réunit au même endroit vos cours hors-ligne, groupes d\'étude, planning de révision, défis quotidiens et un tuteur IA pédagogique.'
+        },
+        '/nouveautes': {
+          title: 'Nouveautés & mises à jour — Ngenou',
+          desc: 'Historique des versions, nouvelles fonctionnalités et améliorations de l\'application d\'étude Ngenou sur Android et PC.'
+        },
+        '/confidentialite': {
+          title: 'Politique de confidentialité & CGU — Ngenou',
+          desc: 'Conditions d\'utilisation, protection des données personnelles et droits des utilisateurs sur Ngenou.'
+        }
+      };
+
+      var info = routeMeta[path];
+      if (info) {
+        var url = 'https://www.ngenou.top' + (path === '/' ? '/' : path);
+        document.title = info.title;
+        if (descEl) descEl.setAttribute('content', info.desc);
+        if (canonicalEl) canonicalEl.setAttribute('href', url);
+        if (ogUrlEl) ogUrlEl.setAttribute('content', url);
+      } else {
+        if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
+      }
+    })();
   </script>
 
   <!-- ═══════════════════════════════════════════════════════════
@@ -318,29 +355,20 @@
        Conforme aux guidelines Google : le contenu est réel et exact,
        pas du keyword stuffing.
   ═══════════════════════════════════════════════════════════ -->
-  <div id="seo-content" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">
-    <h1>Ngenou — Tuteur IA &amp; Application d'Apprentissage Intelligent</h1>
-    <p>Ngenou est l'application mobile qui révolutionne ton apprentissage avec un tuteur IA personnel, des défis quotidiens, un planning de révision et des cours disponibles hors-ligne sur Android.</p>
-    <h2>Fonctionnalités de Ngenou</h2>
-    <ul>
-      <li><strong>Tuteur IA personnel</strong> — Pose tes questions, reçois des explications pédagogiques socratiques adaptées à ton niveau scolaire.</li>
-      <li><strong>Défis quotidiens</strong> — Progresse chaque jour avec des exercices gamifiés sur tes matières préférées.</li>
-      <li><strong>Planning de révision intelligent</strong> — Organise tes révisions avec un planning adaptatif qui s'ajuste à ton emploi du temps.</li>
-      <li><strong>Cours hors-ligne</strong> — Télécharge tes cours et révise sans connexion Internet, à tout moment.</li>
-      <li><strong>Extensions pédagogiques</strong> — Approfondit chaque matière avec des ressources complémentaires ciblées.</li>
-    </ul>
-    <h2>Télécharger Ngenou</h2>
-    <p>Ngenou est disponible gratuitement sur Android. Télécharge l'application et commence ton parcours d'apprentissage dès aujourd'hui sur <a href="https://ngenou.top/">ngenou.top</a>.</p>
-    <h2>Nouveautés</h2>
-    <p>Consulte les <a href="https://ngenou.top/nouveautes">dernières mises à jour de Ngenou</a> pour découvrir les nouvelles fonctionnalités.</p>
-  </div>
-
   <noscript>
-    <div style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#333;">
-      <h1>Ngenou — Tuteur IA &amp; Application d'Apprentissage Intelligent</h1>
-      <p>Ngenou est l'application mobile qui révolutionne ton apprentissage avec un tuteur IA personnel, des défis quotidiens, un planning de révision et des cours disponibles hors-ligne.</p>
-      <p>Pour utiliser ce site, vous devez activer JavaScript dans votre navigateur.</p>
-    </div>
+    <main style="font-family:sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#101B3A;line-height:1.6;">
+      <h1>Ngenou — Application d'étude tout-en-un pour élèves et étudiants</h1>
+      <p>Centralisez vos cours hors-ligne, groupes d'étude, entraide scolaire, planning de révision, défis quotidiens et un tuteur IA pédagogique dans une seule application.</p>
+      <h2>Tout ce qu'il faut pour réviser sereinement</h2>
+      <ul>
+        <li><strong>Cours structurés &amp; hors-ligne</strong> — Leçons organisées par matière et accessibles sans connexion, du primaire au supérieur.</li>
+        <li><strong>Réseau social d'entraide &amp; groupes d'étude</strong> — Posez vos questions, échangez avec vos camarades et travaillez en groupe sans vous disperser.</li>
+        <li><strong>Planning &amp; suivi de progression</strong> — Emploi du temps de révision, tâches quotidiennes, défis et bilan de maîtrise.</li>
+        <li><strong>Ngenou IA (tuteur pédagogique)</strong> — Un assistant qui pose les bonnes questions pour vous aider à comprendre par vous-même.</li>
+      </ul>
+      <p>Pages utiles : <a href="https://www.ngenou.top/">Accueil</a> · <a href="https://www.ngenou.top/nouveautes">Nouveautés</a> · <a href="https://www.ngenou.top/confidentialite">Confidentialité &amp; CGU</a></p>
+      <p>Pour accéder à l'interface interactive complète, activez JavaScript dans votre navigateur.</p>
+    </main>
   </noscript>
 
   <!-- Loading screen affiché pendant le chargement du bundle Flutter -->
@@ -350,7 +378,7 @@
       <img class="loader-logo" src="icons/Icon-192.png" alt="Logo Ngenou" width="92" height="92">
     </div>
     <div class="loader-name">Ngenou</div>
-    <div class="loader-tagline">Tuteur IA · Apprentissage Intelligent</div>
+    <div class="loader-tagline">Cours · Entraide · Planning · Tuteur IA</div>
     <div class="loader-bar-wrap">
       <div class="loader-bar"></div>
     </div>
