@@ -156,14 +156,11 @@ class _DesktopMockupState extends State<DesktopMockup>
                         ],
                       ),
                     ),
-                    AspectRatio(
-                      aspectRatio: 16 / 10,
-                      child: Image.asset(
-                        widget.imagePath,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
-                        filterQuality: FilterQuality.medium,
-                      ),
+                    Image.asset(
+                      widget.imagePath,
+                      width: double.infinity,
+                      fit: BoxFit.fitWidth,
+                      filterQuality: FilterQuality.medium,
                     ),
                   ],
                 ),
@@ -195,14 +192,11 @@ class _DesktopMockupState extends State<DesktopMockup>
                       ],
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: AspectRatio(
-                      aspectRatio: 16 / 10,
-                      child: Image.asset(
-                        widget.secondaryImagePath!,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
-                        filterQuality: FilterQuality.medium,
-                      ),
+                    child: Image.asset(
+                      widget.secondaryImagePath!,
+                      width: double.infinity,
+                      fit: BoxFit.fitWidth,
+                      filterQuality: FilterQuality.medium,
                     ),
                   ),
                 ),
