@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/desktop_mockup.dart';
 import '../../../core/widgets/download_button.dart';
 import '../../../core/widgets/gradient_text.dart';
 import '../../../core/widgets/dual_phone_mockup.dart';
@@ -37,8 +38,9 @@ class _HomePageState extends ConsumerState<HomePage> {
       // Uniquement les images visibles sans scroll (above-the-fold)
       // Les autres sont chargées en différé après que le Hero est affiché
       const criticalImages = [
-        'assets/screenshots/Dashboard.png',
-        'assets/screenshots/phone_frame.png',
+        'assets/screenshots/Mobile/Dashboard.png',
+        'assets/screenshots/Mobile/phone_frame.png',
+        'assets/screenshots/Desktop/Découvrir.png',
         'assets/images/logo.png',
       ];
       for (final asset in criticalImages) {
@@ -50,14 +52,21 @@ class _HomePageState extends ConsumerState<HomePage> {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (!mounted) return;
         const deferredImages = [
-          'assets/screenshots/Cours.png',
-          'assets/screenshots/Ngenou2.png',
-          'assets/screenshots/Defis1.png',
-          'assets/screenshots/Defis2.png',
-          'assets/screenshots/Assets1.png',
-          'assets/screenshots/Assets2.png',
-          'assets/screenshots/EmploieDetemps1.png',
-          'assets/screenshots/EmploieDEtemps2.png',
+          'assets/screenshots/Mobile/Cours.png',
+          'assets/screenshots/Mobile/Ngenou2.png',
+          'assets/screenshots/Mobile/Defis1.png',
+          'assets/screenshots/Mobile/Defis2.png',
+          'assets/screenshots/Mobile/Assets1.png',
+          'assets/screenshots/Mobile/Assets2.png',
+          'assets/screenshots/Mobile/EmploieDetemps1.png',
+          'assets/screenshots/Mobile/EmploieDEtemps2.png',
+          'assets/screenshots/Desktop/Cours.png',
+          'assets/screenshots/Desktop/IA_Global.png',
+          'assets/screenshots/Desktop/IA_Global 2.png',
+          'assets/screenshots/Desktop/Quotidient.png',
+          'assets/screenshots/Desktop/Bilan.png',
+          'assets/screenshots/Desktop/Lecture_Cour.png',
+          'assets/screenshots/Desktop/Communaute.png',
           'assets/images/logo_full.png',
         ];
         for (final asset in deferredImages) {
@@ -164,6 +173,7 @@ class _HeroSectionState extends State<_HeroSection>
     with SingleTickerProviderStateMixin {
   late AnimationController _ambientController;
   late Animation<double> _ambientAnimation;
+  bool? _previewDesktopOverride;
 
   @override
   void initState() {
@@ -455,15 +465,43 @@ class _HeroSectionState extends State<_HeroSection>
 
   Widget _buildVisual(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
+    final autoDesktop = Responsive.isDesktop(context);
+    final showDesktop = _previewDesktopOverride ?? autoDesktop;
     final compositionWidth = isMobile ? 310.0 : 460.0;
 
+    final mockup = showDesktop
+        ? DesktopMockup(
+            key: const ValueKey('hero_desktop'),
+            imagePath: 'assets/screenshots/Desktop/Découvrir.png',
+            secondaryImagePath: 'assets/screenshots/Desktop/Cours.png',
+            width: isMobile ? 320.0 : 510.0,
+            glowColor: AppColors.gold,
+            disableAnimations: widget.disableAnimations,
+          )
+        : DualPhoneMockup(
+            key: const ValueKey('hero_mobile'),
+            frontImagePath: 'assets/screenshots/Mobile/Dashboard.png',
+            backImagePath: 'assets/screenshots/Mobile/Cours.png',
+            width: compositionWidth,
+            glowColor: AppColors.gold,
+            disableAnimations: widget.disableAnimations,
+          );
+
     final visual = Center(
-      child: DualPhoneMockup(
-        frontImagePath: 'assets/screenshots/Dashboard.png',
-        backImagePath: 'assets/screenshots/Cours.png',
-        width: compositionWidth,
-        glowColor: AppColors.gold,
-        disableAnimations: widget.disableAnimations,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: mockup,
+          ),
+          const SizedBox(height: 12),
+          _InterfacePreviewToggle(
+            isDesktopSelected: showDesktop,
+            onChanged: (desktop) =>
+                setState(() => _previewDesktopOverride = desktop),
+          ),
+        ],
       ),
     );
 
@@ -655,8 +693,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabTutorFeat3,
             strings.tabTutorFeat4,
           ],
-          frontScreenshot: 'assets/screenshots/Ngenou2.png',
-          backScreenshot: 'assets/screenshots/Cours.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/IA_Global.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global 2.png',
           caption: strings.tabTutorCaption,
         ),
         _ShowcaseTab(
@@ -669,8 +709,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDefisFeat2,
             strings.tabDefisFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Defis1.png',
-          backScreenshot: 'assets/screenshots/Defis2.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Defis1.png',
+          backScreenshot: 'assets/screenshots/Mobile/Defis2.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.png',
           caption: strings.tabDefisCaption,
         ),
         _ShowcaseTab(
@@ -683,8 +725,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabAssetsFeat2,
             strings.tabAssetsFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Assets1.png',
-          backScreenshot: 'assets/screenshots/Assets2.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Assets1.png',
+          backScreenshot: 'assets/screenshots/Mobile/Assets2.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Lecture_Cour.png',
           caption: strings.tabAssetsCaption,
         ),
         _ShowcaseTab(
@@ -697,8 +741,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabPlanningFeat2,
             strings.tabPlanningFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/EmploieDetemps1.png',
-          backScreenshot: 'assets/screenshots/EmploieDEtemps2.png',
+          frontScreenshot: 'assets/screenshots/Mobile/EmploieDetemps1.png',
+          backScreenshot: 'assets/screenshots/Mobile/EmploieDEtemps2.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.png',
           caption: strings.tabPlanningCaption,
         ),
       ];
@@ -710,10 +756,12 @@ class _ShowcaseSection extends StatefulWidget {
 class _ShowcaseSectionState extends State<_ShowcaseSection> {
   int _selectedIndex = 0;
   bool _hasAppeared = false;
+  bool? _previewDesktopOverride;
 
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
+    final showDesktopMockup = _previewDesktopOverride ?? isDesktop;
     final tabs = _ShowcaseSection.getTabs(widget.strings);
     final activeTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
 
@@ -736,7 +784,13 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
               subtitle: widget.strings.showcaseSubtitle,
               disableAnimations: widget.disableAnimations,
             ),
-            const SizedBox(height: 56),
+            const SizedBox(height: 24),
+            _InterfacePreviewToggle(
+              isDesktopSelected: showDesktopMockup,
+              onChanged: (desktop) =>
+                  setState(() => _previewDesktopOverride = desktop),
+            ),
+            const SizedBox(height: 40),
             if (isDesktop)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -770,16 +824,28 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                           );
                         },
                         child: Column(
-                          key: ValueKey(activeTab.frontScreenshot),
+                          key: ValueKey(
+                            '${activeTab.frontScreenshot}_$showDesktopMockup',
+                          ),
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            DualPhoneMockup(
-                              frontImagePath: activeTab.frontScreenshot,
-                              backImagePath: activeTab.backScreenshot,
-                              width: 390,
-                              glowColor: activeTab.accent,
-                              disableAnimations: widget.disableAnimations,
-                            ),
+                            if (showDesktopMockup)
+                              DesktopMockup(
+                                imagePath: activeTab.desktopFrontScreenshot,
+                                secondaryImagePath:
+                                    activeTab.desktopBackScreenshot,
+                                width: 470,
+                                glowColor: activeTab.accent,
+                                disableAnimations: widget.disableAnimations,
+                              )
+                            else
+                              DualPhoneMockup(
+                                frontImagePath: activeTab.frontScreenshot,
+                                backImagePath: activeTab.backScreenshot,
+                                width: 390,
+                                glowColor: activeTab.accent,
+                                disableAnimations: widget.disableAnimations,
+                              ),
                             const SizedBox(height: 20),
                             Text(
                               activeTab.caption,
@@ -810,13 +876,22 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              DualPhoneMockup(
-                                frontImagePath: tab.frontScreenshot,
-                                backImagePath: tab.backScreenshot,
-                                width: 300,
-                                glowColor: tab.accent,
-                                disableAnimations: widget.disableAnimations,
-                              ),
+                              if (showDesktopMockup)
+                                DesktopMockup(
+                                  imagePath: tab.desktopFrontScreenshot,
+                                  secondaryImagePath: tab.desktopBackScreenshot,
+                                  width: 320,
+                                  glowColor: tab.accent,
+                                  disableAnimations: widget.disableAnimations,
+                                )
+                              else
+                                DualPhoneMockup(
+                                  frontImagePath: tab.frontScreenshot,
+                                  backImagePath: tab.backScreenshot,
+                                  width: 300,
+                                  glowColor: tab.accent,
+                                  disableAnimations: widget.disableAnimations,
+                                ),
                               const SizedBox(height: 14),
                               Text(
                                 tab.caption,
@@ -952,6 +1027,8 @@ class _ShowcaseTab {
   final List<String> features;
   final String frontScreenshot;
   final String backScreenshot;
+  final String desktopFrontScreenshot;
+  final String desktopBackScreenshot;
   final String caption;
 
   const _ShowcaseTab({
@@ -962,8 +1039,99 @@ class _ShowcaseTab {
     required this.features,
     required this.frontScreenshot,
     required this.backScreenshot,
+    required this.desktopFrontScreenshot,
+    required this.desktopBackScreenshot,
     required this.caption,
   });
+}
+
+/// Sélecteur discret PC / Mobile pour prévisualiser les interfaces
+class _InterfacePreviewToggle extends StatelessWidget {
+  final bool isDesktopSelected;
+  final ValueChanged<bool> onChanged;
+
+  const _InterfacePreviewToggle({
+    required this.isDesktopSelected,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.card.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildChip(
+            icon: Icons.desktop_windows_rounded,
+            label: 'PC / Desktop',
+            selected: isDesktopSelected,
+            onTap: () => onChanged(true),
+          ),
+          const SizedBox(width: 4),
+          _buildChip(
+            icon: Icons.smartphone_rounded,
+            label: 'Mobile',
+            selected: !isDesktopSelected,
+            onTap: () => onChanged(false),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChip({
+    required IconData icon,
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(
+            color: selected
+                ? AppColors.cyan.withValues(alpha: 0.16)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected
+                  ? AppColors.cyan.withValues(alpha: 0.45)
+                  : Colors.transparent,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 14,
+                color: selected ? AppColors.cyan : AppColors.textMuted,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: selected ? AppColors.text : AppColors.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 // =============================================================================

@@ -390,7 +390,7 @@ class _RealisticPhone extends StatelessWidget {
             // ── D. Cadre matériel réaliste ──────────────────────────────────
             IgnorePointer(
               child: Image.asset(
-                'assets/screenshots/phone_frame.png',
+                'assets/screenshots/Mobile/phone_frame.png',
                 fit: BoxFit.fill,
                 filterQuality: FilterQuality.medium,
                 gaplessPlayback: true,
