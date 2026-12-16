@@ -170,19 +170,13 @@
   <link rel="apple-touch-icon" sizes="192x192" href="icons/Icon-192.png"/>
 
   <!-- ═══════════════════════════════════════════════════════════
-       Performance — Preconnect & Preload
+       Performance — Preload des ressources critiques uniquement
+       (les polices Manrope & Fraunces sont déjà incluses en local dans assets/fonts/)
   ═══════════════════════════════════════════════════════════ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Chargement des polices uniquement via CSS — le package google_fonts
-       en Dart est retiré (voir pubspec.yaml) pour éviter le double chargement -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Préchargement seulement des assets visibles sans scroll (above the fold) -->
-  <link rel="preload" as="image" href="assets/screenshots/Dashboard.png">
-  <link rel="preload" as="image" href="assets/screenshots/phone_frame.png">
-  <link rel="preload" as="image" href="assets/images/logo.png">
+  <link rel="preload" as="script" href="main.dart.js">
+  <link rel="preload" as="image" href="icons/Icon-192.png">
+  <link rel="preload" as="image" href="assets/screenshots/Desktop/Découvrir.png" media="(min-width: 1020px)">
+  <link rel="preload" as="image" href="assets/screenshots/Mobile/Dashboard.png" media="(max-width: 1019px)">
 
   <link rel="manifest" href="manifest.json">
 
