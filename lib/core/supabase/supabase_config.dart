@@ -45,7 +45,7 @@ class SupabaseConfig {
         // ignore: deprecated_member_use
         anonKey: supabaseAnonKey,
         debug: kDebugMode,
-      );
+      ).timeout(const Duration(seconds: 4));
       if (kDebugMode) {
         debugPrint('✅ Supabase connecté avec succès ($supabaseUrl)');
       }
