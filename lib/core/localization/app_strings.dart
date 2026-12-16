@@ -11,8 +11,8 @@ class AppStrings {
   // Global / App
   // ---------------------------------------------------------------------------
   String get appTitle => isFr
-      ? 'Ngenou — Votre Tuteur IA d\'Apprentissage Intelligent'
-      : 'Ngenou — Your AI Smart Learning Tutor';
+      ? 'Ngenou — Cours, entraide étudiante, planning & tuteur IA'
+      : 'Ngenou — Courses, Study Community, Planner & AI Tutor';
 
   // ---------------------------------------------------------------------------
   // Navigation Bar
@@ -46,19 +46,19 @@ class AppStrings {
   // Hero Section
   // ---------------------------------------------------------------------------
   String get heroBadge => isFr
-      ? 'Tuteur IA disponible maintenant'
-      : 'AI Tutor available now';
+      ? 'Espace d\'étude tout-en-un · Élèves & Étudiants'
+      : 'All-in-one study space · Students & Learners';
   String get heroTitlePart1 =>
-      isFr ? 'L\'apprentissage\nintelligent dont ' : 'Smart learning\nwhere ';
+      isFr ? 'Apprenez sereinement,\nsans outils ' : 'Study calmly,\nwithout scattered ';
   String get heroTitleGradient =>
-      isFr ? 'vous êtes le maître' : 'you are in control';
+      isFr ? 'dispersés' : 'tools';
   String get heroTitlePart2 => '.';
   String get heroDesc => isFr
-      ? 'Ngenou est un tuteur IA qui vous pose les bonnes questions au lieu de tout résoudre à votre place. Vos cours, votre planning et vos tâches restent accessibles sans connexion.'
-      : 'Ngenou is an AI tutor that asks the right questions instead of doing everything for you. Your courses, schedule, and tasks remain accessible offline.';
+      ? 'Ngenou rassemble vos cours hors-ligne, votre planning de révision, vos défis quotidiens et un tuteur IA qui vous aide à comprendre par vous-même.'
+      : 'Ngenou brings together your offline courses, revision schedule, daily challenges, and an AI tutor that helps you understand on your own.';
   String get heroDescDesktop => isFr
-      ? 'Ngenou réunit sur PC un tuteur IA socratique, un réseau social d\'entraide étudiante (Découvrir & Communauté), vos cours interactifs et votre suivi quotidien — accessibles même hors connexion.'
-      : 'On Desktop, Ngenou brings together a Socratic AI tutor, a student learning community (Discover & Community), interactive courses, and daily study tracking — even offline.';
+      ? 'Centralisez au même endroit vos cours structurés, vos groupes d\'entraide et discussions d\'étude, votre emploi du temps et Ngenou IA pour progresser sereinement, même hors connexion.'
+      : 'Keep your structured courses, study groups and peer discussions, revision schedule, and Ngenou AI in one place — even offline.';
   String get heroExploreButton =>
       isFr ? 'Voir l\'application' : 'Explore the app';
   String get heroSpecOffline =>
@@ -72,14 +72,14 @@ class AppStrings {
   // Showcase Section
   // ---------------------------------------------------------------------------
   String get showcaseTitle => isFr
-      ? 'Quatre outils, une seule application.'
-      : 'Four tools, one single application.';
+      ? 'Un seul espace pour apprendre, s\'organiser et s\'entraider.'
+      : 'One workspace to learn, organize, and collaborate.';
   String get showcaseSubtitle => isFr
       ? 'Choisissez un module pour voir comment il se présente sur votre téléphone.'
       : 'Select a module to preview how it looks on your phone.';
   String get showcaseSubtitleDesktop => isFr
-      ? 'Explorez l\'interface PC repensée : réseau social d\'entraide, communauté, cours interactifs et suivi quotidien.'
-      : 'Explore the redesigned Desktop experience: social learning feed, community, interactive courses, and daily tracking.';
+      ? 'Découvrez comment Ngenou regroupe entraide étudiante, cours, organisation quotidienne et tuteur IA sans vous disperser.'
+      : 'See how Ngenou unifies peer help, courses, daily planning, and an AI tutor without distraction.';
 
   // Showcase Tabs — Desktop (PC)
   String get tabDesktopSocialTitle =>
@@ -324,8 +324,8 @@ class AppStrings {
   // Footer
   // ---------------------------------------------------------------------------
   String get footerBrandDesc => isFr
-      ? 'L\'application d\'apprentissage intelligent qui allie tuteur IA personnalisé, extensions pédagogiques et suivi de révision.'
-      : 'The smart learning app combining a personalized AI tutor, educational extensions, and revision tracking.';
+      ? 'L\'espace d\'étude tout-en-un pour élèves et étudiants : cours hors-ligne, groupes d\'entraide, planning de révision et tuteur IA.'
+      : 'The all-in-one study space for students: offline courses, study groups, revision planning, and AI tutor.';
   String get footerColLegal =>
       isFr ? 'Légal & Conformité' : 'Legal & Compliance';
   String get footerColDev =>
