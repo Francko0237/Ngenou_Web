@@ -13,14 +13,12 @@ Future<void> main() async {
   // Activer des URLs sans le préfixe '#' pour que /admin et /nouveautes fonctionnent proprement
   usePathUrlStrategy();
 
-  // Initialisation des formats de dates
-  try {
-    await initializeDateFormatting('fr_FR', null);
-    await initializeDateFormatting('en_US', null);
-  } catch (_) {}
-
-  // Initialisation de Supabase
-  await SupabaseConfig.initialize();
+  // Initialisation en parallèle des formats de dates et de Supabase
+  await Future.wait([
+    initializeDateFormatting('fr_FR', null).catchError((_) {}),
+    initializeDateFormatting('en_US', null).catchError((_) {}),
+    SupabaseConfig.initialize(),
+  ]);
 
   runApp(
     const ProviderScope(

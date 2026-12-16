@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
+import 'blur_placeholder_image.dart';
 
 /// Maquette de fenêtre PC moderne pour présenter les captures d'écran Desktop
 /// de l'application avec halo d'accentuation et flottement léger.
@@ -156,11 +157,16 @@ class _DesktopMockupState extends State<DesktopMockup>
                         ],
                       ),
                     ),
-                    Image.asset(
-                      widget.imagePath,
+                    SizedBox(
                       width: double.infinity,
-                      fit: BoxFit.fitWidth,
-                      filterQuality: FilterQuality.medium,
+                      height: frameWidth * 0.62,
+                      child: BlurPlaceholderImage(
+                        imagePath: widget.imagePath,
+                        width: frameWidth,
+                        height: frameWidth * 0.62,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.topCenter,
+                      ),
                     ),
                   ],
                 ),
@@ -192,11 +198,16 @@ class _DesktopMockupState extends State<DesktopMockup>
                       ],
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: Image.asset(
-                      widget.secondaryImagePath!,
-                      width: double.infinity,
-                      fit: BoxFit.fitWidth,
-                      filterQuality: FilterQuality.medium,
+                    child: SizedBox(
+                      width: frameWidth * 0.42,
+                      height: frameWidth * 0.42 * 0.62,
+                      child: BlurPlaceholderImage(
+                        imagePath: widget.secondaryImagePath!,
+                        width: frameWidth * 0.42,
+                        height: frameWidth * 0.42 * 0.62,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.topCenter,
+                      ),
                     ),
                   ),
                 ),

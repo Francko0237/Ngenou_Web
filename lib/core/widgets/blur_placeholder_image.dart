@@ -2,19 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 /// Image asset avec placeholder shimmer animé pendant le chargement.
 ///
-/// Affiche un fond dégradé animé avec des lignes fantômes (skeleton UI)
-/// à la place du vide, puis révèle l'image avec un fondu doux une fois chargée.
-/// Utilisé pour toutes les captures d'écran dans les mockups de téléphone.
+/// Affiche un fond dégradé animé avec le logo Ngenou et des lignes fantômes
+/// (skeleton UI) à la place du vide, puis révèle l'image avec un fondu doux
+/// une fois chargée.
 class BlurPlaceholderImage extends StatefulWidget {
   final String imagePath;
   final double width;
   final double height;
+  final BoxFit fit;
+  final Alignment alignment;
 
   const BlurPlaceholderImage({
     super.key,
     required this.imagePath,
     required this.width,
     required this.height,
+    this.fit = BoxFit.cover,
+    this.alignment = Alignment.center,
   });
 
   @override
@@ -27,6 +31,7 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
   late final Animation<double> _shimmer;
 
   ImageStream? _imageStream;
+  ImageStreamListener? _listener;
   ImageInfo? _imageInfo;
   bool _loaded = false;
 
@@ -46,15 +51,30 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
     _resolveImage();
   }
 
+  @override
+  void didUpdateWidget(BlurPlaceholderImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imagePath != widget.imagePath) {
+      setState(() => _loaded = false);
+      if (!_shimmerCtrl.isAnimating) {
+        _shimmerCtrl.repeat(reverse: true);
+      }
+      _resolveImage();
+    }
+  }
+
   void _resolveImage() {
     final provider = AssetImage(widget.imagePath);
     final config = createLocalImageConfiguration(
       context,
-      size: Size(widget.width * 2.2, widget.height * 2.2),
+      size: Size(widget.width * 2.0, widget.height * 2.0),
     );
-    _imageStream?.removeListener(ImageStreamListener(_onImageLoaded));
+    if (_listener != null) {
+      _imageStream?.removeListener(_listener!);
+    }
+    _listener = ImageStreamListener(_onImageLoaded);
     _imageStream = provider.resolve(config);
-    _imageStream!.addListener(ImageStreamListener(_onImageLoaded));
+    _imageStream!.addListener(_listener!);
   }
 
   void _onImageLoaded(ImageInfo info, bool sync) {
@@ -68,7 +88,9 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
 
   @override
   void dispose() {
-    _imageStream?.removeListener(ImageStreamListener(_onImageLoaded));
+    if (_listener != null) {
+      _imageStream?.removeListener(_listener!);
+    }
     _shimmerCtrl.dispose();
     super.dispose();
   }
@@ -79,80 +101,105 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
       fit: StackFit.expand,
       children: [
         // ── Fond shimmer animé ──────────────────────────────────────────────
-        AnimatedBuilder(
-          animation: _shimmer,
-          builder: (_, __) => DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF0D1829),
-                  Color.lerp(
-                    const Color(0xFF0D1829),
-                    const Color(0xFF1A2E4A),
-                    _shimmer.value,
-                  )!,
-                  const Color(0xFF0D1829),
-                ],
-                stops: const [0.0, 0.5, 1.0],
+        if (!_loaded)
+          AnimatedBuilder(
+            animation: _shimmer,
+            builder: (_, __) => DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    const Color(0xFF0A1224),
+                    Color.lerp(
+                      const Color(0xFF0E1B33),
+                      const Color(0xFF1A2E4D),
+                      _shimmer.value,
+                    )!,
+                    const Color(0xFF0A1224),
+                  ],
+                  stops: const [0.0, 0.5, 1.0],
+                ),
               ),
             ),
           ),
-        ),
 
-        // ── Skeleton UI — lignes fantômes de l'interface ───────────────────
+        // ── Logo Ngenou + Skeleton UI pendant l'attente ─────────────────────
         if (!_loaded)
-          Positioned(
-            bottom: 24,
-            left: 16,
-            right: 16,
-            child: AnimatedBuilder(
-              animation: _shimmer,
-              builder: (_, __) => Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SkeletonLine(
-                    width: double.infinity,
-                    height: 10,
-                    opacity: _shimmer.value,
+          AnimatedBuilder(
+            animation: _shimmer,
+            builder: (_, __) => Stack(
+              children: [
+                Center(
+                  child: Opacity(
+                    opacity: 0.35 + (_shimmer.value * 0.3),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          'assets/images/logo.png',
+                          width: widget.width < 220 ? 30 : 44,
+                          height: widget.width < 220 ? 30 : 44,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) => const Icon(
+                            Icons.auto_stories_rounded,
+                            color: Color(0xFF3CC8E8),
+                            size: 32,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Chargement…',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF94A3B8),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  _SkeletonLine(
-                    width: widget.width * 0.6,
-                    height: 8,
-                    opacity: _shimmer.value,
+                ),
+                Positioned(
+                  bottom: 20,
+                  left: 16,
+                  right: 16,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _SkeletonLine(
+                        width: double.infinity,
+                        height: 9,
+                        opacity: _shimmer.value,
+                      ),
+                      const SizedBox(height: 7),
+                      _SkeletonLine(
+                        width: widget.width * 0.55,
+                        height: 7,
+                        opacity: _shimmer.value * 0.8,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 20),
-                  _SkeletonLine(
-                    width: double.infinity,
-                    height: 7,
-                    opacity: _shimmer.value * 0.7,
-                  ),
-                  const SizedBox(height: 6),
-                  _SkeletonLine(
-                    width: widget.width * 0.8,
-                    height: 7,
-                    opacity: _shimmer.value * 0.7,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
         // ── Image réelle — fondu d'entrée une fois chargée ─────────────────
-        if (_loaded && _imageInfo != null)
-          AnimatedOpacity(
-            opacity: 1.0,
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.easeOut,
-            child: RawImage(
-              image: _imageInfo!.image,
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
-            ),
-          ),
+        AnimatedOpacity(
+          opacity: _loaded && _imageInfo != null ? 1.0 : 0.0,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOut,
+          child: _imageInfo != null
+              ? RawImage(
+                  image: _imageInfo!.image,
+                  fit: widget.fit,
+                  alignment: widget.alignment,
+                  filterQuality: FilterQuality.medium,
+                )
+              : const SizedBox.shrink(),
+        ),
       ],
     );
   }

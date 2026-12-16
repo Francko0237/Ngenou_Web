@@ -34,41 +34,45 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.didChangeDependencies();
     if (!_imagesPrecached) {
       _imagesPrecached = true;
+      final isDesktop = Responsive.isDesktop(context);
 
-      // Uniquement les images visibles sans scroll (above-the-fold)
-      // Les autres sont chargées en différé après que le Hero est affiché
-      const criticalImages = [
-        'assets/screenshots/Mobile/Dashboard.png',
-        'assets/screenshots/Mobile/phone_frame.png',
-        'assets/screenshots/Desktop/Découvrir.png',
-        'assets/images/logo.png',
-      ];
+      // Uniquement l'image visible sans scroll (above-the-fold) pour la plateforme active
+      final criticalImages = isDesktop
+          ? const [
+              'assets/screenshots/Desktop/Découvrir.png',
+              'assets/images/logo.png',
+            ]
+          : const [
+              'assets/screenshots/Mobile/Dashboard.png',
+              'assets/screenshots/Mobile/phone_frame.png',
+              'assets/images/logo.png',
+            ];
       for (final asset in criticalImages) {
         precacheImage(AssetImage(asset), context);
       }
 
-      // Images secondaires chargées en différé (après 500ms) pour ne pas
-      // bloquer l'affichage initial du Hero
-      Future.delayed(const Duration(milliseconds: 500), () {
+      // Images secondaires de la plateforme active chargées en différé
+      Future.delayed(const Duration(milliseconds: 1200), () {
         if (!mounted) return;
-        const deferredImages = [
-          'assets/screenshots/Mobile/Cours.png',
-          'assets/screenshots/Mobile/Ngenou2.png',
-          'assets/screenshots/Mobile/Defis1.png',
-          'assets/screenshots/Mobile/Defis2.png',
-          'assets/screenshots/Mobile/Assets1.png',
-          'assets/screenshots/Mobile/Assets2.png',
-          'assets/screenshots/Mobile/EmploieDetemps1.png',
-          'assets/screenshots/Mobile/EmploieDEtemps2.png',
-          'assets/screenshots/Desktop/Cours.png',
-          'assets/screenshots/Desktop/IA_Global.png',
-          'assets/screenshots/Desktop/IA_Global 2.png',
-          'assets/screenshots/Desktop/Quotidient.png',
-          'assets/screenshots/Desktop/Bilan.png',
-          'assets/screenshots/Desktop/Lecture_Cour.png',
-          'assets/screenshots/Desktop/Communaute.png',
-          'assets/images/logo_full.png',
-        ];
+        final deferredImages = isDesktop
+            ? const [
+                'assets/screenshots/Desktop/Cours.png',
+                'assets/screenshots/Desktop/IA_Global.png',
+                'assets/screenshots/Desktop/Quotidient.png',
+                'assets/screenshots/Desktop/Bilan.png',
+                'assets/screenshots/Desktop/Communaute.png',
+                'assets/screenshots/Desktop/Paramètres.png',
+              ]
+            : const [
+                'assets/screenshots/Mobile/Cours.png',
+                'assets/screenshots/Mobile/Ngenou2.png',
+                'assets/screenshots/Mobile/Defis1.png',
+                'assets/screenshots/Mobile/Defis2.png',
+                'assets/screenshots/Mobile/Assets1.png',
+                'assets/screenshots/Mobile/Assets2.png',
+                'assets/screenshots/Mobile/EmploieDetemps1.png',
+                'assets/screenshots/Mobile/EmploieDEtemps2.png',
+              ];
         for (final asset in deferredImages) {
           precacheImage(AssetImage(asset), context);
         }
