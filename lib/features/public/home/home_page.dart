@@ -410,8 +410,10 @@ class _HeroSectionState extends State<_HeroSection>
   }
 
   Widget _buildDesc(bool isMobile) {
+    final autoDesktop = Responsive.isDesktop(context);
+    final showDesktop = _previewDesktopOverride ?? autoDesktop;
     return Text(
-      widget.strings.heroDesc,
+      showDesktop ? widget.strings.heroDescDesktop : widget.strings.heroDesc,
       textAlign: isMobile ? TextAlign.center : TextAlign.start,
       style: TextStyle(
         fontFamily: 'Manrope',
@@ -749,6 +751,73 @@ class _ShowcaseSection extends StatefulWidget {
         ),
       ];
 
+  static List<_ShowcaseTab> getDesktopTabs(AppStrings strings) => [
+        _ShowcaseTab(
+          title: strings.tabDesktopSocialTitle,
+          icon: Icons.explore_outlined,
+          accent: AppColors.cyan,
+          description: strings.tabDesktopSocialDesc,
+          features: [
+            strings.tabDesktopSocialFeat1,
+            strings.tabDesktopSocialFeat2,
+            strings.tabDesktopSocialFeat3,
+          ],
+          frontScreenshot: 'assets/screenshots/Mobile/Dashboard.png',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Découvrir.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.png',
+          caption: strings.tabDesktopSocialCaption,
+        ),
+        _ShowcaseTab(
+          title: strings.tabDesktopCommunityTitle,
+          icon: Icons.groups_outlined,
+          accent: AppColors.gold,
+          description: strings.tabDesktopCommunityDesc,
+          features: [
+            strings.tabDesktopCommunityFeat1,
+            strings.tabDesktopCommunityFeat2,
+            strings.tabDesktopCommunityFeat3,
+          ],
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Découvrir.png',
+          caption: strings.tabDesktopCommunityCaption,
+        ),
+        _ShowcaseTab(
+          title: strings.tabDesktopCoursesTitle,
+          icon: Icons.menu_book_outlined,
+          accent: AppColors.cyan,
+          description: strings.tabDesktopCoursesDesc,
+          features: [
+            strings.tabDesktopCoursesFeat1,
+            strings.tabDesktopCoursesFeat2,
+            strings.tabDesktopCoursesFeat3,
+          ],
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global.png',
+          caption: strings.tabDesktopCoursesCaption,
+        ),
+        _ShowcaseTab(
+          title: strings.tabDesktopDailyTitle,
+          icon: Icons.emoji_events_outlined,
+          accent: AppColors.gold,
+          description: strings.tabDesktopDailyDesc,
+          features: [
+            strings.tabDesktopDailyFeat1,
+            strings.tabDesktopDailyFeat2,
+            strings.tabDesktopDailyFeat3,
+          ],
+          frontScreenshot: 'assets/screenshots/Mobile/Defis1.png',
+          backScreenshot: 'assets/screenshots/Mobile/Defis2.png',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.png',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.png',
+          caption: strings.tabDesktopDailyCaption,
+        ),
+      ];
+
   @override
   State<_ShowcaseSection> createState() => _ShowcaseSectionState();
 }
@@ -762,7 +831,9 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
     final showDesktopMockup = _previewDesktopOverride ?? isDesktop;
-    final tabs = _ShowcaseSection.getTabs(widget.strings);
+    final tabs = showDesktopMockup
+        ? _ShowcaseSection.getDesktopTabs(widget.strings)
+        : _ShowcaseSection.getTabs(widget.strings);
     final activeTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
 
     Widget content = Container(
@@ -781,7 +852,9 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
           children: [
             _SectionHeader(
               title: widget.strings.showcaseTitle,
-              subtitle: widget.strings.showcaseSubtitle,
+              subtitle: showDesktopMockup
+                  ? widget.strings.showcaseSubtitleDesktop
+                  : widget.strings.showcaseSubtitle,
               disableAnimations: widget.disableAnimations,
             ),
             const SizedBox(height: 24),

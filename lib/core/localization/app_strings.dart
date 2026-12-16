@@ -56,6 +56,9 @@ class AppStrings {
   String get heroDesc => isFr
       ? 'Ngenou est un tuteur IA qui vous pose les bonnes questions au lieu de tout résoudre à votre place. Vos cours, votre planning et vos tâches restent accessibles sans connexion.'
       : 'Ngenou is an AI tutor that asks the right questions instead of doing everything for you. Your courses, schedule, and tasks remain accessible offline.';
+  String get heroDescDesktop => isFr
+      ? 'Ngenou réunit sur PC un tuteur IA socratique, un réseau social d\'entraide étudiante (Découvrir & Communauté), vos cours interactifs et votre suivi quotidien — accessibles même hors connexion.'
+      : 'On Desktop, Ngenou brings together a Socratic AI tutor, a student learning community (Discover & Community), interactive courses, and daily study tracking — even offline.';
   String get heroExploreButton =>
       isFr ? 'Voir l\'application' : 'Explore the app';
   String get heroSpecOffline =>
@@ -74,6 +77,82 @@ class AppStrings {
   String get showcaseSubtitle => isFr
       ? 'Choisissez un module pour voir comment il se présente sur votre téléphone.'
       : 'Select a module to preview how it looks on your phone.';
+  String get showcaseSubtitleDesktop => isFr
+      ? 'Explorez l\'interface PC repensée : réseau social d\'entraide, communauté, cours interactifs et suivi quotidien.'
+      : 'Explore the redesigned Desktop experience: social learning feed, community, interactive courses, and daily tracking.';
+
+  // Showcase Tabs — Desktop (PC)
+  String get tabDesktopSocialTitle =>
+      isFr ? 'Fil Découvrir & Entraide' : 'Discover Feed & Peer Help';
+  String get tabDesktopSocialDesc => isFr
+      ? 'Un réseau social éducatif pour poser vos questions, partager vos découvertes, réagir aux publications utiles et solliciter Ngenou IA en un clic.'
+      : 'An educational social feed to ask questions, share discoveries, upvote helpful posts, and ask Ngenou AI in one click.';
+  String get tabDesktopSocialFeat1 => isFr
+      ? 'Fils Pour toi, Abonnements, Questions & Entraide et Créations'
+      : 'For You, Following, Questions & Help, and Creations feeds';
+  String get tabDesktopSocialFeat2 => isFr
+      ? 'Bouton IA contextuel, commentaires structurés et Mode Focus'
+      : 'Contextual AI button, threaded comments, and Focus Mode';
+  String get tabDesktopSocialFeat3 => isFr
+      ? 'Préférences du fil et mode économie de données intégrés'
+      : 'Built-in feed preferences and data saver mode';
+  String get tabDesktopSocialCaption => isFr
+      ? 'Fil Découvrir sur PC : publications, questions et panneau latéral rapide'
+      : 'Desktop Discover feed: posts, questions, and quick side panel';
+
+  String get tabDesktopCommunityTitle =>
+      isFr ? 'Communauté, Groupes & Tchat' : 'Community, Groups & Chat';
+  String get tabDesktopCommunityDesc => isFr
+      ? 'Échangez avec vos camarades dans des groupes d\'étude ou en messages directs, et organisez vos ressources dans Mon Jardin.'
+      : 'Collaborate with peers in study groups or direct chats, and organize your resources in My Garden.';
+  String get tabDesktopCommunityFeat1 => isFr
+      ? 'Groupes publics ou privés, invitations et gestion de projets'
+      : 'Public or private groups, invitations, and project governance';
+  String get tabDesktopCommunityFeat2 => isFr
+      ? 'Messagerie riche : vocaux avec onde sonore, images, PDF et réactions'
+      : 'Rich messaging: voice waveforms, images, PDF viewer, and reactions';
+  String get tabDesktopCommunityFeat3 => isFr
+      ? 'Amis, profils publics et espace personnel Mon Jardin'
+      : 'Friends, public profiles, and personal My Garden space';
+  String get tabDesktopCommunityCaption => isFr
+      ? 'Espace Communauté sur PC : groupes, discussions et panneau d\'actions'
+      : 'Desktop Community space: groups, chats, and action sidebar';
+
+  String get tabDesktopCoursesTitle =>
+      isFr ? 'Cours interactifs & Tuteur IA' : 'Interactive Courses & AI Tutor';
+  String get tabDesktopCoursesDesc => isFr
+      ? 'Suivez vos matières chapitre par chapitre, accédez au catalogue public et interrogez le Tuteur IA directement sur votre leçon.'
+      : 'Study your subjects chapter by chapter, browse the public catalog, and ask the AI Tutor directly inside any lesson.';
+  String get tabDesktopCoursesFeat1 => isFr
+      ? 'Grille de matières claire avec reprise rapide de la dernière leçon'
+      : 'Clean subject grid with one-click resume on your latest lesson';
+  String get tabDesktopCoursesFeat2 => isFr
+      ? 'Tuteur IA global et contextuel qui vous guide sans tricher'
+      : 'Global and in-lesson AI Tutor guiding your reasoning';
+  String get tabDesktopCoursesFeat3 => isFr
+      ? 'Catalogue public, créateur de cours IA et espace Enseignant'
+      : 'Public catalog, AI course builder, and Teacher workspace';
+  String get tabDesktopCoursesCaption => isFr
+      ? 'Tableau des cours et Tuteur IA conversationnel sur Desktop'
+      : 'Desktop courses hub and conversational AI Tutor';
+
+  String get tabDesktopDailyTitle =>
+      isFr ? 'Quotidien, Défis & Bilan' : 'Daily Hub, Challenges & Progress';
+  String get tabDesktopDailyDesc => isFr
+      ? 'Restez régulier chaque jour grâce aux défis générés par l\'IA, aux tâches de révision, à l\'emploi du temps et au bilan de maîtrise.'
+      : 'Stay consistent every day with AI-generated challenges, revision tasks, study timetables, and mastery analytics.';
+  String get tabDesktopDailyFeat1 => isFr
+      ? 'Défis quotidiens personnalisés (QCM & Algorithmique)'
+      : 'Personalized daily challenges (MCQs & Algorithms)';
+  String get tabDesktopDailyFeat2 => isFr
+      ? 'Emploi du temps, tâches planifiées et rappels d\'étude'
+      : 'Study timetable, scheduled tasks, and reminders';
+  String get tabDesktopDailyFeat3 => isFr
+      ? 'Bilan complet : taux de maîtrise, scores par matière et badges'
+      : 'Full analytics: mastery rate, subject scores, and badges';
+  String get tabDesktopDailyCaption => isFr
+      ? 'Hub Quotidien et Bilan de progression sur PC'
+      : 'Desktop Daily hub and Progress analytics';
 
   // Showcase Tabs
   String get tabTutorTitle =>
