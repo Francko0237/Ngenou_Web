@@ -103927,7 +103927,7 @@ return A.o(A.vR(q,B.fW,null),$async$wR)
 case 5:case 3:return A.t(null,r)}})
 return A.u($async$wR,r)},
 pY(a,b){var s,r,q,p,o=null,n="\xa9 2026 Ngenou. Tous droits r\xe9serv\xe9s.",m="\xa9 2026 Ngenou. All rights reserved.",l=b.h0($.vV(),t.fo),k=A.b1(a,B.aT,t.l).w.a.a<600,j=k?1/0:320,i=t.p,h=A.aW(A.b([A.lv("assets/images/logo.png",o,o,new A.auG(),B.bw,o,!1,32,32),B.cN,new A.fn(1,B.eg,A.a3("Ngenou",o,B.bm,o,B.NY,o,o),o)],i),B.q,B.i,B.a7,0),g=l.a===B.a8
-j=A.cX(A.aG(A.b([h,B.cP,A.a3(g?"L'application d'apprentissage intelligent qui allie tuteur IA personnalis\xe9, extensions p\xe9dagogiques et suivi de r\xe9vision.":"The smart learning app combining a personalized AI tutor, educational extensions, and revision tracking.",o,o,o,B.ajT,o,o)],i),B.K,o,B.i,B.n),o,j)
+j=A.cX(A.aG(A.b([h,B.cP,A.a3(g?"L'espace d'\xe9tude tout-en-un pour \xe9l\xe8ves et \xe9tudiants : cours hors-ligne, groupes d'entraide, planning de r\xe9vision et tuteur IA.":"The all-in-one study space for students: offline courses, study groups, revision planning, and AI tutor.",o,o,o,B.ajT,o,o)],i),B.K,o,B.i,B.n),o,j)
 h=k?1/0:220
 s=A.a3(g?"L\xe9gal & Conformit\xe9":"Legal & Compliance",o,o,o,B.NU,o,o)
 r=g?"Politique de Confidentialit\xe9":"Privacy Policy"
@@ -105434,9 +105434,9 @@ q=A.i2(r,j,A.b7(h,0,0),q)
 r=A.b7(7e5,0,0)
 l=A.j1(q,0.04,j,A.b7(h,0,0),r,0)}return A.aG(A.b([s,B.aP,p,B.mE,m,B.mF,l,B.mF,o,B.hy,n],t.p),B.q,j,B.i,B.n)}return A.aG(A.b([s,B.aP,p,B.afK,o,B.mF,n,B.mG,m],t.p),B.K,j,B.i,B.n)},
 TR(){var s=null,r=B.t.K(0.08),q=A.ag(999),p=A.c3(B.t.K(0.28),1),o=A.ao(s,s,B.l,s,s,B.tn,s,7,s,s,s,s,s,7)
-return A.ao(s,A.aW(A.b([o,B.c2,A.a3(this.a.c.a===B.a8?"Tuteur IA disponible maintenant":"AI Tutor available now",s,s,s,B.akY,s,s)],t.p),B.q,B.i,B.a7,0),B.l,s,s,new A.aa(r,s,p,q,s,s,B.r),s,s,s,s,B.v8,s,s,s)},
-U7(a){var s,r=null,q=a?B.bz:B.aZ,p=A.bK(r,r,B.Q,r,r,r,r,r,"Fraunces",r,r,a?36:56,r,r,B.co,r,1.12,!0,r,-1.2,r,r,r,r,r,r),o=this.a.c.a===B.a8,n=A.dx(r,r,r,r,r,r,r,r,r,r,o?"L'apprentissage\nintelligent dont ":"Smart learning\nwhere ")
-o=o?"vous \xeates le ma\xeetre":"you are in control"
+return A.ao(s,A.aW(A.b([o,B.c2,A.a3(this.a.c.a===B.a8?"Espace d'\xe9tude tout-en-un \xb7 \xc9l\xe8ves & \xc9tudiants":"All-in-one study space \xb7 Students & Learners",s,s,s,B.akY,s,s)],t.p),B.q,B.i,B.a7,0),B.l,s,s,new A.aa(r,s,p,q,s,s,B.r),s,s,s,s,B.v8,s,s,s)},
+U7(a){var s,r=null,q=a?B.bz:B.aZ,p=A.bK(r,r,B.Q,r,r,r,r,r,"Fraunces",r,r,a?36:56,r,r,B.co,r,1.12,!0,r,-1.2,r,r,r,r,r,r),o=this.a.c.a===B.a8,n=A.dx(r,r,r,r,r,r,r,r,r,r,o?"Apprenez sereinement,\nsans outils ":"Study calmly,\nwithout scattered ")
+o=o?"dispers\xe9s":"tools"
 s=A.bK(r,r,r,r,r,r,r,r,r,r,r,a?36:56,r,r,B.co,r,1.12,!0,r,-1.2,r,r,r,r,r,r)
 this.a.toString
 return A.Vo(B.cH,r,r,r,B.d6,r,r,!0,r,A.dx(A.b([n,new A.o3(new A.RU(o,s,r),B.qw,B.D,r),A.dx(r,r,r,r,r,r,r,r,r,r,".")],t.VO),r,r,r,r,r,r,r,r,p,r),q,r,r,B.aS,B.bn)},
@@ -105446,8 +105446,8 @@ s=A.b1(o,B.aT,t.l).w.a.a>=1020
 r=this.f
 if(r==null)r=s
 o=this.a
-if(r)o=o.c.a===B.a8?"Ngenou r\xe9unit sur PC un tuteur IA socratique, un r\xe9seau social d'entraide \xe9tudiante (D\xe9couvrir & Communaut\xe9), vos cours interactifs et votre suivi quotidien \u2014 accessibles m\xeame hors connexion.":"On Desktop, Ngenou brings together a Socratic AI tutor, a student learning community (Discover & Community), interactive courses, and daily study tracking \u2014 even offline."
-else o=o.c.a===B.a8?"Ngenou est un tuteur IA qui vous pose les bonnes questions au lieu de tout r\xe9soudre \xe0 votre place. Vos cours, votre planning et vos t\xe2ches restent accessibles sans connexion.":"Ngenou is an AI tutor that asks the right questions instead of doing everything for you. Your courses, schedule, and tasks remain accessible offline."
+if(r)o=o.c.a===B.a8?"Centralisez au m\xeame endroit vos cours structur\xe9s, vos groupes d'entraide et discussions d'\xe9tude, votre emploi du temps et Ngenou IA pour progresser sereinement, m\xeame hors connexion.":"Keep your structured courses, study groups and peer discussions, revision schedule, and Ngenou AI in one place \u2014 even offline."
+else o=o.c.a===B.a8?"Ngenou rassemble vos cours hors-ligne, votre planning de r\xe9vision, vos d\xe9fis quotidiens et un tuteur IA qui vous aide \xe0 comprendre par vous-m\xeame.":"Ngenou brings together your offline courses, revision schedule, daily challenges, and an AI tutor that helps you understand on your own."
 q=a?B.bz:B.aZ
 return A.a3(o,p,p,p,A.bK(p,p,B.J,p,p,p,p,p,"Manrope",p,p,a?15:17,p,p,p,p,1.65,!0,p,p,p,p,p,p,p,p),q,p)},
 TV(a){var s=a?B.mZ:B.cj,r=this.a,q=r.c.a===B.a8?"Voir l'application":"Explore the app"
@@ -105590,8 +105590,8 @@ a=A.b([new A.kU(r,B.VQ,B.t,q,m,a9,a6,b2,u.L,p),new A.kU(o,B.vX,B.ag,n,k,b3,b4,b5
 s=new A.b0(B.ah.K(0.7),1,B.I,-1)
 r=a4.a
 q=r.c.a===B.a8
-p=q?"Quatre outils, une seule application.":"Four tools, one single application."
-if(b8)q=q?"Explorez l'interface PC repens\xe9e : r\xe9seau social d'entraide, communaut\xe9, cours interactifs et suivi quotidien.":"Explore the redesigned Desktop experience: social learning feed, community, interactive courses, and daily tracking."
+p=q?"Un seul espace pour apprendre, s'organiser et s'entraider.":"One workspace to learn, organize, and collaborate."
+if(b8)q=q?"D\xe9couvrez comment Ngenou regroupe entraide \xe9tudiante, cours, organisation quotidienne et tuteur IA sans vous disperser.":"See how Ngenou unifies peer help, courses, daily planning, and an AI tutor without distraction."
 else q=q?"Choisissez un module pour voir comment il se pr\xe9sente sur votre t\xe9l\xe9phone.":"Select a module to preview how it looks on your phone."
 o=t.p
 r=A.b([new A.AF(p,q,r.d,a5),B.mE,new A.Ks(b8,new A.aLF(a4),a5),B.mG],o)
@@ -106087,7 +106087,7 @@ A.aLx.prototype={
 $0(){return this.a.d=!1},
 $S:0}
 A.TB.prototype={
-pY(a0,a1){var s,r,q,p,o,n,m,l,k,j,i,h,g=null,f="Fraunces",e="Manrope",d=a1.h0($.b62(),t.aq),c=a1.h0($.vV(),t.fo).a===B.a8?"Ngenou \u2014 Votre Tuteur IA d'Apprentissage Intelligent":"Ngenou \u2014 Your AI Smart Learning Tutor",b=A.qn(B.aH,g,g,g,g,g,g,g,g,g,g).ok,a=b.a
+pY(a0,a1){var s,r,q,p,o,n,m,l,k,j,i,h,g=null,f="Fraunces",e="Manrope",d=a1.h0($.b62(),t.aq),c=a1.h0($.vV(),t.fo).a===B.a8?"Ngenou \u2014 Cours, entraide \xe9tudiante, planning & tuteur IA":"Ngenou \u2014 Courses, Study Community, Planner & AI Tutor",b=A.qn(B.aH,g,g,g,g,g,g,g,g,g,g).ok,a=b.a
 a=A.bK(g,g,B.Q,g,g,g,g,g,f,g,g,a==null?g:a.r,g,g,B.a_,g,g,!0,g,-0.5,g,g,g,g,g,g)
 s=b.b
 s=A.bK(g,g,B.Q,g,g,g,g,g,f,g,g,s==null?g:s.r,g,g,B.a_,g,g,!0,g,-0.5,g,g,g,g,g,g)
