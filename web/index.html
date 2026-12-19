@@ -16,7 +16,6 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ngenou">
   <meta name="theme-color" content="#060B1A">
-  <link id="canonical-link" rel="canonical" href="https://www.ngenou.top/">
 
   <!-- ═══════════════════════════════════════════════════════════
        Open Graph (Facebook, LinkedIn, WhatsApp…)
@@ -150,14 +149,24 @@
       if (path.length > 1 && path.endsWith('/')) {
         path = path.slice(0, -1);
       }
-      var canonicalEl = document.getElementById('canonical-link');
       var ogUrlEl = document.getElementById('og-url');
       var descEl = document.querySelector('meta[name="description"]');
       var robotsEl = document.querySelector('meta[name="robots"]');
 
+      function setCanonical(href) {
+        var link = document.getElementById('canonical-link');
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'canonical-link';
+          link.rel = 'canonical';
+          document.head.appendChild(link);
+        }
+        link.setAttribute('href', href);
+      }
+
       if (path.startsWith('/admin')) {
         if (robotsEl) robotsEl.setAttribute('content', 'noindex, nofollow');
-        if (canonicalEl) canonicalEl.setAttribute('href', 'https://www.ngenou.top' + path);
+        setCanonical('https://www.ngenou.top' + path);
         return;
       }
 
@@ -181,7 +190,7 @@
         var url = 'https://www.ngenou.top' + (path === '/' ? '/' : path);
         document.title = info.title;
         if (descEl) descEl.setAttribute('content', info.desc);
-        if (canonicalEl) canonicalEl.setAttribute('href', url);
+        setCanonical(url);
         if (ogUrlEl) ogUrlEl.setAttribute('content', url);
       } else {
         if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
