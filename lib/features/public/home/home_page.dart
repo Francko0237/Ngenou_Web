@@ -835,6 +835,7 @@ class _ShowcaseSection extends StatefulWidget {
 
 class _ShowcaseSectionState extends State<_ShowcaseSection> {
   int _selectedIndex = 0;
+  final Set<int> _expandedMobileIndices = {0};
   bool _hasAppeared = false;
   bool? _previewDesktopOverride;
 
@@ -845,7 +846,9 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
     final tabs = showDesktopMockup
         ? _ShowcaseSection.getDesktopTabs(widget.strings)
         : _ShowcaseSection.getTabs(widget.strings);
-    final activeTab = tabs[_selectedIndex.clamp(0, tabs.length - 1)];
+    final previewIdx =
+        _selectedIndex >= 0 ? _selectedIndex.clamp(0, tabs.length - 1) : 0;
+    final activeTab = tabs[previewIdx];
 
     Widget content = Container(
       padding: const EdgeInsets.symmetric(vertical: 80),
@@ -947,44 +950,21 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                 ],
               )
             else
-              // Sur mobile : défilement naturel de chaque module avec son interface juste en dessous
+              // Sur mobile : chaque bloc est dépliable / remballable indépendamment avec son interface juste en dessous
               Column(
                 children: List.generate(tabs.length, (i) {
                   final tab = tabs[i];
+                  final isExpanded = _expandedMobileIndices.contains(i);
                   return Padding(
                     padding: EdgeInsets.only(
-                      bottom: i == tabs.length - 1 ? 0 : 36,
+                      bottom: i == tabs.length - 1 ? 0 : 14,
                     ),
-                    child: Column(
-                      children: [
-                        _buildModuleDetailCard(tab, i, tabs.length),
-                        const SizedBox(height: 20),
-                        if (showDesktopMockup)
-                          DesktopMockup(
-                            imagePath: tab.desktopFrontScreenshot,
-                            secondaryImagePath: tab.desktopBackScreenshot,
-                            width: 320,
-                            glowColor: tab.accent,
-                            disableAnimations: widget.disableAnimations,
-                          )
-                        else
-                          DualPhoneMockup(
-                            frontImagePath: tab.frontScreenshot,
-                            backImagePath: tab.backScreenshot,
-                            width: 300,
-                            glowColor: tab.accent,
-                            disableAnimations: widget.disableAnimations,
-                          ),
-                        const SizedBox(height: 12),
-                        Text(
-                          tab.caption,
-                          style: const TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 12,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                    child: _buildMobileCollapsibleModule(
+                      tab,
+                      i,
+                      tabs.length,
+                      isExpanded,
+                      showDesktopMockup,
                     ),
                   );
                 }),
@@ -1008,7 +988,9 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: _HoverCard(
-        onTap: () => setState(() => _selectedIndex = index),
+        onTap: () => setState(() {
+          _selectedIndex = isSelected ? -1 : index;
+        }),
         isSelected: isSelected,
         accentColor: tab.accent,
         child: Column(
@@ -1040,14 +1022,14 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                   ),
                 ),
                 AnimatedRotation(
-                  turns: isSelected ? 0.25 : 0,
+                  turns: isSelected ? 0.5 : 0,
                   duration: const Duration(milliseconds: 220),
                   child: Icon(
-                    Icons.arrow_forward_ios_rounded,
+                    Icons.keyboard_arrow_down_rounded,
                     color: isSelected
                         ? tab.accent
-                        : AppColors.textMuted.withValues(alpha: 0.4),
-                    size: 14,
+                        : AppColors.textMuted.withValues(alpha: 0.6),
+                    size: 20,
                   ),
                 ),
               ],
@@ -1096,84 +1078,150 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
     );
   }
 
-  Widget _buildModuleDetailCard(_ShowcaseTab tab, int index, int total) {
-    return Container(
-      padding: const EdgeInsets.all(22),
+  Widget _buildMobileCollapsibleModule(
+    _ShowcaseTab tab,
+    int index,
+    int total,
+    bool isExpanded,
+    bool showDesktopMockup,
+  ) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 240),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: tab.accent.withValues(alpha: 0.35),
-          width: 1.3,
+          color: isExpanded
+              ? tab.accent.withValues(alpha: 0.45)
+              : AppColors.cardBorder,
+          width: isExpanded ? 1.4 : 1,
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: tab.accent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(10),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() {
+              if (isExpanded) {
+                _expandedMobileIndices.remove(index);
+              } else {
+                _expandedMobileIndices.add(index);
+              }
+            }),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: tab.accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(tab.icon, color: tab.accent, size: 20),
                 ),
-                child: Icon(tab.icon, color: tab.accent, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  tab.title,
-                  style: const TextStyle(
-                    fontFamily: 'Fraunces',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.text,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    tab.title,
+                    style: TextStyle(
+                      fontFamily: 'Fraunces',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: isExpanded ? AppColors.text : AppColors.textMuted,
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                '0${index + 1}/0$total',
-                style: TextStyle(
-                  color: tab.accent,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                const SizedBox(width: 10),
+                Text(
+                  '0${index + 1}/0$total',
+                  style: TextStyle(
+                    color: tab.accent.withValues(alpha: 0.85),
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            tab.description,
-            style: const TextStyle(
-              color: AppColors.textMuted,
-              fontSize: 14,
-              height: 1.55,
+                const SizedBox(width: 6),
+                AnimatedRotation(
+                  turns: isExpanded ? 0.5 : 0,
+                  duration: const Duration(milliseconds: 220),
+                  child: Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: isExpanded ? tab.accent : AppColors.textMuted,
+                    size: 22,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 12),
-          ...tab.features.map(
-            (f) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3.5),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.check_circle_rounded, color: tab.accent, size: 15),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      f,
-                      style: const TextStyle(
-                        color: AppColors.text,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
+          if (isExpanded) ...[
+            const SizedBox(height: 14),
+            Text(
+              tab.description,
+              style: const TextStyle(
+                color: AppColors.textMuted,
+                fontSize: 14,
+                height: 1.55,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ...tab.features.map(
+              (f) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3.5),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.check_circle_rounded,
+                        color: tab.accent, size: 15),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        f,
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (showDesktopMockup)
+                    DesktopMockup(
+                      imagePath: tab.desktopFrontScreenshot,
+                      secondaryImagePath: tab.desktopBackScreenshot,
+                      width: 290,
+                      glowColor: tab.accent,
+                      disableAnimations: widget.disableAnimations,
+                    )
+                  else
+                    DualPhoneMockup(
+                      frontImagePath: tab.frontScreenshot,
+                      backImagePath: tab.backScreenshot,
+                      width: 280,
+                      glowColor: tab.accent,
+                      disableAnimations: widget.disableAnimations,
+                    ),
+                  const SizedBox(height: 10),
+                  Text(
+                    tab.caption,
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 12,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -1546,16 +1594,7 @@ class _BentoCardState extends State<_BentoCard> {
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.all(26),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              _hovering
-                  ? widget.accent.withValues(alpha: 0.08)
-                  : widget.accent.withValues(alpha: 0.03),
-              _hovering ? AppColors.cardHover : AppColors.card,
-            ],
-          ),
+          color: _hovering ? AppColors.cardHover : AppColors.card,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: _hovering
@@ -1566,8 +1605,8 @@ class _BentoCardState extends State<_BentoCard> {
           boxShadow: _hovering
               ? [
                   BoxShadow(
-                    color: widget.accent.withValues(alpha: 0.12),
-                    blurRadius: 32,
+                    color: widget.accent.withValues(alpha: 0.10),
+                    blurRadius: 28,
                     offset: const Offset(0, 8),
                   ),
                 ]
