@@ -240,9 +240,9 @@ class _HeroSectionState extends State<_HeroSection>
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Expanded(flex: 6, child: _buildCopy(context)),
-                      const SizedBox(width: 56),
-                      Expanded(flex: 5, child: _buildVisual(context)),
+                      Expanded(flex: 5, child: _buildCopy(context)),
+                      const SizedBox(width: 40),
+                      Expanded(flex: 6, child: _buildVisual(context)),
                     ],
                   )
                 : Column(
@@ -480,7 +480,7 @@ class _HeroSectionState extends State<_HeroSection>
             key: const ValueKey('hero_desktop'),
             imagePath: 'assets/screenshots/Desktop/Découvrir.png',
             secondaryImagePath: 'assets/screenshots/Desktop/Cours.png',
-            width: isMobile ? 320.0 : 510.0,
+            width: isMobile ? 330.0 : 580.0,
             glowColor: AppColors.gold,
             disableAnimations: widget.disableAnimations,
           )
@@ -873,16 +873,16 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 6,
+                    flex: 5,
                     child: Column(
                       children: List.generate(tabs.length, (i) {
                         return _buildTabItem(context, tabs[i], i);
                       }),
                     ),
                   ),
-                  const SizedBox(width: 56),
+                  const SizedBox(width: 40),
                   Expanded(
-                    flex: 5,
+                    flex: 6,
                     child: Center(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 400),
@@ -911,7 +911,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                                 imagePath: activeTab.desktopFrontScreenshot,
                                 secondaryImagePath:
                                     activeTab.desktopBackScreenshot,
-                                width: 470,
+                                width: 560,
                                 glowColor: activeTab.accent,
                                 disableAnimations: widget.disableAnimations,
                               )

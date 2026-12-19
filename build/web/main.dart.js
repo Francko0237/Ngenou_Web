@@ -105263,7 +105263,7 @@ r=s?"Politique de confidentialit\xe9 et CGU":"Privacy Policy & Terms of Service"
 r=A.a3(r,o,o,o,A.bK(o,o,B.Q,o,o,o,o,o,"Fraunces",o,o,l?30:44,o,o,B.a_,o,o,!0,o,-0.5,o,o,o,o,o,o),B.bz,o)
 q=t.p
 j=A.ao(o,new A.hl(A.aG(A.b([r,B.cO,A.a3(s?"Derni\xe8re mise \xe0 jour : 28 octobre 2026. Application Ngenou, version 1.1.":"Last updated: October 28, 2026. Ngenou Application, version 1.1.",o,o,o,B.NV,B.bz,o)],q),B.q,o,B.i,B.n),1200,o,o),B.l,o,o,B.tm,o,o,o,o,new A.Z(n,j,n,j),o,o,o)
-return A.yp(B.Nb,B.b2,A.uG(A.aG(A.b([j,new A.aZ(B.v2,new A.hl(m.a.a>=1020?A.aW(A.b([A.cP(p.agn(k),o,280),B.Nj,A.cr(p.TP(k),1,o)],q),B.K,B.i,B.n,0):A.aG(A.b([p.ago(k),B.mF,p.TP(k)],q),B.q,o,B.i,B.n),1200,o,o),o),B.ra],q),B.q,o,B.i,B.n),o,o,B.aB),o)},
+return A.yp(B.Nb,B.b2,A.uG(A.aG(A.b([j,new A.aZ(B.v2,new A.hl(m.a.a>=1020?A.aW(A.b([A.cP(p.agn(k),o,280),B.Nk,A.cr(p.TP(k),1,o)],q),B.K,B.i,B.n,0):A.aG(A.b([p.ago(k),B.mF,p.TP(k)],q),B.q,o,B.i,B.n),1200,o,o),o),B.ra],q),B.q,o,B.i,B.n),o,o,B.aB),o)},
 agn(a){var s,r,q,p,o,n=this,m=null,l=A.ag(18),k=A.c3(B.ah,1),j=a.a===B.a8,i=j?"Sommaire":"Summary"
 i=A.a3(i.toUpperCase(),m,m,m,B.aiL,m,m)
 s=j?"1. Responsable du traitement":"1. Data Controller"
@@ -105431,7 +105431,7 @@ s=m?0:680
 n=A.b_(a,B.aP,n).w.a.a<600?20:36
 r=m?40:72
 q=t.p
-l=l.a.a>=1020?A.aW(A.b([A.cr(p.TT(a),6,o),B.Nk,A.cr(p.I9(a),5,o)],q),B.q,B.i,B.n,0):A.aG(A.b([p.TT(a)],q),B.q,o,B.i,B.n)
+l=l.a.a>=1020?A.aW(A.b([A.cr(p.TT(a),5,o),B.Nj,A.cr(p.I9(a),6,o)],q),B.q,B.i,B.n,0):A.aG(A.b([p.TT(a)],q),B.q,o,B.i,B.n)
 return A.fO(k,new A.aFG(p),new A.eB(A.ao(o,new A.hl(l,1200,new A.Z(n,r,n,r),o),B.l,o,new A.ae(0,1/0,s,1/0),o,o,o,o,o,o,o,o,o),o))},
 TT(a){var s,r,q,p,o,n,m,l,k=this,j=null,i=6e5,h=5e5,g=A.b_(a,B.aP,t.l).w.a.a<600
 if(k.a.e)s=k.TQ()
@@ -105463,8 +105463,8 @@ r=A.b7(7e5,0,0)
 l=A.j1(q,0.04,j,A.b7(h,0,0),r,0)}return A.aG(A.b([s,B.aY,p,B.mE,m,B.mF,l,B.mF,o,B.hA,n],t.p),B.q,j,B.i,B.n)}return A.aG(A.b([s,B.aY,p,B.afQ,o,B.mF,n,B.mG,m],t.p),B.K,j,B.i,B.n)},
 TQ(){var s=null,r=B.r.K(0.08),q=A.ag(999),p=A.c3(B.r.K(0.28),1),o=A.ao(s,s,B.l,s,s,B.tn,s,7,s,s,s,s,s,7)
 return A.ao(s,A.aW(A.b([o,B.c2,A.a3(this.a.c.a===B.a8?"Espace d'\xe9tude tout-en-un \xb7 \xc9l\xe8ves & \xc9tudiants":"All-in-one study space \xb7 Students & Learners",s,s,s,B.al5,s,s)],t.p),B.q,B.i,B.a5,0),B.l,s,s,new A.aa(r,s,p,q,s,s,B.t),s,s,s,s,B.v6,s,s,s)},
-U6(a){var s,r=null,q=a?B.bz:B.aZ,p=A.bK(r,r,B.Q,r,r,r,r,r,"Fraunces",r,r,a?36:56,r,r,B.cp,r,1.12,!0,r,-1.2,r,r,r,r,r,r),o=this.a.c.a===B.a8,n=A.dx(r,r,r,r,r,r,r,r,r,r,o?"Apprenez sereinement,\nsans outils ":"Study calmly,\nwithout scattered ")
-o=o?"dispers\xe9s":"tools"
+U6(a){var s,r=null,q=a?B.bz:B.aZ,p=A.bK(r,r,B.Q,r,r,r,r,r,"Fraunces",r,r,a?36:56,r,r,B.cp,r,1.12,!0,r,-1.2,r,r,r,r,r,r),o=this.a.c.a===B.a8,n=A.dx(r,r,r,r,r,r,r,r,r,r,o?"L'apprentissage\nintelligent dont ":"Smart learning\nwhere ")
+o=o?"vous \xeates le ma\xeetre":"you are in control"
 s=A.bK(r,r,r,r,r,r,r,r,r,r,r,a?36:56,r,r,B.cp,r,1.12,!0,r,-1.2,r,r,r,r,r,r)
 this.a.toString
 return A.Vn(B.cH,r,r,r,B.d6,r,r,!0,r,A.dx(A.b([n,new A.o2(new A.RT(o,s,r),B.qw,B.D,r),A.dx(r,r,r,r,r,r,r,r,r,r,".")],t.VO),r,r,r,r,r,r,r,r,p,r),q,r,r,B.aS,B.bo)},
@@ -105486,7 +105486,7 @@ return A.jS(s,A.b([new A.zZ(B.Wl,q,B.r,null),new A.zZ(B.VL,p,B.ag,null),new A.zZ
 I9(a){var s,r,q,p,o=this,n=null,m=t.l,l=A.b_(a,B.aP,m).w.a.a<600,k=A.b_(a,B.aP,m).w.a.a>=1020,j=o.f
 if(j==null)j=k
 s=l?310:460
-if(j){m=l?320:510
+if(j){m=l?330:580
 r=new A.rS("assets/screenshots/Desktop/D\xe9couvrir.png","assets/screenshots/Desktop/Cours.png",m,B.ag,o.a.e,B.anQ)}else r=new A.rY("assets/screenshots/Mobile/Dashboard.png","assets/screenshots/Mobile/Cours.png",s,B.ag,o.a.e,B.anR)
 q=A.dl(A.aG(A.b([A.aVT(r,B.dN,A.b1K(),B.X,B.X,A.bil()),B.cO,new A.Kr(j,new A.aFF(o),n)],t.p),B.q,n,B.i,B.a5),n,n)
 if(o.a.e)return q
@@ -105626,16 +105626,16 @@ r=A.b([new A.AE(p,q,r.d,a5),B.mE,new A.Kr(b8,new A.aLH(a4),a5),B.mG],o)
 q=t.l7
 if(b7){a1=J.SG(4,q)
 for(a2=0;a2<4;++a2)a1[a2]=a4.U5(b9,a[a2],a2)
-q=A.cr(A.aG(a1,B.q,a5,B.i,B.n),6,a5)
+q=A.cr(A.aG(a1,B.q,a5,B.i,B.n),5,a5)
 p=a0.f
 n=A.b([],o)
 m=a0.c
 l=a4.a
-if(b8)n.push(new A.rS(a0.w,a0.x,470,m,l.d,a5))
+if(b8)n.push(new A.rS(a0.w,a0.x,560,m,l.d,a5))
 else n.push(new A.rY(p,a0.r,390,m,l.d,a5))
 n.push(B.aY)
 n.push(A.a3(a0.y,a5,a5,a5,B.e_,B.bz,a5))
-r.push(A.aW(A.b([q,B.Nk,A.cr(A.dl(A.aVT(A.aG(n,B.q,new A.cG(p+"_"+b8,t.kK),B.i,B.a5),B.TP,A.b1K(),B.dG,B.cW,new A.aLI()),a5,a5),5,a5)],o),B.K,B.i,B.n,0))}else r.push(A.aG(A.T7(4,new A.aLJ(a4,a,b9,b8),!0,q),B.q,a5,B.i,B.n))
+r.push(A.aW(A.b([q,B.Nj,A.cr(A.dl(A.aVT(A.aG(n,B.q,new A.cG(p+"_"+b8,t.kK),B.i,B.a5),B.TP,A.b1K(),B.dG,B.cW,new A.aLI()),a5,a5),6,a5)],o),B.K,B.i,B.n,0))}else r.push(A.aG(A.T7(4,new A.aLJ(a4,a,b9,b8),!0,q),B.q,a5,B.i,B.n))
 a3=A.ao(a5,new A.hl(A.aG(r,B.q,a5,B.i,B.n),1200,a5,a5),B.l,a5,a5,new A.aa(B.RI,a5,new A.dk(s,B.w,s,B.w),a5,a5,a5,B.t),a5,a5,a5,a5,B.v3,a5,a5,a5)
 if(a4.a.d||a4.e)return a3
 a4.e=!0
@@ -105810,7 +105810,7 @@ o=o.e
 return A.aW(A.b([n,new A.aZ(B.vd,s,p),A.ao(p,p,B.l,B.r.K(o.b.ar(o.a.gu())*0.6),p,p,p,1.5,p,p,p,p,p,28)],q),B.q,B.i,B.n,0)},
 $S:710}
 A.a_3.prototype={
-H(a){var s=null,r="assets/images/logo_full.png",q=A.b_(a,B.aP,t.l).w.a.a>=1020,p=q?56:28,o=q?52:40,n=A.ag(28),m=A.c3(B.ah.K(0.8),1.5),l=A.b([new A.bT(0,B.ai,B.r.K(0.06),B.Im,60),new A.bT(0,B.ai,B.ag.K(0.04),B.Ii,60)],t.V),k=t.c,j=t.p,i=q?A.aW(A.b([A.eE(B.E,A.b([A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.15),B.A],k),s,s),B.bh),s,230,s,s,s,s,s,230),A.n0(r,400,400,s,B.bF,B.e9,!0,200,200)],j),B.L,B.by,s),B.Nj,A.cr(this.TV(),1,s)],j),B.q,B.i,B.n,0):A.aG(A.b([A.eE(B.E,A.b([A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.15),B.A],k),s,s),B.bh),s,200,s,s,s,s,s,200),A.n0(r,340,340,s,B.bF,B.e9,!0,170,170)],j),B.L,B.by,s),B.hz,this.TV()],j),B.q,s,B.i,B.n),h=A.ao(s,new A.hl(A.eE(B.ck,A.b([A.ao(s,i,B.l,s,s,new A.aa(s,s,m,n,l,B.Y2,B.t),s,s,s,s,new A.Z(p,o,p,o),s,s,s),A.eW(s,new A.dT(!0,A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.08),B.A],k),s,s),B.bh),s,200,s,s,s,s,s,200),s),s,s,s,-20,-20,s)],j),B.L,B.by,s),1200,s,s),B.l,s,s,s,s,s,s,s,B.Ud,s,s,s)
+H(a){var s=null,r="assets/images/logo_full.png",q=A.b_(a,B.aP,t.l).w.a.a>=1020,p=q?56:28,o=q?52:40,n=A.ag(28),m=A.c3(B.ah.K(0.8),1.5),l=A.b([new A.bT(0,B.ai,B.r.K(0.06),B.Im,60),new A.bT(0,B.ai,B.ag.K(0.04),B.Ii,60)],t.V),k=t.c,j=t.p,i=q?A.aW(A.b([A.eE(B.E,A.b([A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.15),B.A],k),s,s),B.bh),s,230,s,s,s,s,s,230),A.n0(r,400,400,s,B.bF,B.e9,!0,200,200)],j),B.L,B.by,s),B.Nk,A.cr(this.TV(),1,s)],j),B.q,B.i,B.n,0):A.aG(A.b([A.eE(B.E,A.b([A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.15),B.A],k),s,s),B.bh),s,200,s,s,s,s,s,200),A.n0(r,340,340,s,B.bF,B.e9,!0,170,170)],j),B.L,B.by,s),B.hz,this.TV()],j),B.q,s,B.i,B.n),h=A.ao(s,new A.hl(A.eE(B.ck,A.b([A.ao(s,i,B.l,s,s,new A.aa(s,s,m,n,l,B.Y2,B.t),s,s,s,s,new A.Z(p,o,p,o),s,s,s),A.eW(s,new A.dT(!0,A.ao(s,s,B.l,s,s,new A.aa(s,s,s,s,s,new A.fv(B.E,0.5,B.bb,s,0,A.b([B.ag.K(0.08),B.A],k),s,s),B.bh),s,200,s,s,s,s,s,200),s),s,s,s,-20,-20,s)],j),B.L,B.by,s),1200,s,s),B.l,s,s,s,s,s,s,s,B.Ud,s,s,s)
 if(this.d)return h
 return A.j1(A.i2(A.hW(h),B.bC,s,A.b7(6e5,0,0)),0.04,s,s,A.b7(6e5,0,0),0)},
 TV(){var s=null,r=this.c.a===B.a8,q=A.a3(r?"Gardez vos r\xe9visions\ndans votre poche.":"Keep your study sessions\nin your pocket.",s,s,s,B.alw,s,s)
@@ -117764,10 +117764,10 @@ B.tX=new A.mB(2,B.b2,null)
 B.afI=new A.bM(16,16,B.tX,null)
 B.Ni=new A.bM(20,null,null,null)
 B.afJ=new A.bM(24,null,null,null)
+B.Nj=new A.bM(40,null,null,null)
 B.afK=new A.bM(42,null,null,null)
-B.Nj=new A.bM(48,null,null,null)
+B.Nk=new A.bM(48,null,null,null)
 B.afL=new A.bM(4,null,null,null)
-B.Nk=new A.bM(56,null,null,null)
 B.Nl=new A.bM(5,null,null,null)
 B.tV=new A.mB(2.5,B.b2,null)
 B.afM=new A.bM(20,20,B.tV,null)

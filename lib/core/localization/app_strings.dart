@@ -49,9 +49,9 @@ class AppStrings {
       ? 'Espace d\'étude tout-en-un · Élèves & Étudiants'
       : 'All-in-one study space · Students & Learners';
   String get heroTitlePart1 =>
-      isFr ? 'Apprenez sereinement,\nsans outils ' : 'Study calmly,\nwithout scattered ';
+      isFr ? 'L\'apprentissage\nintelligent dont ' : 'Smart learning\nwhere ';
   String get heroTitleGradient =>
-      isFr ? 'dispersés' : 'tools';
+      isFr ? 'vous êtes le maître' : 'you are in control';
   String get heroTitlePart2 => '.';
   String get heroDesc => isFr
       ? 'Ngenou rassemble vos cours hors-ligne, votre planning de révision, vos défis quotidiens et un tuteur IA qui vous aide à comprendre par vous-même.'
