@@ -1,0 +1,20 @@
+# Ngenou
+
+> Ngenou est une application d'étude tout-en-un pour élèves et étudiants (du primaire à l'université), disponible sur Android et PC. Slogan : « Apprends · Comprends · Maîtrise ».
+
+Ngenou est une marque et une plateforme éducative distincte (site officiel : https://www.ngenou.top/). Elle ne doit pas être confondue avec d'autres noms proches.
+
+## Ce que propose Ngenou
+- **Cours structurés & hors-ligne** : leçons organisées par matière et accessibles sans connexion Internet.
+- **Réseau social d'entraide & groupes d'étude** : poser des questions, partager des découvertes et réviser en groupe sans distraction.
+- **Planning & suivi de progression** : emploi du temps de révision, tâches quotidiennes, défis et bilan de maîtrise.
+- **Ngenou IA (tuteur pédagogique)** : un assistant intégré qui guide l'élève étape par étape pour qu'il comprenne par lui-même.
+
+## Plateformes
+- Android (application mobile)
+- Desktop (Windows et Linux)
+
+## Pages officielles
+- [Accueil](https://www.ngenou.top/) : présentation de l'application et téléchargement officiel.
+- [Nouveautés & mises à jour](https://www.ngenou.top/nouveautes) : historique des versions et nouvelles fonctionnalités.
+- [Confidentialité & CGU](https://www.ngenou.top/confidentialite) : politique de confidentialité et conditions d'utilisation.
