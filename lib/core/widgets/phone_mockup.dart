@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import 'blur_placeholder_image.dart';
+import 'mockup_lightbox.dart';
 
 /// Maquette de smartphone réaliste pour présenter les captures d'écran de l'application
 /// Utilise le châssis matériel réaliste avec reflets et caméra poinçon
@@ -11,6 +12,7 @@ class PhoneMockup extends StatelessWidget {
   final double width;
   final double? height;
   final String? caption;
+  final bool enablePreview;
 
   const PhoneMockup({
     super.key,
@@ -19,6 +21,7 @@ class PhoneMockup extends StatelessWidget {
     this.width = 300,
     this.height,
     this.caption,
+    this.enablePreview = true,
   });
 
   @override
@@ -35,7 +38,25 @@ class PhoneMockup extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
+          MouseRegion(
+            cursor:
+                enablePreview ? SystemMouseCursors.click : MouseCursor.defer,
+            child: GestureDetector(
+              onTap: enablePreview
+                  ? () => showMockupLightbox(
+                        context,
+                        items: [
+                          MockupPreviewItem(
+                            imagePath: imagePath,
+                            isNetwork: isNetwork,
+                            label: caption,
+                          ),
+                        ],
+                        title: caption,
+                        isDesktopMockup: false,
+                      )
+                  : null,
+              child: Container(
             width: width,
             height: calculatedHeight,
             decoration: BoxDecoration(
@@ -159,6 +180,8 @@ class PhoneMockup extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
             ),
           ),
           if (caption != null) ...[

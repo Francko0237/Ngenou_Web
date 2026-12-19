@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import 'blur_placeholder_image.dart';
+import 'mockup_lightbox.dart';
 
 /// Widget de présentation double smartphone réaliste en composition décalée
 /// avec animations de flottement discrètes et effets de profondeur immersifs.
@@ -20,6 +21,9 @@ class DualPhoneMockup extends StatefulWidget {
   /// Désactive les animations (prefers-reduced-motion)
   final bool disableAnimations;
 
+  /// Active l'ouverture de l'aperçu agrandi au clic
+  final bool enablePreview;
+
   const DualPhoneMockup({
     super.key,
     required this.frontImagePath,
@@ -27,6 +31,7 @@ class DualPhoneMockup extends StatefulWidget {
     this.width = 440,
     this.glowColor,
     this.disableAnimations = false,
+    this.enablePreview = true,
   });
 
   @override
@@ -75,6 +80,19 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
     _floatController.dispose();
     _glowController.dispose();
     super.dispose();
+  }
+
+  void _openPreview(int initialIndex) {
+    if (!widget.enablePreview) return;
+    showMockupLightbox(
+      context,
+      items: [
+        MockupPreviewItem(imagePath: widget.frontImagePath),
+        MockupPreviewItem(imagePath: widget.backImagePath),
+      ],
+      initialIndex: initialIndex,
+      isDesktopMockup: false,
+    );
   }
 
   @override
@@ -164,6 +182,7 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
                     width: phoneWidth,
                     height: phoneHeight,
                     isElevated: false,
+                    onTap: widget.enablePreview ? () => _openPreview(1) : null,
                   ),
                 ),
               ),
@@ -183,6 +202,7 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
                     width: phoneWidth,
                     height: phoneHeight,
                     isElevated: true,
+                    onTap: widget.enablePreview ? () => _openPreview(0) : null,
                   ),
                 ),
               ),
@@ -258,6 +278,7 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
                 width: phoneWidth,
                 height: phoneHeight,
                 isElevated: false,
+                onTap: widget.enablePreview ? () => _openPreview(1) : null,
               ),
             ),
           ),
@@ -275,6 +296,7 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
                 width: phoneWidth,
                 height: phoneHeight,
                 isElevated: true,
+                onTap: widget.enablePreview ? () => _openPreview(0) : null,
               ),
             ),
           ),
@@ -285,21 +307,33 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
 }
 
 /// Rendu réaliste d'un smartphone moderne avec cadre matériel et reflets
-class _RealisticPhone extends StatelessWidget {
+class _RealisticPhone extends StatefulWidget {
   final String imagePath;
   final double width;
   final double height;
   final bool isElevated;
+  final VoidCallback? onTap;
 
   const _RealisticPhone({
     required this.imagePath,
     required this.width,
     required this.height,
     this.isElevated = false,
+    this.onTap,
   });
 
   @override
+  State<_RealisticPhone> createState() => _RealisticPhoneState();
+}
+
+class _RealisticPhoneState extends State<_RealisticPhone> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
+    final width = widget.width;
+    final height = widget.height;
+    final isElevated = widget.isElevated;
     final leftInset = width * (14.0 / 562.0);
     final rightInset = width * (24.0 / 562.0);
     final topInset = height * (22.0 / 1115.0);
@@ -307,100 +341,140 @@ class _RealisticPhone extends StatelessWidget {
     final screenRadius = width * 0.088;
 
     return RepaintBoundary(
-      child: Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(screenRadius),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: isElevated ? 0.72 : 0.52),
-              blurRadius: isElevated ? 42 : 28,
-              spreadRadius: isElevated ? -3 : -6,
-              offset: Offset(isElevated ? 12 : 8, isElevated ? 22 : 14),
-            ),
-            if (isElevated)
-              BoxShadow(
-                color: AppColors.cyan.withValues(alpha: 0.16),
-                blurRadius: 40,
-                spreadRadius: -8,
-                offset: const Offset(4, 16),
-              ),
-          ],
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // ── A. Fond d'écran sombre ──────────────────────────────────────
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                  leftInset, topInset, rightInset, bottomInset),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0A101D),
-                  borderRadius: BorderRadius.circular(screenRadius - 2),
+      child: MouseRegion(
+        cursor:
+            widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: Container(
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(screenRadius),
+              boxShadow: [
+                BoxShadow(
+                  color:
+                      Colors.black.withValues(alpha: isElevated ? 0.72 : 0.52),
+                  blurRadius: isElevated ? 42 : 28,
+                  spreadRadius: isElevated ? -3 : -6,
+                  offset: Offset(isElevated ? 12 : 8, isElevated ? 22 : 14),
                 ),
-              ),
+                if (isElevated || _hovered)
+                  BoxShadow(
+                    color: AppColors.cyan
+                        .withValues(alpha: _hovered ? 0.28 : 0.16),
+                    blurRadius: 40,
+                    spreadRadius: -8,
+                    offset: const Offset(4, 16),
+                  ),
+              ],
             ),
-
-            // ── B. Image d'écran de l'application ───────────────────────────
-            Positioned(
-              left: leftInset,
-              top: topInset,
-              right: rightInset,
-              bottom: bottomInset,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(screenRadius - 2),
-                child: BlurPlaceholderImage(
-                  imagePath: imagePath,
-                  width: width,
-                  height: height,
-                ),
-              ),
-            ),
-
-            // ── C. Reflet de verre supérieur ────────────────────────────────
-            Positioned(
-              left: leftInset,
-              top: topInset,
-              right: rightInset,
-              height: height * 0.42,
-              child: ClipRRect(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(screenRadius - 2),
-                  topRight: Radius.circular(screenRadius - 2),
-                ),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Colors.white.withValues(alpha: 0.13),
-                        Colors.white.withValues(alpha: 0.03),
-                        Colors.transparent,
-                      ],
-                      stops: const [0.0, 0.35, 0.75],
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // ── A. Fond d'écran sombre ──────────────────────────────────────
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                      leftInset, topInset, rightInset, bottomInset),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0A101D),
+                      borderRadius: BorderRadius.circular(screenRadius - 2),
                     ),
                   ),
                 ),
-              ),
-            ),
 
-            // ── D. Cadre matériel réaliste ──────────────────────────────────
-            IgnorePointer(
-              child: Image.asset(
-                'assets/screenshots/Mobile/phone_frame.png',
-                fit: BoxFit.fill,
-                filterQuality: FilterQuality.medium,
-                gaplessPlayback: true,
-                cacheWidth: (width * 2.2).toInt(),
-                cacheHeight: (height * 2.2).toInt(),
-                errorBuilder: (context, error, _) =>
-                    _fallbackFrame(screenRadius),
-              ),
+                // ── B. Image d'écran de l'application ───────────────────────────
+                Positioned(
+                  left: leftInset,
+                  top: topInset,
+                  right: rightInset,
+                  bottom: bottomInset,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(screenRadius - 2),
+                    child: BlurPlaceholderImage(
+                      imagePath: widget.imagePath,
+                      width: width,
+                      height: height,
+                    ),
+                  ),
+                ),
+
+                // ── C. Reflet de verre supérieur ────────────────────────────────
+                Positioned(
+                  left: leftInset,
+                  top: topInset,
+                  right: rightInset,
+                  height: height * 0.42,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(screenRadius - 2),
+                      topRight: Radius.circular(screenRadius - 2),
+                    ),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.white.withValues(alpha: 0.13),
+                            Colors.white.withValues(alpha: 0.03),
+                            Colors.transparent,
+                          ],
+                          stops: const [0.0, 0.35, 0.75],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // ── D. Cadre matériel réaliste ──────────────────────────────────
+                IgnorePointer(
+                  child: Image.asset(
+                    'assets/screenshots/Mobile/phone_frame.png',
+                    fit: BoxFit.fill,
+                    filterQuality: FilterQuality.medium,
+                    gaplessPlayback: true,
+                    cacheWidth: (width * 2.2).toInt(),
+                    cacheHeight: (height * 2.2).toInt(),
+                    errorBuilder: (context, error, _) =>
+                        _fallbackFrame(screenRadius),
+                  ),
+                ),
+
+                // ── E. Indicateur d'agrandissement au survol ────────────────────
+                if (widget.onTap != null)
+                  Positioned(
+                    right: rightInset + 10,
+                    bottom: bottomInset + 12,
+                    child: IgnorePointer(
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 160),
+                        opacity: _hovered ? 1.0 : 0.0,
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color:
+                                const Color(0xFF0A1122).withValues(alpha: 0.85),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.2),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.open_in_full_rounded,
+                            size: 13,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
