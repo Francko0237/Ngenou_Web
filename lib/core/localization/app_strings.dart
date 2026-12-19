@@ -51,8 +51,8 @@ class AppStrings {
   String get heroTitlePart1 =>
       isFr ? 'L\'apprentissage\nintelligent dont ' : 'Smart learning\nwhere ';
   String get heroTitleGradient =>
-      isFr ? 'vous êtes le maître' : 'you are in control';
-  String get heroTitlePart2 => '.';
+      isFr ? 'vous êtes le maître.' : 'you are in control.';
+  String get heroTitlePart2 => '';
   String get heroDesc => isFr
       ? 'Ngenou rassemble vos cours hors-ligne, votre planning de révision, vos défis quotidiens et un tuteur IA qui vous aide à comprendre par vous-même.'
       : 'Ngenou brings together your offline courses, revision schedule, daily challenges, and an AI tutor that helps you understand on your own.';

@@ -234,15 +234,21 @@ class _HeroSectionState extends State<_HeroSection>
           child: ResponsiveContainer(
             padding: EdgeInsets.symmetric(
               horizontal: Responsive.horizontalPadding(context),
-              vertical: isMobile ? 40 : 72,
+              vertical: isMobile ? 36 : 56,
             ),
             child: isDesktop
                 ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(flex: 5, child: _buildCopy(context)),
-                      const SizedBox(width: 40),
-                      Expanded(flex: 6, child: _buildVisual(context)),
+                      Expanded(flex: 6, child: _buildCopy(context)),
+                      const SizedBox(width: 48),
+                      Expanded(
+                        flex: 7,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _buildVisual(context),
+                        ),
+                      ),
                     ],
                   )
                 : Column(
@@ -386,11 +392,11 @@ class _HeroSectionState extends State<_HeroSection>
       text: TextSpan(
         style: TextStyle(
           fontFamily: 'Fraunces',
-          fontSize: isMobile ? 36 : 56,
+          fontSize: isMobile ? 34 : 50,
           fontWeight: FontWeight.w800,
           color: AppColors.text,
           height: 1.12,
-          letterSpacing: -1.2,
+          letterSpacing: -1.1,
         ),
         children: [
           TextSpan(text: widget.strings.heroTitlePart1),
@@ -400,14 +406,15 @@ class _HeroSectionState extends State<_HeroSection>
             child: GradientText(
               widget.strings.heroTitleGradient,
               style: TextStyle(
-                fontSize: isMobile ? 36 : 56,
+                fontSize: isMobile ? 34 : 50,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -1.2,
+                letterSpacing: -1.1,
                 height: 1.12,
               ),
             ),
           ),
-          TextSpan(text: widget.strings.heroTitlePart2),
+          if (widget.strings.heroTitlePart2.isNotEmpty)
+            TextSpan(text: widget.strings.heroTitlePart2),
         ],
       ),
     );
@@ -481,7 +488,7 @@ class _HeroSectionState extends State<_HeroSection>
             imagePath: 'assets/screenshots/Desktop/Découvrir.png',
             secondaryImagePath: 'assets/screenshots/Desktop/Cours.png',
             width: isMobile ? 330.0 : 580.0,
-            glowColor: AppColors.gold,
+            glowColor: AppColors.cyan,
             disableAnimations: widget.disableAnimations,
           )
         : DualPhoneMockup(
@@ -489,7 +496,7 @@ class _HeroSectionState extends State<_HeroSection>
             frontImagePath: 'assets/screenshots/Mobile/Dashboard.png',
             backImagePath: 'assets/screenshots/Mobile/Cours.png',
             width: compositionWidth,
-            glowColor: AppColors.gold,
+            glowColor: AppColors.cyan,
             disableAnimations: widget.disableAnimations,
           );
 
@@ -740,7 +747,7 @@ class _ShowcaseSection extends StatefulWidget {
         _ShowcaseTab(
           title: strings.tabPlanningTitle,
           icon: Icons.calendar_today_outlined,
-          accent: AppColors.gold,
+          accent: AppColors.indigo,
           description: strings.tabPlanningDesc,
           features: [
             strings.tabPlanningFeat1,
@@ -775,7 +782,7 @@ class _ShowcaseSection extends StatefulWidget {
         _ShowcaseTab(
           title: strings.tabDesktopCommunityTitle,
           icon: Icons.groups_outlined,
-          accent: AppColors.gold,
+          accent: AppColors.indigo,
           description: strings.tabDesktopCommunityDesc,
           features: [
             strings.tabDesktopCommunityFeat1,
@@ -807,7 +814,7 @@ class _ShowcaseSection extends StatefulWidget {
         _ShowcaseTab(
           title: strings.tabDesktopDailyTitle,
           icon: Icons.emoji_events_outlined,
-          accent: AppColors.gold,
+          accent: AppColors.indigo,
           description: strings.tabDesktopDailyDesc,
           features: [
             strings.tabDesktopDailyFeat1,
@@ -867,17 +874,18 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
               onChanged: (desktop) =>
                   setState(() => _previewDesktopOverride = desktop),
             ),
-            const SizedBox(height: 32),
-            // Barre d'onglets horizontale (tous les modules toujours visibles)
-            _buildModulePills(tabs),
             const SizedBox(height: 36),
             if (isDesktop)
               Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     flex: 5,
-                    child: _buildActiveDetailCard(activeTab, tabs.length),
+                    child: Column(
+                      children: List.generate(tabs.length, (i) {
+                        return _buildVerticalModuleItem(tabs[i], i);
+                      }),
+                    ),
                   ),
                   const SizedBox(width: 40),
                   Expanded(
@@ -922,7 +930,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                                 glowColor: activeTab.accent,
                                 disableAnimations: widget.disableAnimations,
                               ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 18),
                             Text(
                               activeTab.caption,
                               style: const TextStyle(
@@ -939,35 +947,37 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                 ],
               )
             else
+              // Sur mobile : défilement naturel de chaque module avec son interface juste en dessous
               Column(
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 320),
+                children: List.generate(tabs.length, (i) {
+                  final tab = tabs[i];
+                  return Padding(
+                    padding: EdgeInsets.only(
+                      bottom: i == tabs.length - 1 ? 0 : 36,
+                    ),
                     child: Column(
-                      key: ValueKey(
-                        '${activeTab.frontScreenshot}_$showDesktopMockup',
-                      ),
-                      mainAxisSize: MainAxisSize.min,
                       children: [
+                        _buildModuleDetailCard(tab, i, tabs.length),
+                        const SizedBox(height: 20),
                         if (showDesktopMockup)
                           DesktopMockup(
-                            imagePath: activeTab.desktopFrontScreenshot,
-                            secondaryImagePath: activeTab.desktopBackScreenshot,
+                            imagePath: tab.desktopFrontScreenshot,
+                            secondaryImagePath: tab.desktopBackScreenshot,
                             width: 320,
-                            glowColor: activeTab.accent,
+                            glowColor: tab.accent,
                             disableAnimations: widget.disableAnimations,
                           )
                         else
                           DualPhoneMockup(
-                            frontImagePath: activeTab.frontScreenshot,
-                            backImagePath: activeTab.backScreenshot,
+                            frontImagePath: tab.frontScreenshot,
+                            backImagePath: tab.backScreenshot,
                             width: 300,
-                            glowColor: activeTab.accent,
+                            glowColor: tab.accent,
                             disableAnimations: widget.disableAnimations,
                           ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 12),
                         Text(
-                          activeTab.caption,
+                          tab.caption,
                           style: const TextStyle(
                             color: AppColors.textMuted,
                             fontSize: 12,
@@ -976,10 +986,8 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  _buildActiveDetailCard(activeTab, tabs.length),
-                ],
+                  );
+                }),
               ),
           ],
         ),
@@ -995,165 +1003,169 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
         .slideY(begin: 0.04, end: 0, duration: 600.ms);
   }
 
-  Widget _buildModulePills(List<_ShowcaseTab> tabs) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 10,
-      runSpacing: 10,
-      children: List.generate(tabs.length, (i) {
-        final tab = tabs[i];
-        final isSelected = _selectedIndex == i;
-        return MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            onTap: () => setState(() => _selectedIndex = i),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? tab.accent.withValues(alpha: 0.16)
-                    : AppColors.card,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: isSelected
-                      ? tab.accent.withValues(alpha: 0.7)
-                      : AppColors.cardBorder,
-                  width: isSelected ? 1.5 : 1,
-                ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: tab.accent.withValues(alpha: 0.14),
-                          blurRadius: 18,
-                          offset: const Offset(0, 4),
-                        ),
-                      ]
-                    : [],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    tab.icon,
-                    size: 18,
-                    color: isSelected ? tab.accent : AppColors.textMuted,
+  Widget _buildVerticalModuleItem(_ShowcaseTab tab, int index) {
+    final isSelected = _selectedIndex == index;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: _HoverCard(
+        onTap: () => setState(() => _selectedIndex = index),
+        isSelected: isSelected,
+        accentColor: tab.accent,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: tab.accent.withValues(
+                      alpha: isSelected ? 0.20 : 0.12,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  const SizedBox(width: 9),
-                  Text(
+                  child: Icon(tab.icon, color: tab.accent, size: 20),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
                     tab.title,
                     style: TextStyle(
                       fontFamily: 'Manrope',
-                      fontSize: 13.5,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w600,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                       color: isSelected ? AppColors.text : AppColors.textMuted,
                     ),
                   ),
-                ],
-              ),
+                ),
+                AnimatedRotation(
+                  turns: isSelected ? 0.25 : 0,
+                  duration: const Duration(milliseconds: 220),
+                  child: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: isSelected
+                        ? tab.accent
+                        : AppColors.textMuted.withValues(alpha: 0.4),
+                    size: 14,
+                  ),
+                ),
+              ],
             ),
-          ),
-        );
-      }),
+            if (isSelected) ...[
+              const SizedBox(height: 14),
+              Text(
+                tab.description,
+                style: const TextStyle(
+                  color: AppColors.textMuted,
+                  fontSize: 14,
+                  height: 1.6,
+                ),
+              ),
+              const SizedBox(height: 14),
+              ...tab.features.map(
+                (f) => Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.check_circle_rounded,
+                        color: tab.accent,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          f,
+                          style: const TextStyle(
+                            color: AppColors.text,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildActiveDetailCard(_ShowcaseTab tab, int total) {
-    final current = _selectedIndex.clamp(0, total - 1);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 280),
-      padding: const EdgeInsets.all(28),
+  Widget _buildModuleDetailCard(_ShowcaseTab tab, int index, int total) {
+    return Container(
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: tab.accent.withValues(alpha: 0.35),
-          width: 1.4,
+          width: 1.3,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: tab.accent.withValues(alpha: 0.08),
-            blurRadius: 28,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(11),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: tab.accent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(tab.icon, color: tab.accent, size: 22),
+                child: Icon(tab.icon, color: tab.accent, size: 20),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   tab.title,
                   style: const TextStyle(
                     fontFamily: 'Fraunces',
-                    fontSize: 21,
+                    fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
-                    height: 1.2,
                   ),
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: tab.accent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  '0${current + 1} / 0$total',
-                  style: TextStyle(
-                    color: tab.accent,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                  ),
+              Text(
+                '0${index + 1}/0$total',
+                style: TextStyle(
+                  color: tab.accent,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
           Text(
             tab.description,
             style: const TextStyle(
               color: AppColors.textMuted,
-              fontSize: 14.5,
-              height: 1.65,
+              fontSize: 14,
+              height: 1.55,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           ...tab.features.map(
             (f) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
+              padding: const EdgeInsets.symmetric(vertical: 3.5),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.check_circle_rounded,
-                    color: tab.accent,
-                    size: 17,
-                  ),
-                  const SizedBox(width: 10),
+                  Icon(Icons.check_circle_rounded, color: tab.accent, size: 15),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       f,
                       style: const TextStyle(
                         color: AppColors.text,
-                        fontSize: 13.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -1162,100 +1174,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
               ),
             ),
           ),
-          const SizedBox(height: 22),
-          Divider(color: Colors.white.withValues(alpha: 0.08), height: 1),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(total, (i) {
-                  final active = i == current;
-                  return MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: GestureDetector(
-                      onTap: () => setState(() => _selectedIndex = i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.only(right: 6),
-                        width: active ? 22 : 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: active
-                              ? tab.accent
-                              : Colors.white.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-              ),
-              const Spacer(),
-              _ShowcaseStepButton(
-                icon: Icons.arrow_back_rounded,
-                tooltip: 'Précédent',
-                onTap: () =>
-                    setState(() => _selectedIndex = (current - 1 + total) % total),
-              ),
-              const SizedBox(width: 8),
-              _ShowcaseStepButton(
-                icon: Icons.arrow_forward_rounded,
-                tooltip: 'Suivant',
-                accent: tab.accent,
-                onTap: () =>
-                    setState(() => _selectedIndex = (current + 1) % total),
-              ),
-            ],
-          ),
         ],
-      ),
-    );
-  }
-}
-
-class _ShowcaseStepButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final Color? accent;
-
-  const _ShowcaseStepButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-    this.accent,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: accent != null
-                  ? accent!.withValues(alpha: 0.16)
-                  : Colors.white.withValues(alpha: 0.05),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: accent != null
-                    ? accent!.withValues(alpha: 0.45)
-                    : Colors.white.withValues(alpha: 0.12),
-              ),
-            ),
-            child: Icon(
-              icon,
-              size: 17,
-              color: accent ?? AppColors.textMuted,
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -1424,7 +1343,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
                     secondaryImagePath:
                         'assets/screenshots/Desktop/Paramètres.png',
                     width: isDesktop ? 350 : 290,
-                    glowColor: AppColors.gold,
+                    glowColor: AppColors.indigo,
                     disableAnimations: disableAnimations,
                   )
                 : PhoneMockup(
@@ -1495,7 +1414,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
                                 Expanded(
                                   child: _BentoCard(
                                     icon: Icons.lightbulb_rounded,
-                                    accent: AppColors.gold,
+                                    accent: AppColors.indigo,
                                     title: strings.bento3Title,
                                     body: strings.bento3Body,
                                     quote: strings.bento3Quote,
@@ -1517,7 +1436,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
                         icon: showDesktop
                             ? Icons.desktop_windows_rounded
                             : Icons.phone_android_rounded,
-                        accent: AppColors.gold,
+                        accent: AppColors.indigo,
                         title: strings.bento4Title,
                         body: strings.bento4Body,
                         extraWidget: buildInterfaceStage(),
@@ -1556,7 +1475,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
                   const SizedBox(height: 16),
                   _BentoCard(
                     icon: Icons.lightbulb_rounded,
-                    accent: AppColors.gold,
+                    accent: AppColors.indigo,
                     title: strings.bento3Title,
                     body: strings.bento3Body,
                     quote: strings.bento3Quote,
@@ -1568,7 +1487,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
                     icon: showDesktop
                         ? Icons.desktop_windows_rounded
                         : Icons.phone_android_rounded,
-                    accent: AppColors.gold,
+                    accent: AppColors.indigo,
                     title: strings.bento4Title,
                     body: strings.bento4Body,
                     extraWidget: buildInterfaceStage(),

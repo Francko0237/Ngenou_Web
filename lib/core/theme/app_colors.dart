@@ -11,6 +11,7 @@ class AppColors {
   static const Color cardHover = Color(0xFF17264C);
 
   static const Color cyan = Color(0xFF3CC8E8);
+  static const Color indigo = Color(0xFF6C7CFF);
   static const Color gold = Color(0xFFF0B93A);
   static const Color text = Color(0xFFF3EEE2);
   static const Color textMuted = Color(0xFF9BA8C4);
