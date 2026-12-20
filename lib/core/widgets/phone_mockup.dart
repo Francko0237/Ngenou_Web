@@ -162,7 +162,7 @@ class PhoneMockup extends StatelessWidget {
                 // 4. Cadre matériel réaliste du smartphone
                 IgnorePointer(
                   child: Image.asset(
-                    'assets/screenshots/Mobile/phone_frame.png',
+                    'assets/screenshots/Mobile/phone_frame.webp',
                     fit: BoxFit.fill,
                     filterQuality: FilterQuality.medium,
                     gaplessPlayback: true,

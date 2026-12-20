@@ -433,7 +433,7 @@ class _RealisticPhoneState extends State<_RealisticPhone> {
                 // ── D. Cadre matériel réaliste ──────────────────────────────────
                 IgnorePointer(
                   child: Image.asset(
-                    'assets/screenshots/Mobile/phone_frame.png',
+                    'assets/screenshots/Mobile/phone_frame.webp',
                     fit: BoxFit.fill,
                     filterQuality: FilterQuality.medium,
                     gaplessPlayback: true,

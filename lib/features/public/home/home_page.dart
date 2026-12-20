@@ -12,6 +12,7 @@ import '../../../core/widgets/phone_mockup.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
 import '../../../core/widgets/site_navbar.dart';
+import 'widgets/faq_and_reviews_section.dart';
 
 /// Page d'accueil vitrine de Ngenou — Refonte UI/UX premium avec internationalisation
 class HomePage extends ConsumerStatefulWidget {
@@ -39,12 +40,12 @@ class _HomePageState extends ConsumerState<HomePage> {
       // Uniquement l'image visible sans scroll (above-the-fold) pour la plateforme active
       final criticalImages = isDesktop
           ? const [
-              'assets/screenshots/Desktop/Découvrir.png',
+              'assets/screenshots/Desktop/Découvrir.webp',
               'assets/images/logo.png',
             ]
           : const [
-              'assets/screenshots/Mobile/Dashboard.png',
-              'assets/screenshots/Mobile/phone_frame.png',
+              'assets/screenshots/Mobile/Dashboard.webp',
+              'assets/screenshots/Mobile/phone_frame.webp',
               'assets/images/logo.png',
             ];
       for (final asset in criticalImages) {
@@ -56,22 +57,22 @@ class _HomePageState extends ConsumerState<HomePage> {
         if (!mounted) return;
         final deferredImages = isDesktop
             ? const [
-                'assets/screenshots/Desktop/Cours.png',
-                'assets/screenshots/Desktop/IA_Global.png',
-                'assets/screenshots/Desktop/Quotidient.png',
-                'assets/screenshots/Desktop/Bilan.png',
-                'assets/screenshots/Desktop/Communaute.png',
-                'assets/screenshots/Desktop/Paramètres.png',
+                'assets/screenshots/Desktop/Cours.webp',
+                'assets/screenshots/Desktop/IA_Global.webp',
+                'assets/screenshots/Desktop/Quotidient.webp',
+                'assets/screenshots/Desktop/Bilan.webp',
+                'assets/screenshots/Desktop/Communaute.webp',
+                'assets/screenshots/Desktop/Paramètres.webp',
               ]
             : const [
-                'assets/screenshots/Mobile/Cours.png',
-                'assets/screenshots/Mobile/Ngenou2.png',
-                'assets/screenshots/Mobile/Defis1.png',
-                'assets/screenshots/Mobile/Defis2.png',
-                'assets/screenshots/Mobile/Assets1.png',
-                'assets/screenshots/Mobile/Assets2.png',
-                'assets/screenshots/Mobile/EmploieDetemps1.png',
-                'assets/screenshots/Mobile/EmploieDEtemps2.png',
+                'assets/screenshots/Mobile/Cours.webp',
+                'assets/screenshots/Mobile/Ngenou2.webp',
+                'assets/screenshots/Mobile/Defis1.webp',
+                'assets/screenshots/Mobile/Defis2.webp',
+                'assets/screenshots/Mobile/Assets1.webp',
+                'assets/screenshots/Mobile/Assets2.webp',
+                'assets/screenshots/Mobile/EmploieDetemps1.webp',
+                'assets/screenshots/Mobile/EmploieDEtemps2.webp',
               ];
         for (final asset in deferredImages) {
           precacheImage(AssetImage(asset), context);
@@ -139,6 +140,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                 strings: strings,
                 disableAnimations: disableAnimations,
               ),
+            ),
+            RepaintBoundary(
+              child: ReviewsSection(strings: strings),
             ),
             RepaintBoundary(
               child: _FaqSection(
@@ -485,16 +489,16 @@ class _HeroSectionState extends State<_HeroSection>
     final mockup = showDesktop
         ? DesktopMockup(
             key: const ValueKey('hero_desktop'),
-            imagePath: 'assets/screenshots/Desktop/Découvrir.png',
-            secondaryImagePath: 'assets/screenshots/Desktop/Cours.png',
+            imagePath: 'assets/screenshots/Desktop/Découvrir.webp',
+            secondaryImagePath: 'assets/screenshots/Desktop/Cours.webp',
             width: isMobile ? 330.0 : 580.0,
             glowColor: AppColors.cyan,
             disableAnimations: widget.disableAnimations,
           )
         : DualPhoneMockup(
             key: const ValueKey('hero_mobile'),
-            frontImagePath: 'assets/screenshots/Mobile/Dashboard.png',
-            backImagePath: 'assets/screenshots/Mobile/Cours.png',
+            frontImagePath: 'assets/screenshots/Mobile/Dashboard.webp',
+            backImagePath: 'assets/screenshots/Mobile/Cours.webp',
             width: compositionWidth,
             glowColor: AppColors.cyan,
             disableAnimations: widget.disableAnimations,
@@ -706,10 +710,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabTutorFeat3,
             strings.tabTutorFeat4,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
-          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/IA_Global.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global 2.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/IA_Global.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global 2.webp',
           caption: strings.tabTutorCaption,
         ),
         _ShowcaseTab(
@@ -722,10 +726,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDefisFeat2,
             strings.tabDefisFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Defis1.png',
-          backScreenshot: 'assets/screenshots/Mobile/Defis2.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Defis1.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Defis2.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.webp',
           caption: strings.tabDefisCaption,
         ),
         _ShowcaseTab(
@@ -738,10 +742,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabAssetsFeat2,
             strings.tabAssetsFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Assets1.png',
-          backScreenshot: 'assets/screenshots/Mobile/Assets2.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Lecture_Cour.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Assets1.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Assets2.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Lecture_Cour.webp',
           caption: strings.tabAssetsCaption,
         ),
         _ShowcaseTab(
@@ -754,10 +758,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabPlanningFeat2,
             strings.tabPlanningFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/EmploieDetemps1.png',
-          backScreenshot: 'assets/screenshots/Mobile/EmploieDEtemps2.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.png',
+          frontScreenshot: 'assets/screenshots/Mobile/EmploieDetemps1.webp',
+          backScreenshot: 'assets/screenshots/Mobile/EmploieDEtemps2.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.webp',
           caption: strings.tabPlanningCaption,
         ),
       ];
@@ -773,10 +777,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDesktopSocialFeat2,
             strings.tabDesktopSocialFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Dashboard.png',
-          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Découvrir.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Dashboard.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Découvrir.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.webp',
           caption: strings.tabDesktopSocialCaption,
         ),
         _ShowcaseTab(
@@ -789,10 +793,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDesktopCommunityFeat2,
             strings.tabDesktopCommunityFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
-          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Découvrir.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Découvrir.webp',
           caption: strings.tabDesktopCommunityCaption,
         ),
         _ShowcaseTab(
@@ -805,10 +809,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDesktopCoursesFeat2,
             strings.tabDesktopCoursesFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.png',
-          backScreenshot: 'assets/screenshots/Mobile/Cours.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global.webp',
           caption: strings.tabDesktopCoursesCaption,
         ),
         _ShowcaseTab(
@@ -821,10 +825,10 @@ class _ShowcaseSection extends StatefulWidget {
             strings.tabDesktopDailyFeat2,
             strings.tabDesktopDailyFeat3,
           ],
-          frontScreenshot: 'assets/screenshots/Mobile/Defis1.png',
-          backScreenshot: 'assets/screenshots/Mobile/Defis2.png',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.png',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.png',
+          frontScreenshot: 'assets/screenshots/Mobile/Defis1.webp',
+          backScreenshot: 'assets/screenshots/Mobile/Defis2.webp',
+          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.webp',
+          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.webp',
           caption: strings.tabDesktopDailyCaption,
         ),
       ];
@@ -1387,16 +1391,16 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
             child: showDesktop
                 ? DesktopMockup(
                     key: const ValueKey('bento_desktop'),
-                    imagePath: 'assets/screenshots/Desktop/Bilan.png',
+                    imagePath: 'assets/screenshots/Desktop/Bilan.webp',
                     secondaryImagePath:
-                        'assets/screenshots/Desktop/Paramètres.png',
+                        'assets/screenshots/Desktop/Paramètres.webp',
                     width: isDesktop ? 350 : 290,
                     glowColor: AppColors.indigo,
                     disableAnimations: disableAnimations,
                   )
                 : PhoneMockup(
                     key: const ValueKey('bento_mobile'),
-                    imagePath: 'assets/screenshots/Mobile/Dashboard.png',
+                    imagePath: 'assets/screenshots/Mobile/Dashboard.webp',
                     width: 210,
                   ),
           ),

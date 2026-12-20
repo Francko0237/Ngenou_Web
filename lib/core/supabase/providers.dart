@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/app_release.dart';
+import '../models/app_review.dart';
 import 'auth_repository.dart';
 import 'release_repository.dart';
+import 'review_repository.dart';
 
 /// Provider du repository des versions
 final releaseRepositoryProvider = Provider<ReleaseRepository>((ref) {
@@ -43,4 +45,22 @@ final authStateProvider = StreamProvider<AuthState>((ref) {
 final isAdminProvider = FutureProvider.autoDispose<bool>((ref) async {
   final authRepo = ref.watch(authRepositoryProvider);
   return authRepo.verifyIsAdmin();
+});
+
+/// Provider du repository des avis utilisateurs
+final reviewRepositoryProvider = Provider<ReviewRepository>((ref) {
+  return ReviewRepository();
+});
+
+/// Provider des avis publics visibles (Accueil)
+final publicReviewsProvider = FutureProvider<List<AppReview>>((ref) async {
+  final repo = ref.watch(reviewRepositoryProvider);
+  return repo.getPublicReviews();
+});
+
+/// Provider de tous les avis pour la modération admin
+final adminReviewsProvider =
+    FutureProvider.autoDispose<List<AppReview>>((ref) async {
+  final repo = ref.watch(reviewRepositoryProvider);
+  return repo.getAllReviewsAdmin();
 });

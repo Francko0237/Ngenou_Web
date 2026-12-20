@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../core/models/app_release.dart';
+import '../../../core/models/app_review.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/responsive_layout.dart';
@@ -21,6 +22,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
   String _searchQuery = '';
   bool _sortByDateDesc = true;
   String _filterStatus = 'all'; // 'all', 'published', 'draft'
+  int _activeTab = 0; // 0 = Versions, 1 = Avis utilisateurs
 
   @override
   void dispose() {
@@ -186,16 +188,18 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
           const SizedBox(width: 8),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.go('/admin/releases/new'),
-        backgroundColor: AppColors.cyan,
-        foregroundColor: AppColors.background,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text(
-          'Nouvelle version',
-          style: TextStyle(fontWeight: FontWeight.w700),
-        ),
-      ),
+      floatingActionButton: _activeTab == 0
+          ? FloatingActionButton.extended(
+              onPressed: () => context.go('/admin/releases/new'),
+              backgroundColor: AppColors.cyan,
+              foregroundColor: AppColors.background,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text(
+                'Nouvelle version',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            )
+          : null,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: Responsive.horizontalPadding(context),
@@ -206,6 +210,43 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Sélecteur d'onglet Admin : Versions / Avis utilisateurs
+              SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(
+                    value: 0,
+                    icon: Icon(Icons.layers_rounded, size: 18),
+                    label: Text('Versions'),
+                  ),
+                  ButtonSegment(
+                    value: 1,
+                    icon: Icon(Icons.reviews_rounded, size: 18),
+                    label: Text('Avis utilisateurs'),
+                  ),
+                ],
+                selected: {_activeTab},
+                onSelectionChanged: (val) =>
+                    setState(() => _activeTab = val.first),
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith((states) {
+                    if (states.contains(WidgetState.selected)) {
+                      return AppColors.cyan.withValues(alpha: 0.2);
+                    }
+                    return AppColors.card;
+                  }),
+                  foregroundColor: WidgetStateProperty.resolveWith((states) {
+                    if (states.contains(WidgetState.selected)) {
+                      return AppColors.cyan;
+                    }
+                    return AppColors.textMuted;
+                  }),
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              if (_activeTab == 1)
+                _buildReviewsModerationPanel(isMobile)
+              else ...[
               // Barre supérieure: Statistiques & Actions
               releasesAsync.when(
                 data: (releases) => _buildStatsRow(releases, isMobile),
@@ -403,10 +444,303 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   );
                 },
               ),
+              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _handleToggleReviewVisibility(AppReview review) async {
+    final nextVisible = !review.isVisible;
+    try {
+      await ref
+          .read(reviewRepositoryProvider)
+          .toggleVisibility(review.id, nextVisible);
+      ref.invalidate(adminReviewsProvider);
+      ref.invalidate(publicReviewsProvider);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              nextVisible
+                  ? 'Avis affiché sur le site.'
+                  : 'Avis masqué du site public.',
+            ),
+            backgroundColor: AppColors.cyan,
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Erreur : $e'),
+            backgroundColor: AppColors.error,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _handleDeleteReview(AppReview review) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: AppColors.cardBorder),
+        ),
+        title: const Text('Supprimer cet avis ?'),
+        content: Text(
+          'L\'avis de ${review.displayName} sera supprimé définitivement.',
+          style: const TextStyle(color: AppColors.textMuted),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Annuler',
+                style: TextStyle(color: AppColors.textMuted)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.error,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      try {
+        await ref.read(reviewRepositoryProvider).deleteReview(review.id);
+        ref.invalidate(adminReviewsProvider);
+        ref.invalidate(publicReviewsProvider);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Avis supprimé.'),
+              backgroundColor: AppColors.success,
+            ),
+          );
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Erreur lors de la suppression : $e'),
+              backgroundColor: AppColors.error,
+            ),
+          );
+        }
+      }
+    }
+  }
+
+  Widget _buildReviewsModerationPanel(bool isMobile) {
+    final reviewsAsync = ref.watch(adminReviewsProvider);
+    return reviewsAsync.when(
+      loading: () => const Center(
+        child: Padding(
+          padding: EdgeInsets.all(60),
+          child: CircularProgressIndicator(color: AppColors.cyan),
+        ),
+      ),
+      error: (e, _) => Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: AppColors.error.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.error.withValues(alpha: 0.3)),
+        ),
+        child: Text('Erreur de chargement des avis : $e',
+            style: const TextStyle(color: AppColors.error)),
+      ),
+      data: (reviews) {
+        final visibleCount = reviews.where((r) => r.isVisible).length;
+        final hiddenCount = reviews.length - visibleCount;
+        final avg = reviews.isEmpty
+            ? '—'
+            : (reviews.map((r) => r.rating).reduce((a, b) => a + b) /
+                    reviews.length)
+                .toStringAsFixed(1);
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                _buildStatCard(
+                  title: 'Total des avis',
+                  value: reviews.length.toString(),
+                  icon: Icons.reviews_rounded,
+                  accent: AppColors.cyan,
+                  isMobile: isMobile,
+                ),
+                _buildStatCard(
+                  title: 'Visibles sur le site',
+                  value: visibleCount.toString(),
+                  icon: Icons.visibility_rounded,
+                  accent: AppColors.success,
+                  isMobile: isMobile,
+                ),
+                _buildStatCard(
+                  title: 'Masqués',
+                  value: hiddenCount.toString(),
+                  icon: Icons.visibility_off_rounded,
+                  accent: AppColors.gold,
+                  isMobile: isMobile,
+                ),
+                _buildStatCard(
+                  title: 'Note moyenne',
+                  value: '$avg / 5',
+                  icon: Icons.star_rounded,
+                  accent: AppColors.gold,
+                  isMobile: isMobile,
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            if (reviews.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(40),
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.cardBorder),
+                ),
+                child: const Center(
+                  child: Text(
+                    'Aucun avis reçu pour le moment.',
+                    style: TextStyle(color: AppColors.textMuted),
+                  ),
+                ),
+              )
+            else
+              ...reviews.map((review) {
+                final dateStr =
+                    DateFormat('dd/MM/yyyy HH:mm').format(review.createdAt);
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 14),
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: AppColors.card,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: review.isVisible
+                          ? AppColors.cardBorder
+                          : AppColors.gold.withValues(alpha: 0.4),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          ...List.generate(
+                            5,
+                            (i) => Icon(
+                              i < review.rating
+                                  ? Icons.star_rounded
+                                  : Icons.star_border_rounded,
+                              color: i < review.rating
+                                  ? AppColors.gold
+                                  : AppColors.textMuted.withValues(alpha: 0.3),
+                              size: 18,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              '${review.displayName} · ${review.appPlatform.toUpperCase()} · $dateStr',
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: (review.isVisible
+                                      ? AppColors.success
+                                      : AppColors.gold)
+                                  .withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              review.isVisible ? 'Visible' : 'Masqué',
+                              style: TextStyle(
+                                color: review.isVisible
+                                    ? AppColors.success
+                                    : AppColors.gold,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        review.comment,
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontSize: 14,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton.icon(
+                            onPressed: () =>
+                                _handleToggleReviewVisibility(review),
+                            icon: Icon(
+                              review.isVisible
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              size: 17,
+                            ),
+                            label: Text(
+                              review.isVisible ? 'Masquer' : 'Afficher',
+                            ),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.cyan,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton.icon(
+                            onPressed: () => _handleDeleteReview(review),
+                            icon: const Icon(
+                              Icons.delete_outline_rounded,
+                              size: 17,
+                            ),
+                            label: const Text('Supprimer'),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.error,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              }),
+          ],
+        );
+      },
     );
   }
 
@@ -1065,6 +1399,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
       ),
     );
   }
+
 }
 
 class _PlatformInfo {
@@ -1175,4 +1510,5 @@ class _PlatformSelectCardState extends State<_PlatformSelectCard> {
       ),
     );
   }
+
 }
