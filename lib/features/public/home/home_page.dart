@@ -1775,107 +1775,186 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Responsive.isMobile(context);
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 12 : 18,
+        vertical: isMobile ? 12 : 14,
+      ),
       decoration: BoxDecoration(
         color: const Color(0xFF070E20),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.cardBorder),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.phone_android_rounded,
-                color: AppColors.cyan,
-                size: 18,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                widget.strings.bentoSyncPhone,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+      child: isMobile
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.phone_android_rounded,
+                            color: AppColors.cyan,
+                            size: 16,
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              widget.strings.bentoSyncPhone,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.text,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.cloud_done_rounded,
+                            color: AppColors.success,
+                            size: 16,
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              widget.strings.bentoSyncAccount,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.text,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 10),
+                _buildSyncPulse(compact: true),
+              ],
+            )
+          : Row(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.phone_android_rounded,
+                      color: AppColors.cyan,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      widget.strings.bentoSyncPhone,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 14),
+                Expanded(child: _buildSyncPulse(compact: false)),
+                const SizedBox(width: 14),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.cloud_done_rounded,
+                      color: AppColors.success,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      widget.strings.bentoSyncAccount,
+                      style: const TextStyle(
+                        color: AppColors.text,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _buildSyncPulse({required bool compact}) {
+    return AnimatedBuilder(
+      animation: _pulseAnimation,
+      builder: (context, _) => Row(
+        children: [
+          Expanded(
+            child: Container(
+              height: 1.5,
+              color: AppColors.cyan.withValues(
+                alpha: _pulseAnimation.value * 0.55,
               ),
-            ],
+            ),
           ),
-          AnimatedBuilder(
-            animation: _pulseAnimation,
-            builder: (context, _) => Row(
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 28,
-                  height: 1.5,
-                  color: AppColors.cyan.withValues(
-                    alpha: _pulseAnimation.value * 0.6,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: AppColors.cyan.withValues(
-                            alpha: _pulseAnimation.value,
-                          ),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.cyan.withValues(
-                                alpha: _pulseAnimation.value * 0.5,
-                              ),
-                              blurRadius: 6,
-                            ),
-                          ],
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: AppColors.cyan.withValues(
+                      alpha: _pulseAnimation.value,
+                    ),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.cyan.withValues(
+                          alpha: _pulseAnimation.value * 0.5,
                         ),
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        widget.strings.bentoSyncTag,
-                        style: TextStyle(
-                          color: AppColors.cyan.withValues(
-                            alpha: _pulseAnimation.value,
-                          ),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                        ),
+                        blurRadius: 6,
                       ),
                     ],
                   ),
                 ),
-                Container(
-                  width: 28,
-                  height: 1.5,
-                  color: AppColors.cyan.withValues(
-                    alpha: _pulseAnimation.value * 0.6,
+                const SizedBox(width: 5),
+                Text(
+                  widget.strings.bentoSyncTag,
+                  style: TextStyle(
+                    color: AppColors.cyan.withValues(
+                      alpha: _pulseAnimation.value,
+                    ),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ],
             ),
           ),
-          Row(
-            children: [
-              const Icon(Icons.cloud_done_rounded,
-                  color: AppColors.gold, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                widget.strings.bentoSyncAccount,
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
+          Expanded(
+            child: Container(
+              height: 1.5,
+              color: AppColors.cyan.withValues(
+                alpha: _pulseAnimation.value * 0.55,
               ),
-            ],
+            ),
           ),
         ],
       ),
