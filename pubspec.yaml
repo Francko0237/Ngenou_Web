@@ -44,7 +44,8 @@ flutter:
   assets:
     - assets/images/
     - assets/screenshots/
-    - assets/screenshots/Desktop/
+    - assets/screenshots/Desktop/fr/
+    - assets/screenshots/Desktop/en/
     - assets/screenshots/Mobile/
 
   fonts:

@@ -28,57 +28,62 @@ class _HomePageState extends ConsumerState<HomePage> {
   final GlobalKey _featuresKey = GlobalKey();
   final GlobalKey _faqKey = GlobalKey();
 
-  bool _imagesPrecached = false;
+  String? _precachedLangCode;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_imagesPrecached) {
-      _imagesPrecached = true;
-      final isDesktop = Responsive.isDesktop(context);
+    final strings = ref.read(appStringsProvider);
+    _precacheForLanguage(strings);
+  }
 
-      // Uniquement l'image visible sans scroll (above-the-fold) pour la plateforme active
-      final criticalImages = isDesktop
-          ? const [
-              'assets/screenshots/Desktop/Découvrir.webp',
-              'assets/images/logo.png',
+  void _precacheForLanguage(AppStrings strings) {
+    final langCode = strings.language.code;
+    if (_precachedLangCode == langCode) return;
+    _precachedLangCode = langCode;
+    final isDesktop = Responsive.isDesktop(context);
+
+    // Uniquement l'image visible sans scroll (above-the-fold) pour la plateforme active
+    final criticalImages = isDesktop
+        ? [
+            strings.desktopScreenshot('decouvrir.webp'),
+            'assets/images/logo.png',
+          ]
+        : const [
+            'assets/screenshots/Mobile/Dashboard.webp',
+            'assets/screenshots/Mobile/phone_frame.webp',
+            'assets/images/logo.png',
+          ];
+    for (final asset in criticalImages) {
+      precacheImage(AssetImage(asset), context);
+    }
+
+    // Images secondaires de la plateforme active chargées en différé
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted || _precachedLangCode != langCode) return;
+      final deferredImages = isDesktop
+          ? [
+              strings.desktopScreenshot('cours.webp'),
+              strings.desktopScreenshot('ia_global.webp'),
+              strings.desktopScreenshot('quotidien.webp'),
+              strings.desktopScreenshot('bilan.webp'),
+              strings.desktopScreenshot('communaute.webp'),
+              strings.desktopScreenshot('parametres.webp'),
             ]
           : const [
-              'assets/screenshots/Mobile/Dashboard.webp',
-              'assets/screenshots/Mobile/phone_frame.webp',
-              'assets/images/logo.png',
+              'assets/screenshots/Mobile/Cours.webp',
+              'assets/screenshots/Mobile/Ngenou2.webp',
+              'assets/screenshots/Mobile/Defis1.webp',
+              'assets/screenshots/Mobile/Defis2.webp',
+              'assets/screenshots/Mobile/Assets1.webp',
+              'assets/screenshots/Mobile/Assets2.webp',
+              'assets/screenshots/Mobile/EmploieDetemps1.webp',
+              'assets/screenshots/Mobile/EmploieDEtemps2.webp',
             ];
-      for (final asset in criticalImages) {
+      for (final asset in deferredImages) {
         precacheImage(AssetImage(asset), context);
       }
-
-      // Images secondaires de la plateforme active chargées en différé
-      Future.delayed(const Duration(milliseconds: 1200), () {
-        if (!mounted) return;
-        final deferredImages = isDesktop
-            ? const [
-                'assets/screenshots/Desktop/Cours.webp',
-                'assets/screenshots/Desktop/IA_Global.webp',
-                'assets/screenshots/Desktop/Quotidient.webp',
-                'assets/screenshots/Desktop/Bilan.webp',
-                'assets/screenshots/Desktop/Communaute.webp',
-                'assets/screenshots/Desktop/Paramètres.webp',
-              ]
-            : const [
-                'assets/screenshots/Mobile/Cours.webp',
-                'assets/screenshots/Mobile/Ngenou2.webp',
-                'assets/screenshots/Mobile/Defis1.webp',
-                'assets/screenshots/Mobile/Defis2.webp',
-                'assets/screenshots/Mobile/Assets1.webp',
-                'assets/screenshots/Mobile/Assets2.webp',
-                'assets/screenshots/Mobile/EmploieDetemps1.webp',
-                'assets/screenshots/Mobile/EmploieDEtemps2.webp',
-              ];
-        for (final asset in deferredImages) {
-          precacheImage(AssetImage(asset), context);
-        }
-      });
-    }
+    });
   }
 
   void _scrollToSection(String section) {
@@ -106,6 +111,12 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final strings = ref.watch(appStringsProvider);
+    if (_precachedLangCode != null &&
+        _precachedLangCode != strings.language.code) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _precacheForLanguage(strings);
+      });
+    }
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -476,6 +487,11 @@ class _HeroSectionState extends State<_HeroSection>
           text: widget.strings.heroSpecSecurity,
           color: AppColors.success,
         ),
+        _HeroSpec(
+          icon: Icons.translate_rounded,
+          text: widget.strings.heroSpecBilingual,
+          color: AppColors.indigo,
+        ),
       ],
     );
   }
@@ -488,9 +504,9 @@ class _HeroSectionState extends State<_HeroSection>
 
     final mockup = showDesktop
         ? DesktopMockup(
-            key: const ValueKey('hero_desktop'),
-            imagePath: 'assets/screenshots/Desktop/Découvrir.webp',
-            secondaryImagePath: 'assets/screenshots/Desktop/Cours.webp',
+            key: ValueKey('hero_desktop_${widget.strings.language.code}'),
+            imagePath: widget.strings.desktopScreenshot('decouvrir.webp'),
+            secondaryImagePath: widget.strings.desktopScreenshot('cours.webp'),
             width: isMobile ? 330.0 : 580.0,
             glowColor: AppColors.cyan,
             disableAnimations: widget.disableAnimations,
@@ -712,8 +728,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
           backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/IA_Global.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global 2.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('ia_global.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('ia_global_2.webp'),
           caption: strings.tabTutorCaption,
         ),
         _ShowcaseTab(
@@ -728,8 +744,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Defis1.webp',
           backScreenshot: 'assets/screenshots/Mobile/Defis2.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('quotidien.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('bilan.webp'),
           caption: strings.tabDefisCaption,
         ),
         _ShowcaseTab(
@@ -744,8 +760,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Assets1.webp',
           backScreenshot: 'assets/screenshots/Mobile/Assets2.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Lecture_Cour.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('cours.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('lecture_cours.webp'),
           caption: strings.tabAssetsCaption,
         ),
         _ShowcaseTab(
@@ -760,8 +776,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/EmploieDetemps1.webp',
           backScreenshot: 'assets/screenshots/Mobile/EmploieDEtemps2.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('communaute.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('parametres.webp'),
           caption: strings.tabPlanningCaption,
         ),
       ];
@@ -779,8 +795,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Dashboard.webp',
           backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Découvrir.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Paramètres.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('decouvrir.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('parametres.webp'),
           caption: strings.tabDesktopSocialCaption,
         ),
         _ShowcaseTab(
@@ -795,8 +811,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
           backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Communaute.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Découvrir.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('communaute.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('decouvrir.webp'),
           caption: strings.tabDesktopCommunityCaption,
         ),
         _ShowcaseTab(
@@ -811,8 +827,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Ngenou2.webp',
           backScreenshot: 'assets/screenshots/Mobile/Cours.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Cours.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/IA_Global.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('cours.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('ia_global.webp'),
           caption: strings.tabDesktopCoursesCaption,
         ),
         _ShowcaseTab(
@@ -827,8 +843,8 @@ class _ShowcaseSection extends StatefulWidget {
           ],
           frontScreenshot: 'assets/screenshots/Mobile/Defis1.webp',
           backScreenshot: 'assets/screenshots/Mobile/Defis2.webp',
-          desktopFrontScreenshot: 'assets/screenshots/Desktop/Quotidient.webp',
-          desktopBackScreenshot: 'assets/screenshots/Desktop/Bilan.webp',
+          desktopFrontScreenshot: strings.desktopScreenshot('quotidien.webp'),
+          desktopBackScreenshot: strings.desktopScreenshot('bilan.webp'),
           caption: strings.tabDesktopDailyCaption,
         ),
       ];
@@ -916,7 +932,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                         },
                         child: Column(
                           key: ValueKey(
-                            '${activeTab.frontScreenshot}_$showDesktopMockup',
+                            '${activeTab.desktopFrontScreenshot}_${showDesktopMockup}_${widget.strings.language.code}',
                           ),
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -1390,10 +1406,10 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
             duration: const Duration(milliseconds: 300),
             child: showDesktop
                 ? DesktopMockup(
-                    key: const ValueKey('bento_desktop'),
-                    imagePath: 'assets/screenshots/Desktop/Bilan.webp',
+                    key: ValueKey('bento_desktop_${strings.language.code}'),
+                    imagePath: strings.desktopScreenshot('bilan.webp'),
                     secondaryImagePath:
-                        'assets/screenshots/Desktop/Paramètres.webp',
+                        strings.desktopScreenshot('parametres.webp'),
                     width: isDesktop ? 350 : 290,
                     glowColor: AppColors.indigo,
                     disableAnimations: disableAnimations,
@@ -2177,6 +2193,10 @@ class _FaqSection extends StatefulWidget {
         _FaqItem(
           question: strings.faq4Question,
           answer: strings.faq4Answer,
+        ),
+        _FaqItem(
+          question: strings.faq5Question,
+          answer: strings.faq5Answer,
         ),
       ];
 

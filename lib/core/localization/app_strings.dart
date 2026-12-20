@@ -7,6 +7,9 @@ class AppStrings {
 
   bool get isFr => language == AppLanguage.fr;
 
+  String desktopScreenshot(String fileName) =>
+      'assets/screenshots/Desktop/${language.code}/$fileName';
+
   // ---------------------------------------------------------------------------
   // Global / App
   // ---------------------------------------------------------------------------
@@ -67,6 +70,8 @@ class AppStrings {
       isFr ? 'Du primaire au supérieur' : 'From primary to higher ed';
   String get heroSpecSecurity =>
       isFr ? 'Données sauvegardées en sécurité' : 'Securely backed up data';
+  String get heroSpecBilingual =>
+      isFr ? 'Français & Anglais' : 'French & English';
 
   // ---------------------------------------------------------------------------
   // Showcase Section
@@ -271,8 +276,8 @@ class AppStrings {
       ? 'Une interface claire, des premiers pas guidés'
       : 'A clean interface, guided first steps';
   String get bento4Body => isFr
-      ? 'Mode sombre, badges de progression et bulles d\'aide que vous pouvez relancer à tout moment pour découvrir l\'application sans stress.'
-      : 'Dark mode, progress badges, and interactive tooltips you can relaunch anytime to explore the app without stress.';
+      ? 'Interface bilingue (Français & Anglais) synchronisée avec votre compte, mode sombre, badges de progression et bulles d\'aide relançables à tout moment.'
+      : 'Bilingual interface (French & English) synced to your account, dark mode, progress badges, and guided tips you can replay anytime.';
 
   // ---------------------------------------------------------------------------
   // Download CTA Section
@@ -319,6 +324,13 @@ class AppStrings {
   String get faq4Answer => isFr
       ? 'Ngenou s\'adapte au niveau défini dans votre profil : primaire, secondaire (collège et lycée) et enseignement supérieur / universitaire. Le ton, les exemples et la profondeur des explications du tuteur sont automatiquement ajustés.'
       : 'Ngenou tailors itself to the level chosen in your profile: primary school, secondary/high school, and higher/university education. The AI tutor\'s tone, examples, and depth of explanation adapt automatically.';
+
+  String get faq5Question => isFr
+      ? 'Dans quelles langues l\'application Ngenou est-elle disponible ?'
+      : 'Which languages is the Ngenou app available in?';
+  String get faq5Answer => isFr
+      ? 'Ngenou est disponible en français et en anglais (interface complète, cours intégrés, génération IA et emplois du temps). La langue est détectée automatiquement au premier lancement puis modifiable à tout moment depuis l\'écran de connexion ou les Paramètres, et sauvegardée sur votre compte.'
+      : 'Ngenou is available in both French and English (full interface, built-in courses, AI generation, and study schedules). Your language is automatically detected on first launch, can be changed anytime from the sign-in screen or Settings, and stays synced to your account.';
 
   // ---------------------------------------------------------------------------
   // Footer
