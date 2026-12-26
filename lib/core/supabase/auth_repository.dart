@@ -19,6 +19,24 @@ class AuthRepository {
   Stream<AuthState> get authStateChanges =>
       _client?.auth.onAuthStateChange ?? const Stream.empty();
 
+  /// Connexion avec Google (OAuth via Supabase Auth)
+  /// Redirige vers /admin/login afin de vérifier le rôle admin puis rediriger vers /admin.
+  Future<bool> signInWithGoogle() async {
+    final client = _client;
+    if (client == null) {
+      throw Exception('Supabase n\'est pas configuré avec des clés valides.');
+    }
+
+    final redirectTo = kIsWeb ? '${Uri.base.origin}/admin/login' : null;
+    return await client.auth.signInWithOAuth(
+      OAuthProvider.google,
+      redirectTo: redirectTo,
+      authScreenLaunchMode: kIsWeb
+          ? LaunchMode.platformDefault
+          : LaunchMode.externalApplication,
+    );
+  }
+
   /// Connexion email / mot de passe
   Future<AuthResponse> signInWithEmailPassword({
     required String email,

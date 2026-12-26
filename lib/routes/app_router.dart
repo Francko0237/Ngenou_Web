@@ -32,18 +32,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return isLoginPage ? null : '/admin/login';
       }
 
+      // Sur la page de login, laisser AdminLoginPage gérer la vérification
+      // et l'affichage d'erreur explicite après un retour Google OAuth.
+      if (isLoginPage) {
+        final isAdmin = await authRepo.verifyIsAdmin();
+        if (isAdmin) {
+          return '/admin';
+        }
+        return null;
+      }
+
       // Vérifier si l'utilisateur est bien admin
       final isAdmin = await authRepo.verifyIsAdmin();
 
       if (!isAdmin) {
-        // Déconnecter et renvoyer sur le login si le rôle n'est pas présent
+        // Déconnecter et renvoyer sur le login avec un indicateur explicite
         await authRepo.signOut();
-        return isLoginPage ? null : '/admin/login';
-      }
-
-      // Si l'utilisateur est déjà admin et se rend sur la page de login, on le redirige vers le dashboard
-      if (isLoginPage) {
-        return '/admin';
+        return '/admin/login?error=unauthorized';
       }
 
       return null;

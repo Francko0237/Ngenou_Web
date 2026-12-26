@@ -20,6 +20,8 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
   final _passwordController = TextEditingController();
 
   bool _isLoading = false;
+  bool _isGoogleLoading = false;
+  bool _isCheckingSession = false;
   bool _obscurePassword = true;
   String? _errorMessage;
 
@@ -27,13 +29,97 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
   int _failedAttempts = 0;
   int _lockoutSeconds = 0;
   Timer? _lockoutTimer;
+  StreamSubscription<AuthState>? _authSub;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Écouter les changements d'authentification (retour OAuth Google asynchrone)
+    final authRepo = ref.read(authRepositoryProvider);
+    _authSub = authRepo.authStateChanges.listen((authState) {
+      if (!mounted) return;
+      if (authState.event == AuthChangeEvent.signedIn ||
+          authState.event == AuthChangeEvent.tokenRefreshed) {
+        if (!_isLoading) {
+          _verifyExistingSession();
+        }
+      }
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _inspectInitialQueryError();
+      _verifyExistingSession();
+    });
+  }
 
   @override
   void dispose() {
+    _authSub?.cancel();
     _emailController.dispose();
     _passwordController.dispose();
     _lockoutTimer?.cancel();
     super.dispose();
+  }
+
+  void _inspectInitialQueryError() {
+    final error = GoRouterState.of(context).uri.queryParameters['error'];
+    final errorDesc =
+        GoRouterState.of(context).uri.queryParameters['error_description'];
+    if (error == 'unauthorized') {
+      setState(() {
+        _errorMessage =
+            'Accès refusé : ce compte ne dispose pas des privilèges administrateur.';
+      });
+    } else if (error != null && error.isNotEmpty) {
+      setState(() {
+        _errorMessage = errorDesc?.isNotEmpty == true
+            ? 'Échec de la connexion Google : $errorDesc'
+            : 'La connexion Google a été annulée ou refusée.';
+      });
+    }
+  }
+
+  /// Vérifie la session existante (utile juste après la redirection Google OAuth).
+  Future<void> _verifyExistingSession() async {
+    if (_isCheckingSession) return;
+    final authRepo = ref.read(authRepositoryProvider);
+    if (authRepo.currentSession == null) return;
+
+    setState(() {
+      _isCheckingSession = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final isAdmin = await authRepo.verifyIsAdmin();
+      if (!mounted) return;
+      if (isAdmin) {
+        _failedAttempts = 0;
+        context.go('/admin');
+      } else {
+        await authRepo.signOut();
+        if (!mounted) return;
+        setState(() {
+          _errorMessage =
+              'Accès refusé : ce compte Google ne dispose pas des privilèges administrateur.';
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _errorMessage = 'Impossible de vérifier les droits admin : $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isCheckingSession = false;
+          _isGoogleLoading = false;
+        });
+      }
+    }
   }
 
   void _startLockout(int seconds) {
@@ -45,6 +131,10 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
 
     _lockoutTimer?.cancel();
     _lockoutTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
       if (_lockoutSeconds <= 1) {
         timer.cancel();
         setState(() {
@@ -61,8 +151,43 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
     });
   }
 
+  Future<void> _handleGoogleLogin() async {
+    if (_isLoading || _isGoogleLoading || _isCheckingSession) return;
+
+    setState(() {
+      _isGoogleLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final authRepo = ref.read(authRepositoryProvider);
+      final launched = await authRepo.signInWithGoogle();
+      if (!launched && mounted) {
+        setState(() {
+          _isGoogleLoading = false;
+          _errorMessage =
+              'Impossible d\'ouvrir la fenêtre de connexion Google.';
+        });
+      }
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          _isGoogleLoading = false;
+          _errorMessage = 'Erreur Google OAuth : ${e.message}';
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isGoogleLoading = false;
+          _errorMessage = 'Erreur de connexion Google : $e';
+        });
+      }
+    }
+  }
+
   Future<void> _handleLogin() async {
-    if (_lockoutSeconds > 0) return;
+    if (_lockoutSeconds > 0 || _isGoogleLoading || _isCheckingSession) return;
     if (!_formKey.currentState!.validate()) return;
 
     setState(() {
@@ -80,7 +205,6 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
       // Vérifier si l'utilisateur a le rôle 'admin' dans profiles
       final isAdmin = await authRepo.verifyIsAdmin();
       if (!isAdmin) {
-        // Déconnexion immédiate si pas admin
         await authRepo.signOut();
         _failedAttempts++;
         if (_failedAttempts >= 5) {
@@ -94,7 +218,6 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
         return;
       }
 
-      // Réinitialiser les tentatives en cas de succès
       _failedAttempts = 0;
 
       if (mounted) {
@@ -126,6 +249,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
   @override
   Widget build(BuildContext context) {
     final isLocked = _lockoutSeconds > 0;
+    final isBusy = _isLoading || _isGoogleLoading || _isCheckingSession;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -175,10 +299,10 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Center(
+                    const Center(
                       child: Text(
                         'Espace Administration',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Fraunces',
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -197,7 +321,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 28),
 
                     // Message d'erreur
                     if (_errorMessage != null) ...[
@@ -235,6 +359,101 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                       const SizedBox(height: 20),
                     ],
 
+                    // Bouton Google Sign-In
+                    OutlinedButton(
+                      onPressed: isBusy ? null : _handleGoogleLogin,
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                          horizontal: 18,
+                        ),
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF1F2937),
+                        disabledBackgroundColor:
+                            Colors.white.withValues(alpha: 0.6),
+                        side: BorderSide(
+                          color: AppColors.cardBorder.withValues(alpha: 0.7),
+                          width: 1,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: (_isGoogleLoading || _isCheckingSession)
+                          ? const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.2,
+                                    color: Color(0xFF1F2937),
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+                                Text(
+                                  'Connexion en cours…',
+                                  style: TextStyle(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFF1F2937),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                CustomPaint(
+                                  size: const Size(20, 20),
+                                  painter: _GoogleLogoPainter(),
+                                ),
+                                const SizedBox(width: 12),
+                                const Text(
+                                  'Continuer avec Google',
+                                  style: TextStyle(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFF1F2937),
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
+                    const SizedBox(height: 22),
+
+                    // Séparateur "ou"
+                    const Row(
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: AppColors.cardBorder,
+                            thickness: 1,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 14),
+                          child: Text(
+                            'OU',
+                            style: TextStyle(
+                              color: AppColors.textMuted,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: AppColors.cardBorder,
+                            thickness: 1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 22),
+
                     // Champ Email
                     const Text(
                       'Adresse email administrateur',
@@ -248,7 +467,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
-                      enabled: !_isLoading && !isLocked,
+                      enabled: !isBusy && !isLocked,
                       decoration: const InputDecoration(
                         hintText: 'admin@ngenou.com',
                         prefixIcon: Icon(Icons.email_outlined,
@@ -279,7 +498,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
-                      enabled: !_isLoading && !isLocked,
+                      enabled: !isBusy && !isLocked,
                       decoration: InputDecoration(
                         hintText: '••••••••••••',
                         prefixIcon: const Icon(Icons.lock_outline_rounded,
@@ -307,11 +526,11 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                       },
                       onFieldSubmitted: (_) => _handleLogin(),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 28),
 
-                    // Bouton de connexion
+                    // Bouton de connexion email/mot de passe
                     ElevatedButton(
-                      onPressed: (_isLoading || isLocked) ? null : _handleLogin,
+                      onPressed: (isBusy || isLocked) ? null : _handleLogin,
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         backgroundColor: AppColors.cyan,
@@ -363,4 +582,72 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
       ),
     );
   }
+}
+
+/// Logo vectoriel officiel Google ("G" quadrichrome) sans asset externe requis.
+class _GoogleLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 24.0;
+    canvas.save();
+    canvas.scale(s, s);
+
+    final blue = Paint()..color = const Color(0xFF4285F4);
+    final green = Paint()..color = const Color(0xFF34A853);
+    final yellow = Paint()..color = const Color(0xFFFBBC05);
+    final red = Paint()..color = const Color(0xFFEA4335);
+
+    final bluePath = Path()
+      ..moveTo(22.56, 12.25)
+      ..cubicTo(22.56, 11.47, 22.49, 10.72, 22.36, 10.0)
+      ..lineTo(12.0, 10.0)
+      ..lineTo(12.0, 14.26)
+      ..lineTo(17.92, 14.26)
+      ..cubicTo(17.66, 15.63, 16.88, 16.79, 15.71, 17.57)
+      ..lineTo(15.71, 20.34)
+      ..lineTo(19.28, 20.34)
+      ..cubicTo(21.36, 18.42, 22.56, 15.6, 22.56, 12.25)
+      ..close();
+    canvas.drawPath(bluePath, blue);
+
+    final greenPath = Path()
+      ..moveTo(12.0, 23.0)
+      ..cubicTo(14.97, 23.0, 17.46, 22.02, 19.28, 20.34)
+      ..lineTo(15.71, 17.57)
+      ..cubicTo(14.73, 18.23, 13.48, 18.63, 12.0, 18.63)
+      ..cubicTo(9.14, 18.63, 6.71, 16.7, 5.84, 14.1)
+      ..lineTo(2.18, 14.1)
+      ..lineTo(2.18, 16.94)
+      ..cubicTo(3.99, 20.53, 7.7, 23.0, 12.0, 23.0)
+      ..close();
+    canvas.drawPath(greenPath, green);
+
+    final yellowPath = Path()
+      ..moveTo(5.84, 14.09)
+      ..cubicTo(5.62, 13.43, 5.49, 12.73, 5.49, 12.0)
+      ..cubicTo(5.49, 11.27, 5.62, 10.57, 5.84, 9.91)
+      ..lineTo(5.84, 7.07)
+      ..lineTo(2.18, 7.07)
+      ..cubicTo(1.43, 8.55, 1.0, 10.22, 1.0, 12.0)
+      ..cubicTo(1.0, 13.78, 1.43, 15.45, 2.18, 16.93)
+      ..lineTo(5.84, 14.09)
+      ..close();
+    canvas.drawPath(yellowPath, yellow);
+
+    final redPath = Path()
+      ..moveTo(12.0, 5.38)
+      ..cubicTo(13.62, 5.38, 15.06, 5.94, 16.21, 7.02)
+      ..lineTo(19.36, 3.87)
+      ..cubicTo(17.45, 2.09, 14.97, 1.0, 12.0, 1.0)
+      ..cubicTo(7.7, 1.0, 3.99, 3.47, 2.18, 7.07)
+      ..lineTo(5.84, 9.91)
+      ..cubicTo(6.71, 7.31, 9.14, 5.38, 12.0, 5.38)
+      ..close();
+    canvas.drawPath(redPath, red);
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
