@@ -32,6 +32,11 @@ class PhoneMockup extends StatelessWidget {
     final rightInset = width * (24.0 / 562.0);
     final topInset = calculatedHeight * (22.0 / 1115.0);
     final bottomInset = calculatedHeight * (22.0 / 1115.0);
+    final innerHeight = calculatedHeight - topInset - bottomInset;
+    final topSafeHeight = isNetwork ? 0.0 : (innerHeight * 0.036);
+    final bottomSafeHeight = isNetwork ? 0.0 : (innerHeight * 0.008);
+    final isWhiteTop = imagePath.contains('ia_global');
+    final topBgColor = isWhiteTop ? Colors.white : const Color(0xFFF6F7FB);
     final screenRadius = width * 0.088;
 
     return RepaintBoundary(
@@ -91,7 +96,7 @@ class PhoneMockup extends StatelessWidget {
                   ),
                 ),
 
-                // 2. Image d'écran (réseau ou asset local)
+                // 2. Image d'écran (réseau ou asset local) bien ancrée sous la caméra poinçon
                 Positioned(
                   left: leftInset,
                   top: topInset,
@@ -123,10 +128,29 @@ class PhoneMockup extends StatelessWidget {
                               ),
                             ),
                           )
-                        : BlurPlaceholderImage(
-                            imagePath: imagePath,
-                            width: width,
-                            height: calculatedHeight,
+                        : ColoredBox(
+                            color: Colors.white,
+                            child: Column(
+                              children: [
+                                if (topSafeHeight > 0)
+                                  Container(
+                                    height: topSafeHeight,
+                                    width: double.infinity,
+                                    color: topBgColor,
+                                  ),
+                                Expanded(
+                                  child: BlurPlaceholderImage(
+                                    imagePath: imagePath,
+                                    width: width,
+                                    height: innerHeight - topSafeHeight,
+                                    fit: BoxFit.fitWidth,
+                                    alignment: Alignment.topCenter,
+                                  ),
+                                ),
+                                if (bottomSafeHeight > 0)
+                                  SizedBox(height: bottomSafeHeight),
+                              ],
+                            ),
                           ),
                   ),
                 ),
