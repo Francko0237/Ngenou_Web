@@ -7,6 +7,7 @@ import '../../../core/models/app_release.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/phone_mockup.dart';
+import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
 import '../../../core/widgets/site_navbar.dart';
@@ -711,7 +712,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
       platforms.add(_SheetPlatformEntry(
         label: 'Android',
         sublabel: 'APK universel',
-        icon: Icons.android_rounded,
+        brand: PlatformBrand.android,
         color: const Color(0xFF3DDC84),
         url: release.apkUrl!,
         fileSize: release.apkSize,
@@ -721,7 +722,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
       platforms.add(_SheetPlatformEntry(
         label: 'Windows',
         sublabel: 'Installateur .exe',
-        icon: Icons.laptop_windows_rounded,
+        brand: PlatformBrand.windows,
         color: const Color(0xFF0078D4),
         url: release.windowsUrl!,
         fileSize: release.windowsSize,
@@ -731,7 +732,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
       platforms.add(_SheetPlatformEntry(
         label: 'Linux',
         sublabel: '.deb / AppImage',
-        icon: Icons.terminal_rounded,
+        brand: PlatformBrand.linux,
         color: const Color(0xFFE8A034),
         url: release.linuxUrl!,
         fileSize: release.linuxSize,
@@ -887,7 +888,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
 class _SheetPlatformEntry {
   final String label;
   final String sublabel;
-  final IconData icon;
+  final PlatformBrand brand;
   final Color color;
   final String url;
   final String? fileSize;
@@ -895,7 +896,7 @@ class _SheetPlatformEntry {
   const _SheetPlatformEntry({
     required this.label,
     required this.sublabel,
-    required this.icon,
+    required this.brand,
     required this.color,
     required this.url,
     this.fileSize,
@@ -972,7 +973,11 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
                   color: c.withValues(alpha: _isHovered ? 0.2 : 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(widget.entry.icon, color: c, size: 22),
+                child: PlatformLogo(
+                  platform: widget.entry.brand,
+                  color: c,
+                  size: 22,
+                ),
               ),
               const SizedBox(width: 14),
 
