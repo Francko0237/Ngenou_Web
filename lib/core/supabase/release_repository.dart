@@ -309,7 +309,7 @@ class ReleaseRepository {
             title: 'Tuteur IA conversationnel socratique',
             body:
                 'Posez vos questions par écrit ou par dictée vocale. Le tuteur décompose les étapes et vous aide à comprendre par vous-même sans faire les devoirs à votre place.',
-            imageUrl: 'assets/screenshots/Mobile/Ngenou2.webp',
+            imageUrl: 'assets/screenshots/Mobile/fr/ia_global.webp',
             sortOrder: 0,
           ),
           const ReleaseFeature(
@@ -318,7 +318,7 @@ class ReleaseRepository {
             title: 'Catalogue d\'extensions Ngenou Assets',
             body:
                 'Installez uniquement les modules complémentaires utiles à vos matières (sciences, mathématiques, outils de programmation) pour préserver la mémoire de votre téléphone.',
-            imageUrl: 'assets/screenshots/Mobile/Assets1.webp',
+            imageUrl: 'assets/screenshots/Mobile/fr/cours.webp',
             sortOrder: 1,
           ),
           const ReleaseFeature(
@@ -327,7 +327,7 @@ class ReleaseRepository {
             title: 'Emploi du temps & tâches avec alarmes',
             body:
                 'Planifiez vos sessions d\'étude semaine par semaine avec rappels et export PDF en un clic. 100% utilisable hors-ligne.',
-            imageUrl: 'assets/screenshots/Mobile/EmploieDetemps1.webp',
+            imageUrl: 'assets/screenshots/Mobile/fr/quotidien.webp',
             sortOrder: 2,
           ),
           const ReleaseFeature(
@@ -336,7 +336,7 @@ class ReleaseRepository {
             title: 'Défis quotidiens et quiz interactifs',
             body:
                 'Chaque jour, testez vos connaissances, gagnez des points d\'expérience et entretenez votre série de jours consécutifs.',
-            imageUrl: 'assets/screenshots/Mobile/Defis1.webp',
+            imageUrl: 'assets/screenshots/Mobile/fr/bilan.webp',
             sortOrder: 3,
           ),
         ],
