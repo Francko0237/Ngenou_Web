@@ -7,6 +7,7 @@ import '../localization/app_strings.dart';
 import '../models/app_release.dart';
 import '../supabase/providers.dart';
 import '../theme/app_colors.dart';
+import 'platform_logo.dart';
 
 // ---------------------------------------------------------------------------
 // Bouton principal "Télécharger Ngenou"
@@ -385,7 +386,7 @@ class _PlatformPanel extends StatelessWidget {
 
     if (hasAndroid) {
       entries.add(_PlatformEntry(
-        platform: _Platform.android,
+        platform: PlatformBrand.android,
         url: release!.apkUrl!,
         fileSize: release!.apkSize,
         versionName: versionName,
@@ -394,7 +395,7 @@ class _PlatformPanel extends StatelessWidget {
     }
     if (hasWindows) {
       entries.add(_PlatformEntry(
-        platform: _Platform.windows,
+        platform: PlatformBrand.windows,
         url: release!.windowsUrl!,
         fileSize: release!.windowsSize,
         versionName: versionName,
@@ -403,7 +404,7 @@ class _PlatformPanel extends StatelessWidget {
     }
     if (hasLinux) {
       entries.add(_PlatformEntry(
-        platform: _Platform.linux,
+        platform: PlatformBrand.linux,
         url: release!.linuxUrl!,
         fileSize: release!.linuxSize,
         versionName: versionName,
@@ -516,10 +517,8 @@ class _PlatformPanel extends StatelessWidget {
 // Données d'une entrée plateforme
 // ---------------------------------------------------------------------------
 
-enum _Platform { android, windows, linux }
-
 class _PlatformEntry {
-  final _Platform platform;
+  final PlatformBrand platform;
   final String url;
   final String? fileSize;
   final String? versionName;
@@ -547,17 +546,17 @@ class _PlatformMeta {
 }
 
 const _platformMeta = {
-  _Platform.android: _PlatformMeta(
+  PlatformBrand.android: _PlatformMeta(
     label: 'Android',
     sublabel: 'APK universel',
     accent: Color(0xFF3DDC84),
   ),
-  _Platform.windows: _PlatformMeta(
+  PlatformBrand.windows: _PlatformMeta(
     label: 'Windows',
     sublabel: 'Installateur .exe',
     accent: Color(0xFF0078D4),
   ),
-  _Platform.linux: _PlatformMeta(
+  PlatformBrand.linux: _PlatformMeta(
     label: 'Linux',
     sublabel: '.deb / AppImage',
     accent: Color(0xFFE8A034),
@@ -663,7 +662,7 @@ class _PlatformTileState extends State<_PlatformTile> {
                       color: c.withValues(alpha: _isHovered ? 0.2 : 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: _PlatformIcon(
+                    child: PlatformLogo(
                       platform: widget.entry.platform,
                       color: c,
                       size: 22,
@@ -833,7 +832,7 @@ class _PlatformRowState extends State<_PlatformRow> {
                   color: c.withValues(alpha: _isHovered ? 0.2 : 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: _PlatformIcon(
+                child: PlatformLogo(
                   platform: widget.entry.platform,
                   color: c,
                   size: 20,
@@ -925,243 +924,4 @@ class _PlatformRowState extends State<_PlatformRow> {
       ),
     );
   }
-}
-
-// ---------------------------------------------------------------------------
-// Icônes SVG dessinées à la main pour chaque plateforme
-// ---------------------------------------------------------------------------
-
-class _PlatformIcon extends StatelessWidget {
-  final _Platform platform;
-  final Color color;
-  final double size;
-
-  const _PlatformIcon({
-    required this.platform,
-    required this.color,
-    required this.size,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size(size, size),
-      painter: switch (platform) {
-        _Platform.android => _AndroidIconPainter(color: color),
-        _Platform.windows => _WindowsIconPainter(color: color),
-        _Platform.linux => _LinuxIconPainter(color: color),
-      },
-    );
-  }
-}
-
-/// Logo Android : tête de robot simplifié
-class _AndroidIconPainter extends CustomPainter {
-  final Color color;
-  const _AndroidIconPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    final w = size.width;
-    final h = size.height;
-
-    // Corps (rectangle arrondi en haut)
-    final bodyRect = RRect.fromRectAndCorners(
-      Rect.fromLTWH(w * 0.1, h * 0.38, w * 0.8, h * 0.52),
-      topLeft: const Radius.circular(2),
-      topRight: const Radius.circular(2),
-      bottomLeft: const Radius.circular(3),
-      bottomRight: const Radius.circular(3),
-    );
-    canvas.drawRRect(bodyRect, paint);
-
-    // Tête (demi-cercle)
-    final headPath = Path()
-      ..addArc(
-        Rect.fromCenter(
-          center: Offset(w * 0.5, h * 0.37),
-          width: w * 0.65,
-          height: h * 0.5,
-        ),
-        3.14159, // π (semi-cercle du haut)
-        3.14159,
-      )
-      ..close();
-    canvas.drawPath(headPath, paint);
-
-    // Yeux
-    canvas.drawCircle(
-        Offset(w * 0.36, h * 0.3), w * 0.055, Paint()..color = Colors.white);
-    canvas.drawCircle(
-        Offset(w * 0.64, h * 0.3), w * 0.055, Paint()..color = Colors.white);
-
-    // Antennes
-    final antennaPaint = Paint()
-      ..color = color
-      ..strokeWidth = w * 0.07
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(
-        Offset(w * 0.3, h * 0.19), Offset(w * 0.2, h * 0.05), antennaPaint);
-    canvas.drawLine(
-        Offset(w * 0.7, h * 0.19), Offset(w * 0.8, h * 0.05), antennaPaint);
-
-    // Bras gauche + droit
-    final armRect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(-w * 0.01, h * 0.4, w * 0.1, h * 0.32),
-      Radius.circular(w * 0.04),
-    );
-    canvas.drawRRect(armRect, paint);
-    final armRectR = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.91, h * 0.4, w * 0.1, h * 0.32),
-      Radius.circular(w * 0.04),
-    );
-    canvas.drawRRect(armRectR, paint);
-
-    // Jambes
-    final legRect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.22, h * 0.86, w * 0.2, h * 0.14),
-      Radius.circular(w * 0.04),
-    );
-    canvas.drawRRect(legRect, paint);
-    final legRectR = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.58, h * 0.86, w * 0.2, h * 0.14),
-      Radius.circular(w * 0.04),
-    );
-    canvas.drawRRect(legRectR, paint);
-  }
-
-  @override
-  bool shouldRepaint(_AndroidIconPainter old) => old.color != color;
-}
-
-/// Logo Windows : 4 rectangles en grille
-class _WindowsIconPainter extends CustomPainter {
-  final Color color;
-  const _WindowsIconPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    final w = size.width;
-    final h = size.height;
-    final gap = w * 0.08;
-    final half = (w - gap) / 2;
-    final th = (h - gap) / 2;
-
-    // Haut-gauche
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, 0, half, th),
-        Radius.circular(w * 0.04),
-      ),
-      paint,
-    );
-    // Haut-droit
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(half + gap, 0, half, th),
-        Radius.circular(w * 0.04),
-      ),
-      paint,
-    );
-    // Bas-gauche
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, th + gap, half, th),
-        Radius.circular(w * 0.04),
-      ),
-      paint,
-    );
-    // Bas-droit
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(half + gap, th + gap, half, th),
-        Radius.circular(w * 0.04),
-      ),
-      paint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_WindowsIconPainter old) => old.color != color;
-}
-
-/// Logo Linux : pingouin Tux simplifié (silhouette)
-class _LinuxIconPainter extends CustomPainter {
-  final Color color;
-  const _LinuxIconPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-    final w = size.width;
-    final h = size.height;
-
-    // Corps ovale
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.5, h * 0.62),
-        width: w * 0.72,
-        height: h * 0.6,
-      ),
-      paint,
-    );
-
-    // Ventre clair (ovale intérieur)
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.5, h * 0.65),
-        width: w * 0.44,
-        height: h * 0.38,
-      ),
-      Paint()..color = Colors.white.withValues(alpha: 0.2),
-    );
-
-    // Tête ronde
-    canvas.drawCircle(Offset(w * 0.5, h * 0.26), w * 0.26, paint);
-
-    // Yeux
-    final eyePaint = Paint()..color = Colors.white;
-    canvas.drawCircle(Offset(w * 0.39, h * 0.24), w * 0.055, eyePaint);
-    canvas.drawCircle(Offset(w * 0.61, h * 0.24), w * 0.055, eyePaint);
-
-    // Pupilles
-    final pupilPaint = Paint()..color = Colors.black;
-    canvas.drawCircle(Offset(w * 0.39, h * 0.245), w * 0.03, pupilPaint);
-    canvas.drawCircle(Offset(w * 0.61, h * 0.245), w * 0.03, pupilPaint);
-
-    // Bec
-    final beakPath = Path()
-      ..moveTo(w * 0.5, h * 0.31)
-      ..lineTo(w * 0.43, h * 0.37)
-      ..lineTo(w * 0.57, h * 0.37)
-      ..close();
-    canvas.drawPath(beakPath, Paint()..color = Colors.orange.shade300);
-
-    // Pieds
-    final footPaint = Paint()..color = Colors.orange.shade300;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.22, h * 0.88, w * 0.22, h * 0.1),
-        Radius.circular(3),
-      ),
-      footPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.56, h * 0.88, w * 0.22, h * 0.1),
-        Radius.circular(3),
-      ),
-      footPaint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_LinuxIconPainter old) => old.color != color;
 }
