@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -187,15 +186,18 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
       [ReleaseFeature? existing, int? index]) async {
     final titleCtrl = TextEditingController(text: existing?.title ?? '');
     final bodyCtrl = TextEditingController(text: existing?.body ?? '');
-    String? imageUrl = existing?.imageUrl;
-    Uint8List? localPreviewBytes;
+    final List<String> imageUrls =
+        List<String>.from(existing?.effectiveImageUrls ?? const []);
     bool isUploadingImage = false;
+    int uploadingCount = 0;
 
     await showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
         builder: (dialogCtx, setDialogState) {
+          final remaining = ReleaseFeature.maxImages - imageUrls.length;
+
           return AlertDialog(
             backgroundColor: AppColors.card,
             shape: RoundedRectangleBorder(
@@ -211,7 +213,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             ),
             content: SingleChildScrollView(
               child: SizedBox(
-                width: 500,
+                width: 540,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,118 +237,191 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    _fieldLabel(
-                        'Image d\'illustration (optionnelle — max 1 Mo)'),
-                    const SizedBox(height: 8),
-                    if (localPreviewBytes != null ||
-                        (imageUrl != null && imageUrl!.isNotEmpty)) ...[
-                      Center(
-                        child: Container(
-                          height: 180,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _fieldLabel(
+                            'Images d\'illustration (optionnelles — max 1 Mo / image)'),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF070E20),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.cardBorder),
+                            color: AppColors.cyan.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(20),
                           ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: localPreviewBytes != null
-                                ? Image.memory(localPreviewBytes!,
-                                    fit: BoxFit.contain)
-                                : Image.network(imageUrl!,
-                                    fit: BoxFit.contain,
-                                    errorBuilder: (_, __, ___) => const Icon(
-                                          Icons.broken_image_rounded,
-                                          color: AppColors.textMuted,
-                                        )),
+                          child: Text(
+                            '${imageUrls.length} / ${ReleaseFeature.maxImages}',
+                            style: const TextStyle(
+                              color: AppColors.cyan,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    if (imageUrls.isNotEmpty) ...[
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: List.generate(imageUrls.length, (i) {
+                          final url = imageUrls[i];
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                width: 96,
+                                height: 120,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF070E20),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border:
+                                      Border.all(color: AppColors.cardBorder),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(11),
+                                  child: Image.network(
+                                    url,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, __, ___) => const Icon(
+                                      Icons.broken_image_rounded,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                top: -6,
+                                right: -6,
+                                child: InkWell(
+                                  onTap: isUploadingImage
+                                      ? null
+                                      : () => setDialogState(
+                                          () => imageUrls.removeAt(i)),
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.error,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                          color: AppColors.card, width: 1.5),
+                                    ),
+                                    child: const Icon(
+                                      Icons.close_rounded,
+                                      color: Colors.white,
+                                      size: 14,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
                       ),
                       const SizedBox(height: 12),
                     ],
-                    Row(
-                      children: [
-                        OutlinedButton.icon(
-                          onPressed: isUploadingImage
-                              ? null
-                              : () async {
-                                  final messenger =
-                                      ScaffoldMessenger.of(context);
-                                  final result =
-                                      await FilePicker.platform.pickFiles(
-                                    type: FileType.custom,
-                                    allowedExtensions: [
-                                      'png',
-                                      'jpg',
-                                      'jpeg',
-                                      'webp'
-                                    ],
-                                    withData: true,
-                                  );
-                                  if (result == null || result.files.isEmpty) {
-                                    return;
-                                  }
-                                  final file = result.files.first;
-                                  if (file.bytes == null) return;
-                                  if (file.bytes!.lengthInBytes > 1024 * 1024) {
-                                    messenger.showSnackBar(const SnackBar(
-                                      content: Text(
-                                          'L\'image dépasse 1 Mo. Veuillez choisir une image compressée.'),
-                                      backgroundColor: AppColors.error,
-                                    ));
-                                    return;
-                                  }
-                                  setDialogState(() {
-                                    localPreviewBytes = file.bytes;
-                                    isUploadingImage = true;
-                                  });
-                                  try {
-                                    final repo =
-                                        ref.read(releaseRepositoryProvider);
-                                    final uploadedUrl = await repo.uploadMedia(
-                                        bytes: file.bytes!,
-                                        fileName: file.name);
-                                    setDialogState(() {
-                                      imageUrl = uploadedUrl;
-                                      isUploadingImage = false;
-                                    });
-                                  } catch (e) {
-                                    setDialogState(
-                                        () => isUploadingImage = false);
-                                    messenger.showSnackBar(SnackBar(
-                                      content: Text('Erreur upload : $e'),
-                                      backgroundColor: AppColors.error,
-                                    ));
-                                  }
-                                },
-                          icon: isUploadingImage
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child:
-                                      CircularProgressIndicator(strokeWidth: 2),
-                                )
-                              : const Icon(Icons.cloud_upload_outlined,
-                                  size: 18),
-                          label: Text(imageUrl != null
-                              ? 'Changer l\'image'
-                              : 'Téléverser image'),
-                        ),
-                        if (imageUrl != null) ...[
-                          const SizedBox(width: 8),
-                          IconButton(
-                            tooltip: 'Supprimer l\'image',
-                            icon: const Icon(Icons.delete_outline,
-                                color: AppColors.error, size: 20),
-                            onPressed: () {
+                    OutlinedButton.icon(
+                      onPressed: (isUploadingImage || remaining <= 0)
+                          ? null
+                          : () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              final result =
+                                  await FilePicker.platform.pickFiles(
+                                type: FileType.custom,
+                                allowedExtensions: [
+                                  'png',
+                                  'jpg',
+                                  'jpeg',
+                                  'webp'
+                                ],
+                                allowMultiple: true,
+                                withData: true,
+                              );
+                              if (result == null || result.files.isEmpty) {
+                                return;
+                              }
+
+                              final filesToUpload = result.files
+                                  .where((f) => f.bytes != null)
+                                  .take(remaining)
+                                  .toList();
+                              if (filesToUpload.isEmpty) return;
+
+                              if (result.files.length > remaining) {
+                                messenger.showSnackBar(SnackBar(
+                                  content: Text(
+                                      'Maximum ${ReleaseFeature.maxImages} images par fonctionnalité. Seules les $remaining premières seront ajoutées.'),
+                                  backgroundColor: AppColors.warning,
+                                ));
+                              }
+
                               setDialogState(() {
-                                imageUrl = null;
-                                localPreviewBytes = null;
+                                isUploadingImage = true;
+                                uploadingCount = filesToUpload.length;
                               });
+
+                              final repo = ref.read(releaseRepositoryProvider);
+                              int uploaded = 0;
+                              for (final file in filesToUpload) {
+                                if (file.bytes!.lengthInBytes > 1024 * 1024) {
+                                  messenger.showSnackBar(SnackBar(
+                                    content: Text(
+                                        '"${file.name}" dépasse 1 Mo et a été ignorée.'),
+                                    backgroundColor: AppColors.error,
+                                  ));
+                                  continue;
+                                }
+                                try {
+                                  final uploadedUrl = await repo.uploadMedia(
+                                    bytes: file.bytes!,
+                                    fileName: file.name,
+                                  );
+                                  setDialogState(() {
+                                    imageUrls.add(uploadedUrl);
+                                    uploaded++;
+                                  });
+                                } catch (e) {
+                                  messenger.showSnackBar(SnackBar(
+                                    content: Text(
+                                        'Erreur upload (${file.name}) : $e'),
+                                    backgroundColor: AppColors.error,
+                                  ));
+                                }
+                              }
+
+                              setDialogState(() {
+                                isUploadingImage = false;
+                                uploadingCount = 0;
+                              });
+                              if (uploaded > 0) {
+                                messenger.showSnackBar(SnackBar(
+                                  content: Text(uploaded == 1
+                                      ? 'Image ajoutée avec succès !'
+                                      : '$uploaded images ajoutées avec succès !'),
+                                  backgroundColor: AppColors.success,
+                                ));
+                              }
                             },
-                          ),
-                        ],
-                      ],
+                      icon: isUploadingImage
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.add_photo_alternate_outlined,
+                              size: 18),
+                      label: Text(
+                        isUploadingImage
+                            ? 'Téléversement ($uploadingCount)...'
+                            : remaining <= 0
+                                ? 'Limite atteinte (${ReleaseFeature.maxImages} max)'
+                                : imageUrls.isEmpty
+                                    ? 'Téléverser des images (max 5)'
+                                    : 'Ajouter d\'autres images ($remaining restantes)',
+                      ),
                     ),
                   ],
                 ),
@@ -378,7 +453,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                           releaseId: widget.releaseId ?? '',
                           title: titleCtrl.text.trim(),
                           body: bodyCtrl.text.trim(),
-                          imageUrl: imageUrl,
+                          imageUrls: List<String>.from(imageUrls),
                           sortOrder: index ?? _features.length,
                         );
                         setState(() {
@@ -1045,19 +1120,45 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
         children: [
           const Icon(Icons.drag_indicator_rounded, color: AppColors.textMuted),
           const SizedBox(width: 10),
-          if (feat.imageUrl != null && feat.imageUrl!.isNotEmpty) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                feat.imageUrl!,
-                width: 48,
-                height: 48,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Icon(
-                    Icons.image_not_supported_rounded,
-                    size: 32,
-                    color: AppColors.textMuted),
-              ),
+          if (feat.effectiveImageUrls.isNotEmpty) ...[
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    feat.firstImageUrl!,
+                    width: 48,
+                    height: 48,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(
+                        Icons.image_not_supported_rounded,
+                        size: 32,
+                        color: AppColors.textMuted),
+                  ),
+                ),
+                if (feat.effectiveImageUrls.length > 1)
+                  Positioned(
+                    right: -4,
+                    bottom: -4,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: AppColors.cyan,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '+${feat.effectiveImageUrls.length - 1}',
+                        style: const TextStyle(
+                          color: AppColors.background,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             const SizedBox(width: 12),
           ],
