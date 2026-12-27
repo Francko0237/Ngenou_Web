@@ -17,7 +17,10 @@ class MockupPreviewItem {
 }
 
 /// Ouvre une fenêtre modale plein écran (lightbox) permettant d'inspecter
-/// une ou plusieurs captures d'écran Desktop ou Mobile avec zoom et navigation.
+/// une ou plusieurs captures d'écran Desktop ou Mobile avec :
+/// - Swipe gauche / droite entre les images du même groupe
+/// - Swipe vers le bas pour fermer (fluide avec fond dégradé)
+/// - Zoom (pincement ou molette)
 Future<void> showMockupLightbox(
   BuildContext context, {
   required List<MockupPreviewItem> items,
@@ -32,7 +35,7 @@ Future<void> showMockupLightbox(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Fermer l\'aperçu',
-    barrierColor: Colors.black.withValues(alpha: 0.86),
+    barrierColor: Colors.transparent,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, _, __) {
       return _MockupLightboxDialog(
@@ -50,7 +53,7 @@ Future<void> showMockupLightbox(
       return FadeTransition(
         opacity: curved,
         child: ScaleTransition(
-          scale: Tween<double>(begin: 0.95, end: 1.0).animate(curved),
+          scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
           child: child,
         ),
       );
@@ -75,21 +78,41 @@ class _MockupLightboxDialog extends StatefulWidget {
   State<_MockupLightboxDialog> createState() => _MockupLightboxDialogState();
 }
 
-class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
+class _MockupLightboxDialogState extends State<_MockupLightboxDialog>
+    with SingleTickerProviderStateMixin {
   late int _currentIndex;
-  late final TransformationController _transformController;
+  late final PageController _pageController;
+  late final List<TransformationController> _transformControllers;
+  late final AnimationController _snapBackController;
+  Animation<double>? _snapBackAnim;
+
   bool _isZoomed = false;
+  double _dragOffsetY = 0.0;
+  bool _isClosing = false;
 
   @override
   void initState() {
     super.initState();
     _currentIndex = widget.initialIndex;
-    _transformController = TransformationController();
-    _transformController.addListener(_onTransformChanged);
+    _pageController = PageController(initialPage: widget.initialIndex);
+    _transformControllers = List.generate(
+      widget.items.length,
+      (_) => TransformationController()..addListener(_onTransformChanged),
+    );
+    _snapBackController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    )..addListener(() {
+        final anim = _snapBackAnim;
+        if (anim != null && mounted) {
+          setState(() => _dragOffsetY = anim.value);
+        }
+      });
   }
 
   void _onTransformChanged() {
-    final scale = _transformController.value.getMaxScaleOnAxis();
+    final activeCtrl = _transformControllers[_currentIndex];
+    final scale = activeCtrl.value.getMaxScaleOnAxis();
     final zoomed = scale > 1.05;
     if (zoomed != _isZoomed && mounted) {
       setState(() => _isZoomed = zoomed);
@@ -98,8 +121,12 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
 
   @override
   void dispose() {
-    _transformController.removeListener(_onTransformChanged);
-    _transformController.dispose();
+    _snapBackController.dispose();
+    _pageController.dispose();
+    for (final ctrl in _transformControllers) {
+      ctrl.removeListener(_onTransformChanged);
+      ctrl.dispose();
+    }
     super.dispose();
   }
 
@@ -107,18 +134,60 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
     if (index < 0 || index >= widget.items.length || index == _currentIndex) {
       return;
     }
-    _transformController.value = Matrix4.identity();
-    setState(() => _currentIndex = index);
+    _resetZoom();
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _resetZoom() {
-    _transformController.value = Matrix4.identity();
+    for (final ctrl in _transformControllers) {
+      if (ctrl.value != Matrix4.identity()) {
+        ctrl.value = Matrix4.identity();
+      }
+    }
+    if (_isZoomed && mounted) {
+      setState(() => _isZoomed = false);
+    }
+  }
+
+  void _close() {
+    if (_isClosing || !mounted) return;
+    _isClosing = true;
+    Navigator.of(context).pop();
+  }
+
+  void _handleVerticalDragUpdate(DragUpdateDetails details) {
+    if (_isZoomed || _isClosing) return;
+    if (_snapBackController.isAnimating) {
+      _snapBackController.stop();
+    }
+    final next = _dragOffsetY + details.delta.dy;
+    setState(() {
+      // On privilégie le glissement vers le bas (légère résistance vers le haut).
+      _dragOffsetY = next >= 0 ? next : next * 0.2;
+    });
+  }
+
+  void _handleVerticalDragEnd(DragEndDetails details) {
+    if (_isZoomed || _isClosing) return;
+    final velocityY = details.primaryVelocity ?? 0.0;
+    if (_dragOffsetY > 110 || velocityY > 580) {
+      _close();
+      return;
+    }
+    _snapBackAnim = Tween<double>(begin: _dragOffsetY, end: 0.0).animate(
+      CurvedAnimation(parent: _snapBackController, curve: Curves.easeOutCubic),
+    );
+    _snapBackController.forward(from: 0.0);
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     if (event.logicalKey == LogicalKeyboardKey.escape) {
-      Navigator.of(context).pop();
+      _close();
       return KeyEventResult.handled;
     }
     if (widget.items.length > 1) {
@@ -144,193 +213,266 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
         item.label ??
         (widget.isDesktopMockup ? 'Aperçu Desktop' : 'Aperçu Mobile');
 
+    // Réduction progressive de l'opacité et de la taille pendant le swipe vers le bas
+    final dismissProgress = (_dragOffsetY.clamp(0.0, 260.0)) / 260.0;
+    final backdropAlpha = (0.88 * (1.0 - dismissProgress * 0.72)).clamp(0.18, 0.88);
+    final dragScale = (1.0 - dismissProgress * 0.14).clamp(0.84, 1.0);
+    final uiOpacity = (1.0 - dismissProgress * 1.4).clamp(0.0, 1.0);
+
     return Material(
       type: MaterialType.transparency,
       child: Focus(
         autofocus: true,
         onKeyEvent: _handleKeyEvent,
-        child: SafeArea(
-          child: Stack(
-            children: [
-              // Fond cliquable pour fermer
-              Positioned.fill(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => Navigator.of(context).pop(),
+        child: Stack(
+          children: [
+            // Fond sombre dont l'opacité diminue au swipe vers le bas
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _close,
+                child: ColoredBox(
+                  color: Colors.black.withValues(alpha: backdropAlpha),
                 ),
               ),
+            ),
 
-              // Contenu principal
-              Column(
+            // Contenu principal
+            SafeArea(
+              child: Column(
                 children: [
-                  // Barre supérieure
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isCompact ? 12 : 24,
-                      vertical: 12,
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
+                  // Poignée discrète mobile pour indiquer le swipe vers le bas
+                  if (isCompact)
+                    Opacity(
+                      opacity: uiOpacity,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Container(
+                          width: 38,
+                          height: 4,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0F182D).withValues(alpha: 0.9),
+                            color: Colors.white.withValues(alpha: 0.35),
                             borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.14),
-                            ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                widget.isDesktopMockup
-                                    ? Icons.desktop_windows_rounded
-                                    : Icons.smartphone_rounded,
-                                size: 15,
-                                color: AppColors.cyan,
+                        ),
+                      ),
+                    ),
+
+                  // Barre supérieure
+                  Opacity(
+                    opacity: uiOpacity,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isCompact ? 12 : 24,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color:
+                                  const Color(0xFF0F182D).withValues(alpha: 0.9),
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.14),
                               ),
-                              const SizedBox(width: 8),
-                              ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: isCompact ? 170 : 340,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  widget.isDesktopMockup
+                                      ? Icons.desktop_windows_rounded
+                                      : Icons.smartphone_rounded,
+                                  size: 15,
+                                  color: AppColors.cyan,
                                 ),
-                                child: Text(
-                                  headerLabel,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                              if (hasMultiple) ...[
                                 const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 7,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.cyan.withValues(alpha: 0.18),
-                                    borderRadius: BorderRadius.circular(999),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: isCompact ? 165 : 340,
                                   ),
                                   child: Text(
-                                    '${_currentIndex + 1} / ${widget.items.length}',
+                                    headerLabel,
+                                    overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color: AppColors.cyan,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
+                                if (hasMultiple) ...[
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 7,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          AppColors.cyan.withValues(alpha: 0.18),
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      '${_currentIndex + 1} / ${widget.items.length}',
+                                      style: const TextStyle(
+                                        color: AppColors.cyan,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
-                        ),
-                        const Spacer(),
-                        if (_isZoomed) ...[
+                          const Spacer(),
+                          if (_isZoomed) ...[
+                            _CircleActionButton(
+                              icon: Icons.zoom_out_map_rounded,
+                              tooltip: 'Réinitialiser le zoom',
+                              onTap: _resetZoom,
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           _CircleActionButton(
-                            icon: Icons.zoom_out_map_rounded,
-                            tooltip: 'Réinitialiser le zoom',
-                            onTap: _resetZoom,
+                            icon: Icons.close_rounded,
+                            tooltip: 'Fermer (Échap)',
+                            onTap: _close,
                           ),
-                          const SizedBox(width: 8),
                         ],
-                        _CircleActionButton(
-                          icon: Icons.close_rounded,
-                          tooltip: 'Fermer (Échap)',
-                          onTap: () => Navigator.of(context).pop(),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
 
-                  // Zone image interactive
+                  // Zone image interactive (PageView swipe horizontal + drag vertical pour fermer)
                   Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: isCompact ? 10 : 48,
-                        vertical: 4,
-                      ),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          GestureDetector(
-                            // Empêche la fermeture quand on clique sur l'image
-                            onTap: () {},
-                            child: InteractiveViewer(
-                              transformationController: _transformController,
-                              minScale: 1.0,
-                              maxScale: 3.5,
-                              boundaryMargin: const EdgeInsets.all(60),
-                              child: Center(
-                                child: Container(
-                                  constraints: BoxConstraints(
-                                    maxWidth: size.width * (isCompact ? 0.94 : 0.86),
-                                    maxHeight: size.height * 0.78,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF0A1122),
-                                    borderRadius: BorderRadius.circular(18),
-                                    border: Border.all(
-                                      color: Colors.white.withValues(alpha: 0.16),
-                                      width: 1.4,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        GestureDetector(
+                          behavior: HitTestBehavior.translucent,
+                          onVerticalDragUpdate:
+                              _isZoomed ? null : _handleVerticalDragUpdate,
+                          onVerticalDragEnd:
+                              _isZoomed ? null : _handleVerticalDragEnd,
+                          child: Transform.translate(
+                            offset: Offset(0, _dragOffsetY),
+                            child: Transform.scale(
+                              scale: dragScale,
+                              child: PageView.builder(
+                                controller: _pageController,
+                                physics: _isZoomed
+                                    ? const NeverScrollableScrollPhysics()
+                                    : const BouncingScrollPhysics(),
+                                itemCount: widget.items.length,
+                                onPageChanged: (idx) {
+                                  _resetZoom();
+                                  setState(() => _currentIndex = idx);
+                                },
+                                itemBuilder: (context, idx) {
+                                  final pageItem = widget.items[idx];
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: isCompact ? 12 : 68,
+                                      vertical: 6,
                                     ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.65),
-                                        blurRadius: 48,
-                                        offset: const Offset(0, 20),
-                                      ),
-                                    ],
-                                  ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: item.isNetwork
-                                      ? CachedNetworkImage(
-                                          imageUrl: item.imagePath,
-                                          fit: BoxFit.contain,
-                                          filterQuality: FilterQuality.high,
-                                          placeholder: (_, __) => const SizedBox(
-                                            width: 240,
-                                            height: 240,
-                                            child: Center(
-                                              child: CircularProgressIndicator(
-                                                color: AppColors.cyan,
-                                              ),
+                                    child: GestureDetector(
+                                      // Clic sur l'image : ne ferme pas la modale
+                                      onTap: () {},
+                                      child: InteractiveViewer(
+                                        transformationController:
+                                            _transformControllers[idx],
+                                        minScale: 1.0,
+                                        maxScale: 3.5,
+                                        panEnabled: _isZoomed,
+                                        boundaryMargin: const EdgeInsets.all(60),
+                                        child: Center(
+                                          child: Container(
+                                            constraints: BoxConstraints(
+                                              maxWidth: size.width *
+                                                  (isCompact ? 0.94 : 0.84),
+                                              maxHeight: size.height * 0.78,
                                             ),
-                                          ),
-                                          errorWidget: (_, __, ___) =>
-                                              const SizedBox(
-                                            width: 240,
-                                            height: 240,
-                                            child: Center(
-                                              child: Icon(
-                                                Icons.broken_image_rounded,
-                                                color: AppColors.textMuted,
-                                                size: 40,
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFF0A1122),
+                                              borderRadius:
+                                                  BorderRadius.circular(18),
+                                              border: Border.all(
+                                                color: Colors.white
+                                                    .withValues(alpha: 0.16),
+                                                width: 1.4,
                                               ),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withValues(alpha: 0.65),
+                                                  blurRadius: 48,
+                                                  offset: const Offset(0, 20),
+                                                ),
+                                              ],
                                             ),
+                                            clipBehavior: Clip.antiAlias,
+                                            child: pageItem.isNetwork
+                                                ? CachedNetworkImage(
+                                                    imageUrl: pageItem.imagePath,
+                                                    fit: BoxFit.contain,
+                                                    filterQuality:
+                                                        FilterQuality.high,
+                                                    placeholder: (_, __) =>
+                                                        const SizedBox(
+                                                      width: 240,
+                                                      height: 240,
+                                                      child: Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          color: AppColors.cyan,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    errorWidget: (_, __, ___) =>
+                                                        const SizedBox(
+                                                      width: 240,
+                                                      height: 240,
+                                                      child: Center(
+                                                        child: Icon(
+                                                          Icons
+                                                              .broken_image_rounded,
+                                                          color: AppColors
+                                                              .textMuted,
+                                                          size: 40,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  )
+                                                : Image.asset(
+                                                    pageItem.imagePath,
+                                                    fit: BoxFit.contain,
+                                                    filterQuality:
+                                                        FilterQuality.high,
+                                                  ),
                                           ),
-                                        )
-                                      : Image.asset(
-                                          item.imagePath,
-                                          fit: BoxFit.contain,
-                                          filterQuality: FilterQuality.high,
                                         ),
-                                ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ),
+                        ),
 
-                          // Boutons précédent / suivant
-                          if (hasMultiple && !isCompact) ...[
-                            Positioned(
-                              left: 0,
+                        // Boutons précédent / suivant (PC)
+                        if (hasMultiple && !isCompact) ...[
+                          Positioned(
+                            left: 16,
+                            child: Opacity(
+                              opacity: uiOpacity,
                               child: _CircleActionButton(
                                 icon: Icons.chevron_left_rounded,
                                 tooltip: 'Capture précédente',
@@ -342,8 +484,11 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
                                 ),
                               ),
                             ),
-                            Positioned(
-                              right: 0,
+                          ),
+                          Positioned(
+                            right: 16,
+                            child: Opacity(
+                              opacity: uiOpacity,
                               child: _CircleActionButton(
                                 icon: Icons.chevron_right_rounded,
                                 tooltip: 'Capture suivante',
@@ -354,92 +499,99 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog> {
                                 ),
                               ),
                             ),
-                          ],
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
 
                   // Barre inférieure (indicateurs + aide)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (hasMultiple) ...[
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (isCompact) ...[
-                                _CircleActionButton(
-                                  icon: Icons.chevron_left_rounded,
-                                  tooltip: 'Précédent',
-                                  size: 36,
-                                  onTap: () => _goTo(
-                                    (_currentIndex - 1 + widget.items.length) %
-                                        widget.items.length,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              ...List.generate(widget.items.length, (i) {
-                                final active = i == _currentIndex;
-                                return GestureDetector(
-                                  onTap: () => _goTo(i),
-                                  child: MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    child: AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 200),
-                                      margin: const EdgeInsets.symmetric(
-                                        horizontal: 4,
-                                      ),
-                                      width: active ? 26 : 9,
-                                      height: 9,
-                                      decoration: BoxDecoration(
-                                        color: active
-                                            ? AppColors.cyan
-                                            : Colors.white
-                                                .withValues(alpha: 0.3),
-                                        borderRadius:
-                                            BorderRadius.circular(999),
-                                      ),
+                  Opacity(
+                    opacity: uiOpacity,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (hasMultiple) ...[
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (isCompact) ...[
+                                  _CircleActionButton(
+                                    icon: Icons.chevron_left_rounded,
+                                    tooltip: 'Précédent',
+                                    size: 36,
+                                    onTap: () => _goTo(
+                                      (_currentIndex -
+                                              1 +
+                                              widget.items.length) %
+                                          widget.items.length,
                                     ),
                                   ),
-                                );
-                              }),
-                              if (isCompact) ...[
-                                const SizedBox(width: 12),
-                                _CircleActionButton(
-                                  icon: Icons.chevron_right_rounded,
-                                  tooltip: 'Suivant',
-                                  size: 36,
-                                  onTap: () => _goTo(
-                                    (_currentIndex + 1) % widget.items.length,
+                                  const SizedBox(width: 12),
+                                ],
+                                ...List.generate(widget.items.length, (i) {
+                                  final active = i == _currentIndex;
+                                  return GestureDetector(
+                                    onTap: () => _goTo(i),
+                                    child: MouseRegion(
+                                      cursor: SystemMouseCursors.click,
+                                      child: AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 200),
+                                        margin: const EdgeInsets.symmetric(
+                                          horizontal: 4,
+                                        ),
+                                        width: active ? 26 : 9,
+                                        height: 9,
+                                        decoration: BoxDecoration(
+                                          color: active
+                                              ? AppColors.cyan
+                                              : Colors.white
+                                                  .withValues(alpha: 0.3),
+                                          borderRadius:
+                                              BorderRadius.circular(999),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }),
+                                if (isCompact) ...[
+                                  const SizedBox(width: 12),
+                                  _CircleActionButton(
+                                    icon: Icons.chevron_right_rounded,
+                                    tooltip: 'Suivant',
+                                    size: 36,
+                                    onTap: () => _goTo(
+                                      (_currentIndex + 1) % widget.items.length,
+                                    ),
                                   ),
-                                ),
+                                ],
                               ],
-                            ],
+                            ),
+                            const SizedBox(height: 8),
+                          ],
+                          Text(
+                            isCompact
+                                ? (hasMultiple
+                                    ? 'Glissez ↔ pour changer · ↓ pour fermer'
+                                    : 'Glissez ↓ pour fermer · Pincez pour zoomer')
+                                : 'Flèches ou glissement pour changer · Échap pour fermer',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.65),
+                              fontSize: 11.5,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          const SizedBox(height: 8),
                         ],
-                        Text(
-                          isCompact
-                              ? 'Pincez pour zoomer · Touchez en dehors pour fermer'
-                              : 'Molette ou pincement pour zoomer · Échap ou clic en dehors pour fermer',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.6),
-                            fontSize: 11.5,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
