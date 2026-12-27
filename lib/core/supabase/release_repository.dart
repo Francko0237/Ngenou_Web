@@ -201,6 +201,36 @@ class ReleaseRepository {
     await client.from('release_features').insert(data);
   }
 
+  /// Nettoie un nom de fichier pour éviter les erreurs Supabase Storage `InvalidKey`
+  /// (supprime accents, apostrophes, espaces et caractères spéciaux).
+  static String _sanitizeFileName(String fileName) {
+    final trimmed = fileName.trim();
+    final dotIdx = trimmed.lastIndexOf('.');
+    final base = dotIdx > 0 ? trimmed.substring(0, dotIdx) : trimmed;
+    final ext = dotIdx > 0 ? trimmed.substring(dotIdx).toLowerCase() : '';
+
+    var cleanBase = base
+        .replaceAll(RegExp(r'[àáâãäå]'), 'a')
+        .replaceAll(RegExp(r'[ÀÁÂÃÄÅ]'), 'A')
+        .replaceAll(RegExp(r'[èéêë]'), 'e')
+        .replaceAll(RegExp(r'[ÈÉÊË]'), 'E')
+        .replaceAll(RegExp(r'[ìíîï]'), 'i')
+        .replaceAll(RegExp(r'[ÌÍÎÏ]'), 'I')
+        .replaceAll(RegExp(r'[òóôõö]'), 'o')
+        .replaceAll(RegExp(r'[ÒÓÔÕÖ]'), 'O')
+        .replaceAll(RegExp(r'[ùúûü]'), 'u')
+        .replaceAll(RegExp(r'[ÙÚÛÜ]'), 'U')
+        .replaceAll(RegExp(r'[ç]'), 'c')
+        .replaceAll(RegExp(r'[Ç]'), 'C')
+        .replaceAll(RegExp(r'[^a-zA-Z0-9._-]+'), '_')
+        .replaceAll(RegExp(r'_+'), '_')
+        .replaceAll(RegExp(r'^_|_$'), '');
+
+    if (cleanBase.isEmpty) cleanBase = 'file';
+    final cleanExt = ext.replaceAll(RegExp(r'[^a-z0-9.]'), '');
+    return '$cleanBase$cleanExt';
+  }
+
   /// Upload d'une image dans le bucket public "release-media"
   Future<String> uploadMedia({
     required Uint8List bytes,
@@ -211,7 +241,8 @@ class ReleaseRepository {
       throw Exception('Supabase n\'est pas configuré pour le téléversement.');
     }
 
-    final path = 'features/${DateTime.now().millisecondsSinceEpoch}_$fileName';
+    final safeName = _sanitizeFileName(fileName);
+    final path = 'features/${DateTime.now().millisecondsSinceEpoch}_$safeName';
     await client.storage.from('release-media').uploadBinary(
           path,
           bytes,
@@ -234,8 +265,9 @@ class ReleaseRepository {
       throw Exception('Supabase n\'est pas configuré pour le téléversement.');
     }
 
+    final safeName = _sanitizeFileName(fileName);
     final path =
-        '$subFolder/${DateTime.now().millisecondsSinceEpoch}_$fileName';
+        '$subFolder/${DateTime.now().millisecondsSinceEpoch}_$safeName';
     await client.storage.from('apks').uploadBinary(
           path,
           bytes,
