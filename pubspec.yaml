@@ -47,6 +47,8 @@ flutter:
     - assets/screenshots/Desktop/fr/
     - assets/screenshots/Desktop/en/
     - assets/screenshots/Mobile/
+    - assets/screenshots/Mobile/fr/
+    - assets/screenshots/Mobile/en/
 
   fonts:
     - family: Manrope
