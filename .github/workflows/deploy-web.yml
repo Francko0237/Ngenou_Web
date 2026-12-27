@@ -45,6 +45,15 @@ jobs:
             echo "Aucun PNG mobile à convertir."
           fi
 
+      - name: Vérifier que les captures Mobile FR/EN existent
+        run: |
+          echo "=== assets/screenshots/Mobile/fr ==="
+          ls -la assets/screenshots/Mobile/fr || { echo "::error::Dossier assets/screenshots/Mobile/fr manquant sur GitHub !"; exit 1; }
+          echo "=== assets/screenshots/Mobile/en ==="
+          ls -la assets/screenshots/Mobile/en || { echo "::error::Dossier assets/screenshots/Mobile/en manquant sur GitHub !"; exit 1; }
+          echo "=== Vérification pubspec.yaml ==="
+          grep -E "Mobile/(fr|en)/" pubspec.yaml || { echo "::error::pubspec.yaml ne déclare pas assets/screenshots/Mobile/fr/ et en/ !"; exit 1; }
+
       - name: Installer Flutter (stable)
         uses: subosito/flutter-action@v2
         with:
