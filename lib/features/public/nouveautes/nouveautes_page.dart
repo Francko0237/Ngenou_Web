@@ -366,8 +366,7 @@ class _ReleaseCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   ...release.features.map((feature) {
-                    final hasImage = feature.imageUrl != null &&
-                        feature.imageUrl!.isNotEmpty;
+                    final images = feature.effectiveImageUrls;
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 20),
@@ -423,13 +422,62 @@ class _ReleaseCard extends StatelessWidget {
                               ),
                             ],
                           ),
-                          if (hasImage) ...[
+                          if (images.isNotEmpty) ...[
                             const SizedBox(height: 20),
                             Center(
-                              child: PhoneMockup(
-                                imagePath: feature.imageUrl!,
-                                isNetwork: feature.imageUrl!.startsWith('http'),
-                                width: 220,
+                              child: Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: 16,
+                                runSpacing: 16,
+                                children: images.map((imgUrl) {
+                                  final isNet = imgUrl.startsWith('http');
+                                  return MouseRegion(
+                                    cursor: SystemMouseCursors.click,
+                                    child: GestureDetector(
+                                      onTap: () => showDialog<void>(
+                                        context: context,
+                                        builder: (ctx) => Dialog(
+                                          backgroundColor: Colors.transparent,
+                                          insetPadding:
+                                              const EdgeInsets.all(16),
+                                          child: Stack(
+                                            alignment: Alignment.topRight,
+                                            children: [
+                                              InteractiveViewer(
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(16),
+                                                  child: isNet
+                                                      ? Image.network(imgUrl,
+                                                          fit: BoxFit.contain)
+                                                      : Image.asset(imgUrl,
+                                                          fit: BoxFit.contain),
+                                                ),
+                                              ),
+                                              IconButton(
+                                                onPressed: () =>
+                                                    Navigator.pop(ctx),
+                                                icon: const Icon(
+                                                  Icons.close_rounded,
+                                                  color: Colors.white,
+                                                ),
+                                                style: IconButton.styleFrom(
+                                                  backgroundColor:
+                                                      Colors.black54,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      child: PhoneMockup(
+                                        imagePath: imgUrl,
+                                        isNetwork: isNet,
+                                        width: images.length == 1 ? 220 : 185,
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
                               ),
                             ),
                           ],
