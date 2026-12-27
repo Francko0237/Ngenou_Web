@@ -7,6 +7,7 @@ import '../../../core/models/app_release.dart';
 import '../../../core/models/app_review.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 
 /// Tableau de bord administrateur (/admin)
@@ -993,7 +994,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               available: release.apkUrl != null && release.apkUrl!.isNotEmpty,
               label:
                   'Android${release.apkSize != null ? ' · ${release.apkSize}' : ''}',
-              icon: Icons.android_rounded,
+              platform: PlatformBrand.android,
               color: const Color(0xFF3DDC84),
             ),
             _buildPlatformChip(
@@ -1001,7 +1002,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   release.windowsUrl != null && release.windowsUrl!.isNotEmpty,
               label:
                   'Windows${release.windowsSize != null ? ' · ${release.windowsSize}' : ''}',
-              icon: Icons.window_rounded,
+              platform: PlatformBrand.windows,
               color: const Color(0xFF0078D4),
             ),
             _buildPlatformChip(
@@ -1009,7 +1010,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   release.linuxUrl != null && release.linuxUrl!.isNotEmpty,
               label:
                   'Linux${release.linuxSize != null ? ' · ${release.linuxSize}' : ''}',
-              icon: Icons.terminal_rounded,
+              platform: PlatformBrand.linux,
               color: const Color(0xFFE8A034),
             ),
           ],
@@ -1022,7 +1023,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
   Widget _buildPlatformChip({
     required bool available,
     required String label,
-    required IconData icon,
+    required PlatformBrand platform,
     required Color color,
   }) {
     return Container(
@@ -1041,7 +1042,11 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: available ? color : AppColors.textMuted),
+          PlatformLogo(
+            platform: platform,
+            size: 14,
+            color: available ? color : AppColors.textMuted,
+          ),
           const SizedBox(width: 6),
           Text(
             label,
@@ -1185,7 +1190,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
       key: 'android',
       label: 'Android',
       sublabel: 'APK universel',
-      icon: Icons.android_rounded,
+      brand: PlatformBrand.android,
       color: Color(0xFF3DDC84),
       extensions: ['apk'],
     ),
@@ -1193,7 +1198,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
       key: 'windows',
       label: 'Windows',
       sublabel: '.exe / .msix / .msi',
-      icon: Icons.window_rounded,
+      brand: PlatformBrand.windows,
       color: Color(0xFF0078D4),
       extensions: ['exe', 'msix', 'msi'],
     ),
@@ -1201,7 +1206,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
       key: 'linux',
       label: 'Linux',
       sublabel: '.deb / .AppImage',
-      icon: Icons.terminal_rounded,
+      brand: PlatformBrand.linux,
       color: Color(0xFFE8A034),
       extensions: ['deb', 'AppImage', 'tar', 'gz'],
     ),
@@ -1406,7 +1411,7 @@ class _PlatformInfo {
   final String key;
   final String label;
   final String sublabel;
-  final IconData icon;
+  final PlatformBrand brand;
   final Color color;
   final List<String> extensions;
 
@@ -1414,7 +1419,7 @@ class _PlatformInfo {
     required this.key,
     required this.label,
     required this.sublabel,
-    required this.icon,
+    required this.brand,
     required this.color,
     required this.extensions,
   });
@@ -1476,7 +1481,11 @@ class _PlatformSelectCardState extends State<_PlatformSelectCard> {
                   color: c.withValues(alpha: sel ? 0.2 : 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(widget.info.icon, color: c, size: 20),
+                child: PlatformLogo(
+                  platform: widget.info.brand,
+                  color: c,
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
