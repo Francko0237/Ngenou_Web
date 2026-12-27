@@ -1,0 +1,54 @@
+name: Build & Update Ngenou Web (Vercel)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "lib/**"
+      - "web/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "vercel.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build-web:
+    name: Build Flutter Web -> build/web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Compiler Flutter Web (Release)
+        run: |
+          flutter --version
+          flutter config --enable-web
+          flutter pub get
+          flutter build web --release
+
+      - name: Commiter build/web sur main (déclenche Vercel)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f build/web
+          if git diff --cached --quiet; then
+            echo "Aucun changement dans build/web."
+            exit 0
+          fi
+          git commit -m "chore(web): rebuild build/web [skip ci]"
+          git push origin main
