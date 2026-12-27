@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build-web:
-    name: Build Flutter Web -> build/web
+    name: Optimize WebP & Build Flutter Web -> build/web
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -27,6 +27,23 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Convertir les captures Mobile PNG en WebP optimisé
+        run: |
+          set -e
+          FOUND=$(find assets/screenshots/Mobile -type f -name "*.png" | wc -l)
+          if [ "$FOUND" -gt 0 ]; then
+            sudo apt-get update
+            sudo apt-get install -y webp
+            find assets/screenshots/Mobile -type f -name "*.png" | while read -r f; do
+              out="${f%.png}.webp"
+              cwebp -q 84 -m 6 "$f" -o "$out"
+              rm -f "$f"
+              echo "Converti: $f -> $out"
+            done
+          else
+            echo "Aucun PNG mobile à convertir."
+          fi
 
       - name: Installer Flutter (stable)
         uses: subosito/flutter-action@v2
@@ -41,14 +58,15 @@ jobs:
           flutter pub get
           flutter build web --release
 
-      - name: Commiter build/web sur main (déclenche Vercel)
+      - name: Commiter WebP & build/web sur main (déclenche Vercel)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/screenshots/Mobile
           git add -f build/web
           if git diff --cached --quiet; then
-            echo "Aucun changement dans build/web."
+            echo "Aucun changement à commiter."
             exit 0
           fi
-          git commit -m "chore(web): rebuild build/web [skip ci]"
+          git commit -m "chore(web): optimize mobile screenshots to WebP & rebuild build/web [skip ci]"
           git push origin main
