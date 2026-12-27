@@ -6,6 +6,7 @@ import '../../../core/localization/app_strings.dart';
 import '../../../core/models/app_release.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/mockup_lightbox.dart';
 import '../../../core/widgets/phone_mockup.dart';
 import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
@@ -430,55 +431,36 @@ class _ReleaseCard extends StatelessWidget {
                                 alignment: WrapAlignment.center,
                                 spacing: 16,
                                 runSpacing: 16,
-                                children: images.map((imgUrl) {
+                                children: List.generate(images.length, (i) {
+                                  final imgUrl = images[i];
                                   final isNet = imgUrl.startsWith('http');
                                   return MouseRegion(
                                     cursor: SystemMouseCursors.click,
                                     child: GestureDetector(
-                                      onTap: () => showDialog<void>(
-                                        context: context,
-                                        builder: (ctx) => Dialog(
-                                          backgroundColor: Colors.transparent,
-                                          insetPadding:
-                                              const EdgeInsets.all(16),
-                                          child: Stack(
-                                            alignment: Alignment.topRight,
-                                            children: [
-                                              InteractiveViewer(
-                                                child: ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(16),
-                                                  child: isNet
-                                                      ? Image.network(imgUrl,
-                                                          fit: BoxFit.contain)
-                                                      : Image.asset(imgUrl,
-                                                          fit: BoxFit.contain),
-                                                ),
+                                      onTap: () => showMockupLightbox(
+                                        context,
+                                        items: images
+                                            .map(
+                                              (u) => MockupPreviewItem(
+                                                imagePath: u,
+                                                isNetwork: u.startsWith('http'),
+                                                label: feature.title,
                                               ),
-                                              IconButton(
-                                                onPressed: () =>
-                                                    Navigator.pop(ctx),
-                                                icon: const Icon(
-                                                  Icons.close_rounded,
-                                                  color: Colors.white,
-                                                ),
-                                                style: IconButton.styleFrom(
-                                                  backgroundColor:
-                                                      Colors.black54,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                            )
+                                            .toList(),
+                                        initialIndex: i,
+                                        title: feature.title,
+                                        isDesktopMockup: false,
                                       ),
                                       child: PhoneMockup(
                                         imagePath: imgUrl,
                                         isNetwork: isNet,
                                         width: images.length == 1 ? 220 : 185,
+                                        enablePreview: false,
                                       ),
                                     ),
                                   );
-                                }).toList(),
+                                }),
                               ),
                             ),
                           ],
