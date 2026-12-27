@@ -6,6 +6,7 @@ import '../../../core/models/app_release.dart';
 import '../../../core/models/release_feature.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 
 /// Formulaire de création / modification d'une version Ngenou
@@ -750,7 +751,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     // Android
                     _buildPlatformUploadRow(
                       platform: 'Android',
-                      icon: Icons.android_rounded,
+                      brand: PlatformBrand.android,
                       accentColor: const Color(0xFF3DDC84),
                       extensions: ['apk'],
                       urlController: _apkUrlController,
@@ -774,7 +775,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     // Windows
                     _buildPlatformUploadRow(
                       platform: 'Windows',
-                      icon: Icons.window_rounded,
+                      brand: PlatformBrand.windows,
                       accentColor: const Color(0xFF0078D4),
                       extensions: ['exe', 'msix', 'msi'],
                       urlController: _windowsUrlController,
@@ -798,7 +799,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     // Linux
                     _buildPlatformUploadRow(
                       platform: 'Linux',
-                      icon: Icons.terminal_rounded,
+                      brand: PlatformBrand.linux,
                       accentColor: const Color(0xFFE8A034),
                       extensions: ['deb', 'AppImage', 'tar', 'gz'],
                       urlController: _linuxUrlController,
@@ -975,7 +976,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   /// Ligne d'upload pour une plateforme (URL + bouton upload + champ taille)
   Widget _buildPlatformUploadRow({
     required String platform,
-    required IconData icon,
+    required PlatformBrand brand,
     required Color accentColor,
     required List<String> extensions,
     required TextEditingController urlController,
@@ -997,7 +998,11 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                 color: accentColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: accentColor, size: 20),
+              child: PlatformLogo(
+                platform: brand,
+                color: accentColor,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 10),
             Text(
