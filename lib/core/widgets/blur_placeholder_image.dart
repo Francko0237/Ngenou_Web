@@ -34,6 +34,7 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
   ImageStreamListener? _listener;
   ImageInfo? _imageInfo;
   bool _loaded = false;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -55,7 +56,10 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
   void didUpdateWidget(BlurPlaceholderImage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.imagePath != widget.imagePath) {
-      setState(() => _loaded = false);
+      setState(() {
+        _loaded = false;
+        _failed = false;
+      });
       if (!_shimmerCtrl.isAnimating) {
         _shimmerCtrl.repeat(reverse: true);
       }
@@ -72,7 +76,10 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
     if (_listener != null) {
       _imageStream?.removeListener(_listener!);
     }
-    _listener = ImageStreamListener(_onImageLoaded);
+    _listener = ImageStreamListener(
+      _onImageLoaded,
+      onError: _onImageError,
+    );
     _imageStream = provider.resolve(config);
     _imageStream!.addListener(_listener!);
   }
@@ -82,6 +89,16 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
     setState(() {
       _imageInfo = info;
       _loaded = true;
+      _failed = false;
+    });
+    _shimmerCtrl.stop();
+  }
+
+  void _onImageError(Object error, StackTrace? stackTrace) {
+    if (!mounted) return;
+    setState(() {
+      _loaded = false;
+      _failed = true;
     });
     _shimmerCtrl.stop();
   }
@@ -148,9 +165,9 @@ class _BlurPlaceholderImageState extends State<BlurPlaceholderImage>
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
-                          'Chargement…',
-                          style: TextStyle(
+                        Text(
+                          _failed ? 'Image introuvable' : 'Chargement…',
+                          style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF94A3B8),
