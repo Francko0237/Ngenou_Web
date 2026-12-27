@@ -10,6 +10,9 @@ class AppStrings {
   String desktopScreenshot(String fileName) =>
       'assets/screenshots/Desktop/${language.code}/$fileName';
 
+  String mobileScreenshot(String fileName) =>
+      'assets/screenshots/Mobile/${language.code}/$fileName';
+
   // ---------------------------------------------------------------------------
   // Global / App
   // ---------------------------------------------------------------------------
