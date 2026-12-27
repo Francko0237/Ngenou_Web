@@ -338,6 +338,11 @@ class _RealisticPhoneState extends State<_RealisticPhone> {
     final rightInset = width * (24.0 / 562.0);
     final topInset = height * (22.0 / 1115.0);
     final bottomInset = height * (22.0 / 1115.0);
+    final innerHeight = height - topInset - bottomInset;
+    final topSafeHeight = innerHeight * 0.036;
+    final bottomSafeHeight = innerHeight * 0.008;
+    final isWhiteTop = widget.imagePath.contains('ia_global');
+    final topBgColor = isWhiteTop ? Colors.white : const Color(0xFFF6F7FB);
     final screenRadius = width * 0.088;
 
     return RepaintBoundary(
@@ -386,7 +391,7 @@ class _RealisticPhoneState extends State<_RealisticPhone> {
                   ),
                 ),
 
-                // ── B. Image d'écran de l'application ───────────────────────────
+                // ── B. Image d'écran bien ancrée sous la caméra poinçon ─────────
                 Positioned(
                   left: leftInset,
                   top: topInset,
@@ -394,10 +399,27 @@ class _RealisticPhoneState extends State<_RealisticPhone> {
                   bottom: bottomInset,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(screenRadius - 2),
-                    child: BlurPlaceholderImage(
-                      imagePath: widget.imagePath,
-                      width: width,
-                      height: height,
+                    child: ColoredBox(
+                      color: Colors.white,
+                      child: Column(
+                        children: [
+                          Container(
+                            height: topSafeHeight,
+                            width: double.infinity,
+                            color: topBgColor,
+                          ),
+                          Expanded(
+                            child: BlurPlaceholderImage(
+                              imagePath: widget.imagePath,
+                              width: width,
+                              height: innerHeight - topSafeHeight,
+                              fit: BoxFit.fitWidth,
+                              alignment: Alignment.topCenter,
+                            ),
+                          ),
+                          SizedBox(height: bottomSafeHeight),
+                        ],
+                      ),
                     ),
                   ),
                 ),
