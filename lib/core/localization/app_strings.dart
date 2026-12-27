@@ -83,8 +83,8 @@ class AppStrings {
       ? 'Un seul espace pour apprendre, s\'organiser et s\'entraider.'
       : 'One workspace to learn, organize, and collaborate.';
   String get showcaseSubtitle => isFr
-      ? 'Choisissez un module pour voir comment il se présente sur votre téléphone.'
-      : 'Select a module to preview how it looks on your phone.';
+      ? 'Découvrez comment Ngenou regroupe entraide étudiante, cours, organisation quotidienne et tuteur IA sur Android.'
+      : 'See how Ngenou unifies peer help, courses, daily planning, and an AI tutor on Android.';
   String get showcaseSubtitleDesktop => isFr
       ? 'Découvrez comment Ngenou regroupe entraide étudiante, cours, organisation quotidienne et tuteur IA sans vous disperser.'
       : 'See how Ngenou unifies peer help, courses, daily planning, and an AI tutor without distraction.';
@@ -161,6 +161,20 @@ class AppStrings {
   String get tabDesktopDailyCaption => isFr
       ? 'Hub Quotidien et Bilan de progression sur PC'
       : 'Desktop Daily hub and Progress analytics';
+
+  // Captions dédiées à l'aperçu Android / Mobile (alignées avec la v2.0.0)
+  String get tabMobileSocialCaption => isFr
+      ? 'Fil Découvrir sur Android : publications, questions et paramètres'
+      : 'Android Discover feed: posts, questions, and settings';
+  String get tabMobileCommunityCaption => isFr
+      ? 'Espace Communauté sur Android : groupes, amis et entraide'
+      : 'Android Community space: groups, friends, and peer help';
+  String get tabMobileCoursesCaption => isFr
+      ? 'Mes cours organisés en dossiers et Tuteur IA sur Android'
+      : 'Courses organized in folders and AI Tutor on Android';
+  String get tabMobileDailyCaption => isFr
+      ? 'Hub Quotidien, planning et Bilan de progression sur Android'
+      : 'Android Daily hub, planner, and Progress analytics';
 
   // Showcase Tabs
   String get tabTutorTitle =>
