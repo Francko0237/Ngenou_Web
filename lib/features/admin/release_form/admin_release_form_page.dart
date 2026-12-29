@@ -8,6 +8,7 @@ import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
+import '../widgets/admin_ui_components.dart';
 
 /// Formulaire de création / modification d'une version Ngenou
 /// Routes : /admin/releases/new et /admin/releases/:id/edit
@@ -653,432 +654,471 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     if (_isInitialLoading) {
       return const Scaffold(
         backgroundColor: AppColors.background,
-        body: Center(
-          child: CircularProgressIndicator(color: AppColors.cyan),
+        body: AdminAmbientBackdrop(
+          child: Center(
+            child: CircularProgressIndicator(color: AppColors.cyan),
+          ),
         ),
       );
     }
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: AppColors.card,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                color: AppColors.cyan.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                isEditing
-                    ? Icons.edit_note_rounded
-                    : Icons.add_circle_outline_rounded,
-                color: AppColors.cyan,
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              isEditing ? 'Modifier la version' : 'Créer une nouvelle version',
-              style: const TextStyle(
-                fontFamily: 'Fraunces',
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: AppColors.text,
-              ),
-            ),
-          ],
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.text),
-          onPressed: () => context.go('/admin'),
-          tooltip: 'Retour au tableau de bord',
-        ),
-        actions: [
-          // Bouton Enregistrer dans l'AppBar pour accès rapide
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-            child: ElevatedButton.icon(
-              onPressed: _isLoading ? null : _handleSave,
-              icon: _isLoading
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.background),
-                    )
-                  : const Icon(Icons.save_rounded, size: 18),
-              label: Text(
-                _isLoading
-                    ? _loadingLabel
-                    : (isEditing ? 'Mettre à jour' : 'Enregistrer'),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.cyan,
-                foregroundColor: AppColors.background,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
-              ),
+    final isMobile = Responsive.isMobile(context);
+    final isWide = MediaQuery.sizeOf(context).width >= 1020;
+    final currentVersion = _versionNameController.text.trim();
+
+    final infoSection = _buildCardSection(
+      title: 'Informations & Contenu',
+      subtitle: 'Textes rédigés en français, traduits automatiquement par l\'IA',
+      icon: Icons.edit_note_rounded,
+      iconColor: AppColors.cyan,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.cyan.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(
+              color: AppColors.cyan.withValues(alpha: 0.25),
             ),
           ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: Responsive.horizontalPadding(context),
-          vertical: 36,
+          child: const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.language_rounded,
+                color: AppColors.cyan,
+                size: 19,
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Saisissez vos textes en français : l\'IA génère automatiquement la version anglaise (FR → EN) à l\'enregistrement. Les captures d\'écran restent identiques dans les deux langues.',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    color: AppColors.textMuted,
+                    fontSize: 12.5,
+                    height: 1.45,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        child: ResponsiveContainer(
-          maxWidth: 960,
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Section 1 : Informations générales ──────────────────────
-                _buildCardSection(
-                  title: 'Informations de la version',
-                  icon: Icons.info_outline_rounded,
-                  iconColor: AppColors.cyan,
+        const SizedBox(height: 22),
+        if (isMobile) ...[
+          _fieldLabel('Nom de version (version_name) *'),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _versionNameController,
+            decoration: const InputDecoration(hintText: 'Ex: 2.1.0'),
+            validator: (val) => (val == null || val.trim().isEmpty)
+                ? 'Renseignez un nom de version'
+                : null,
+          ),
+          const SizedBox(height: 18),
+          _fieldLabel('Code de build (version_code) *'),
+          const SizedBox(height: 8),
+          TextFormField(
+            controller: _versionCodeController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              hintText: 'Ex: 5002',
+              helperText: 'Dernier existant : $_highestExistingVersionCode',
+            ),
+            validator: (val) =>
+                int.tryParse(val ?? '') == null ? 'Entier requis' : null,
+          ),
+        ] else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: AppColors.cyan.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                            color: AppColors.cyan.withValues(alpha: 0.25)),
-                      ),
-                      child: const Row(
-                        children: [
-                          Icon(Icons.language_rounded,
-                              color: AppColors.cyan, size: 18),
-                          SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              'Saisissez vos textes en français : l\'IA génère automatiquement la version anglaise à l\'enregistrement. Les captures d\'écran restent identiques dans les deux langues.',
-                              style: TextStyle(
-                                color: AppColors.textMuted,
-                                fontSize: 12.5,
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    _fieldLabel('Nom de version (version_name) *'),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _versionNameController,
+                      decoration: const InputDecoration(hintText: 'Ex: 2.1.0'),
+                      validator: (val) => (val == null || val.trim().isEmpty)
+                          ? 'Renseignez un nom de version'
+                          : null,
                     ),
-                    const SizedBox(height: 20),
-                    Row(
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _fieldLabel('Code de build (version_code) *'),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: _versionCodeController,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        hintText: 'Ex: 5002',
+                        helperText:
+                            'Dernier existant : $_highestExistingVersionCode',
+                      ),
+                      validator: (val) => int.tryParse(val ?? '') == null
+                          ? 'Entier requis'
+                          : null,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        const SizedBox(height: 20),
+        _fieldLabel('Titre de la mise à jour *'),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: _titleController,
+          decoration: const InputDecoration(
+            hintText:
+                'Ex: Mise à jour majeure : Ngenou Assets & Mode Hors-Ligne',
+          ),
+          validator: (val) => (val == null || val.trim().isEmpty)
+              ? 'Renseignez un titre pour cette mise à jour'
+              : null,
+        ),
+        const SizedBox(height: 20),
+        _fieldLabel('Notes de version / Changelog global *'),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: _notesController,
+          maxLines: 5,
+          decoration: const InputDecoration(
+            hintText: 'Décrivez les nouveautés clés de cette version...',
+          ),
+          validator: (val) => (val == null || val.trim().isEmpty)
+              ? 'Renseignez les notes de version'
+              : null,
+        ),
+      ],
+    );
+
+    final featuresSection = _buildCardSection(
+      title: 'Fonctionnalités (${_features.length})',
+      subtitle: 'Glissez pour réorganiser l\'ordre d\'affichage sur /nouveautes',
+      icon: Icons.auto_awesome_rounded,
+      iconColor: AppColors.cyan,
+      action: AdminActionButton(
+        icon: Icons.add_rounded,
+        label: 'Ajouter',
+        tooltip: 'Ajouter une fonctionnalité',
+        color: AppColors.cyan,
+        onPressed: () => _openFeatureEditorDialog(),
+      ),
+      children: [
+        if (_features.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0A1328),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.cardBorder),
+            ),
+            child: const Column(
+              children: [
+                Icon(
+                  Icons.auto_awesome_outlined,
+                  color: AppColors.textMuted,
+                  size: 36,
+                ),
+                SizedBox(height: 12),
+                Text(
+                  'Aucune fonctionnalité ajoutée.\nCliquez sur « Ajouter » pour illustrer cette version.',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    color: AppColors.textMuted,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          )
+        else
+          ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _features.length,
+            onReorderItem: (oldIndex, newIndex) {
+              setState(() {
+                final item = _features.removeAt(oldIndex);
+                _features.insert(newIndex, item);
+              });
+            },
+            itemBuilder: (ctx, index) {
+              final feat = _features[index];
+              return _buildFeatureItem(feat, index);
+            },
+          ),
+      ],
+    );
+
+    final publishSection = _buildCardSection(
+      title: 'Publication & Visibilité',
+      subtitle: 'Contrôlez la diffusion auprès des utilisateurs',
+      icon: Icons.tune_rounded,
+      iconColor: AppColors.success,
+      children: [
+        _buildSwitchTile(
+          title: 'Publier immédiatement',
+          subtitle:
+              'Visible sur ngenou.top/nouveautes et proposé en mise à jour.',
+          value: _isPublished,
+          onChanged: (val) => setState(() => _isPublished = val),
+          activeColor: AppColors.success,
+          icon: Icons.public_rounded,
+          iconColor: AppColors.success,
+        ),
+        const SizedBox(height: 12),
+        _buildSwitchTile(
+          title: 'Mise à jour obligatoire',
+          subtitle:
+              'Affiche un dialogue bloquant dans l\'application jusqu\'à mise à jour.',
+          value: _forceUpdate,
+          onChanged: (val) => setState(() => _forceUpdate = val),
+          activeColor: AppColors.error,
+          icon: Icons.warning_amber_rounded,
+          iconColor: AppColors.error,
+        ),
+      ],
+    );
+
+    final filesSection = _buildCardSection(
+      title: 'Fichiers par plateforme',
+      subtitle: 'Chaque plateforme est indépendante et optionnelle',
+      icon: Icons.cloud_upload_outlined,
+      iconColor: AppColors.gold,
+      children: [
+        _buildPlatformUploadRow(
+          platform: 'Android',
+          brand: PlatformBrand.android,
+          accentColor: const Color(0xFF3DDC84),
+          extensions: ['apk'],
+          urlController: _apkUrlController,
+          sizeController: _apkSizeController,
+          isUploading: _isUploadingApk,
+          sizePlaceholder: 'Ex: 43.7 MB',
+          urlPlaceholder: 'https://dl.ngenou.top/android/...',
+          onUpload: () => _pickAndUpload(
+            platform: 'android',
+            extensions: ['apk'],
+            urlController: _apkUrlController,
+            setUploading: (v) => setState(() => _isUploadingApk = v),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _buildPlatformUploadRow(
+          platform: 'Windows',
+          brand: PlatformBrand.windows,
+          accentColor: const Color(0xFF0078D4),
+          extensions: ['exe', 'msix', 'msi'],
+          urlController: _windowsUrlController,
+          sizeController: _windowsSizeController,
+          isUploading: _isUploadingWindows,
+          sizePlaceholder: 'Ex: 85 MB',
+          urlPlaceholder: 'https://dl.ngenou.top/windows/...',
+          onUpload: () => _pickAndUpload(
+            platform: 'windows',
+            extensions: ['exe', 'msix', 'msi'],
+            urlController: _windowsUrlController,
+            setUploading: (v) => setState(() => _isUploadingWindows = v),
+          ),
+        ),
+        const SizedBox(height: 14),
+        _buildPlatformUploadRow(
+          platform: 'Linux',
+          brand: PlatformBrand.linux,
+          accentColor: const Color(0xFFE2E8F0),
+          extensions: ['deb', 'AppImage', 'tar', 'gz'],
+          urlController: _linuxUrlController,
+          sizeController: _linuxSizeController,
+          isUploading: _isUploadingLinux,
+          sizePlaceholder: 'Ex: 70 MB',
+          urlPlaceholder: 'https://dl.ngenou.top/linux/...',
+          onUpload: () => _pickAndUpload(
+            platform: 'linux',
+            extensions: ['deb', 'AppImage', 'tar', 'gz'],
+            urlController: _linuxUrlController,
+            setUploading: (v) => setState(() => _isUploadingLinux = v),
+          ),
+        ),
+      ],
+    );
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: AdminAmbientBackdrop(
+        child: Column(
+          children: [
+            AdminTopBar(
+              title: isEditing ? 'Modifier la version' : 'Nouvelle version',
+              subtitle: isEditing && currentVersion.isNotEmpty
+                  ? 'Édition de v$currentVersion · Traduction IA automatique'
+                  : 'Création d\'une release · Traduction IA automatique',
+              onBack: () => context.go('/admin'),
+              backTooltip: 'Retour au tableau de bord',
+              actions: [
+                if (!isMobile) ...[
+                  AdminActionButton(
+                    icon: Icons.close_rounded,
+                    label: 'Annuler',
+                    tooltip: 'Annuler et revenir au tableau de bord',
+                    color: AppColors.textMuted,
+                    onPressed: () => context.go('/admin'),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                AdminGradientButton(
+                  label: _isLoading
+                      ? _loadingLabel
+                      : (isEditing ? 'Mettre à jour' : 'Enregistrer'),
+                  icon: Icons.save_rounded,
+                  isLoading: _isLoading,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 14 : 18,
+                    vertical: 9,
+                  ),
+                  borderRadius: 11,
+                  onPressed: _isLoading ? null : _handleSave,
+                ),
+              ],
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  vertical: isMobile ? 22 : 34,
+                ),
+                child: ResponsiveContainer(
+                  maxWidth: 1220,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 16 : 32,
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          flex: 6,
-                          child: Column(
+                        if (isWide)
+                          Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _fieldLabel('Nom de version (version_name) *'),
-                              const SizedBox(height: 8),
-                              TextFormField(
-                                controller: _versionNameController,
-                                decoration: const InputDecoration(
-                                    hintText: 'Ex: 1.2.0'),
-                                validator: (val) =>
-                                    (val == null || val.trim().isEmpty)
-                                        ? 'Renseignez un nom de version'
-                                        : null,
+                              Expanded(
+                                flex: 7,
+                                child: Column(
+                                  children: [
+                                    infoSection,
+                                    const SizedBox(height: 24),
+                                    featuresSection,
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 24),
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  children: [
+                                    publishSection,
+                                    const SizedBox(height: 24),
+                                    filesSection,
+                                  ],
+                                ),
                               ),
                             ],
+                          )
+                        else ...[
+                          infoSection,
+                          const SizedBox(height: 22),
+                          publishSection,
+                          const SizedBox(height: 22),
+                          filesSection,
+                          const SizedBox(height: 22),
+                          featuresSection,
+                        ],
+                        const SizedBox(height: 28),
+
+                        // Barre d'actions inférieure
+                        Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0E1830),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: AppColors.cardBorder),
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          flex: 4,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Wrap(
+                            spacing: 14,
+                            runSpacing: 12,
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              _fieldLabel('Code de build (version_code) *'),
-                              const SizedBox(height: 8),
-                              TextFormField(
-                                controller: _versionCodeController,
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  hintText: 'Ex: 12',
-                                  helperText:
-                                      'Dernier existant : $_highestExistingVersionCode',
-                                ),
-                                validator: (val) =>
-                                    int.tryParse(val ?? '') == null
-                                        ? 'Entier requis'
-                                        : null,
+                              const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.language_rounded,
+                                    color: AppColors.cyan,
+                                    size: 17,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    'Traduction anglaise vérifiée à la sauvegarde',
+                                    style: TextStyle(
+                                      fontFamily: 'Manrope',
+                                      color: AppColors.textMuted,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Wrap(
+                                spacing: 12,
+                                runSpacing: 10,
+                                children: [
+                                  AdminActionButton(
+                                    icon: Icons.arrow_back_rounded,
+                                    label: 'Annuler',
+                                    tooltip: 'Annuler',
+                                    color: AppColors.textMuted,
+                                    onPressed: () => context.go('/admin'),
+                                  ),
+                                  AdminGradientButton(
+                                    label: _isLoading
+                                        ? _loadingLabel
+                                        : (isEditing
+                                            ? 'Mettre à jour la version'
+                                            : 'Enregistrer la version'),
+                                    icon: Icons.save_rounded,
+                                    isLoading: _isLoading,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 24,
+                                      vertical: 13,
+                                    ),
+                                    borderRadius: 12,
+                                    onPressed: _isLoading ? null : _handleSave,
+                                  ),
+                                ],
                               ),
                             ],
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
-                    _fieldLabel('Titre de la mise à jour *'),
-                    const SizedBox(height: 8),
-                    TextFormField(
-                      controller: _titleController,
-                      decoration: const InputDecoration(
-                        hintText:
-                            'Ex: Mise à jour majeure : Ngenou Assets & Mode Hors-Ligne',
-                      ),
-                      validator: (val) => (val == null || val.trim().isEmpty)
-                          ? 'Renseignez un titre pour cette mise à jour'
-                          : null,
-                    ),
-                    const SizedBox(height: 20),
-                    _fieldLabel('Notes de version / Changelog global *'),
-                    const SizedBox(height: 8),
-                    TextFormField(
-                      controller: _notesController,
-                      maxLines: 4,
-                      decoration: const InputDecoration(
-                        hintText:
-                            'Décrivez les nouveautés clés de cette version...',
-                      ),
-                      validator: (val) => (val == null || val.trim().isEmpty)
-                          ? 'Renseignez les notes de version'
-                          : null,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-
-                // ── Section 2 : Fichiers par plateforme ─────────────────────
-                _buildCardSection(
-                  title: 'Fichiers de téléchargement par plateforme',
-                  icon: Icons.cloud_upload_outlined,
-                  iconColor: AppColors.gold,
-                  subtitle:
-                      'Chaque plateforme est indépendante. Renseignez uniquement celles disponibles.',
-                  children: [
-                    // Android
-                    _buildPlatformUploadRow(
-                      platform: 'Android',
-                      brand: PlatformBrand.android,
-                      accentColor: const Color(0xFF3DDC84),
-                      extensions: ['apk'],
-                      urlController: _apkUrlController,
-                      sizeController: _apkSizeController,
-                      isUploading: _isUploadingApk,
-                      sizePlaceholder: 'Ex: 52 MB',
-                      urlPlaceholder: 'https://example.com/Ngenou.apk',
-                      onUpload: () => _pickAndUpload(
-                        platform: 'android',
-                        extensions: ['apk'],
-                        urlController: _apkUrlController,
-                        setUploading: (v) =>
-                            setState(() => _isUploadingApk = v),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    _buildDivider(),
-                    const SizedBox(height: 20),
-
-                    // Windows
-                    _buildPlatformUploadRow(
-                      platform: 'Windows',
-                      brand: PlatformBrand.windows,
-                      accentColor: const Color(0xFF0078D4),
-                      extensions: ['exe', 'msix', 'msi'],
-                      urlController: _windowsUrlController,
-                      sizeController: _windowsSizeController,
-                      isUploading: _isUploadingWindows,
-                      sizePlaceholder: 'Ex: 85 MB',
-                      urlPlaceholder: 'https://example.com/NgenouSetup.exe',
-                      onUpload: () => _pickAndUpload(
-                        platform: 'windows',
-                        extensions: ['exe', 'msix', 'msi'],
-                        urlController: _windowsUrlController,
-                        setUploading: (v) =>
-                            setState(() => _isUploadingWindows = v),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    _buildDivider(),
-                    const SizedBox(height: 20),
-
-                    // Linux
-                    _buildPlatformUploadRow(
-                      platform: 'Linux',
-                      brand: PlatformBrand.linux,
-                      accentColor: const Color(0xFFE2E8F0),
-                      extensions: ['deb', 'AppImage', 'tar', 'gz'],
-                      urlController: _linuxUrlController,
-                      sizeController: _linuxSizeController,
-                      isUploading: _isUploadingLinux,
-                      sizePlaceholder: 'Ex: 70 MB',
-                      urlPlaceholder: 'https://example.com/Ngenou.AppImage',
-                      onUpload: () => _pickAndUpload(
-                        platform: 'linux',
-                        extensions: ['deb', 'AppImage', 'tar', 'gz'],
-                        urlController: _linuxUrlController,
-                        setUploading: (v) =>
-                            setState(() => _isUploadingLinux = v),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-
-                // ── Section 3 : Options de publication ──────────────────────
-                _buildCardSection(
-                  title: 'Options de publication',
-                  icon: Icons.tune_rounded,
-                  iconColor: AppColors.error,
-                  children: [
-                    _buildSwitchTile(
-                      title: 'Mise à jour obligatoire (force_update)',
-                      subtitle:
-                          'Si activé, l\'application mobile affichera un dialogue bloquant invitant à mettre à jour.',
-                      value: _forceUpdate,
-                      onChanged: (val) => setState(() => _forceUpdate = val),
-                      activeColor: AppColors.error,
-                      icon: Icons.warning_amber_rounded,
-                      iconColor: AppColors.error,
-                    ),
-                    const SizedBox(height: 4),
-                    const Divider(color: AppColors.cardBorder, height: 32),
-                    _buildSwitchTile(
-                      title: 'Publier immédiatement (is_published)',
-                      subtitle:
-                          'Si désactivé, la version reste en brouillon et est invisible pour le public.',
-                      value: _isPublished,
-                      onChanged: (val) => setState(() => _isPublished = val),
-                      activeColor: AppColors.success,
-                      icon: Icons.public_rounded,
-                      iconColor: AppColors.success,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-
-                // ── Section 4 : Fonctionnalités ──────────────────────────────
-                _buildCardSection(
-                  title:
-                      'Fonctionnalités de cette version (${_features.length})',
-                  icon: Icons.auto_awesome_rounded,
-                  iconColor: AppColors.cyan,
-                  action: ElevatedButton.icon(
-                    onPressed: () => _openFeatureEditorDialog(),
-                    icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('Ajouter'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.cyan.withValues(alpha: 0.15),
-                      foregroundColor: AppColors.cyan,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10)),
-                    ),
                   ),
-                  children: [
-                    if (_features.isEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(28),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF070E20),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.cardBorder),
-                        ),
-                        child: const Center(
-                          child: Column(
-                            children: [
-                              Icon(Icons.auto_awesome_outlined,
-                                  color: AppColors.textMuted, size: 40),
-                              SizedBox(height: 12),
-                              Text(
-                                'Aucune fonctionnalité ajoutée.\nCliquez sur "Ajouter" pour illustrer cette version.',
-                                style: TextStyle(
-                                    color: AppColors.textMuted, height: 1.5),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    else
-                      ReorderableListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: _features.length,
-                        onReorderItem: (oldIndex, newIndex) {
-                          setState(() {
-                            final item = _features.removeAt(oldIndex);
-                            _features.insert(newIndex, item);
-                          });
-                        },
-                        itemBuilder: (ctx, index) {
-                          final feat = _features[index];
-                          return _buildFeatureItem(feat, index);
-                        },
-                      ),
-                  ],
                 ),
-                const SizedBox(height: 40),
-
-                // ── Boutons d'action bas de page ─────────────────────────────
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () => context.go('/admin'),
-                      icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                      label: const Text('Annuler'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textMuted,
-                        side: const BorderSide(color: AppColors.cardBorder),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 16),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    ElevatedButton.icon(
-                      onPressed: _isLoading ? null : _handleSave,
-                      icon: _isLoading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: AppColors.background,
-                              ),
-                            )
-                          : const Icon(Icons.save_rounded, size: 20),
-                      label: Text(
-                        _isLoading
-                            ? _loadingLabel
-                            : (isEditing
-                                ? 'Mettre à jour la version'
-                                : 'Enregistrer la version'),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 32, vertical: 18),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -1088,7 +1128,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   // Widgets utilitaires
   // -------------------------------------------------------------------------
 
-  /// Ligne d'upload pour une plateforme (URL + bouton upload + champ taille)
+  /// Carte d'upload compacte pour une plateforme (URL + bouton upload + taille)
   Widget _buildPlatformUploadRow({
     required String platform,
     required PlatformBrand brand,
@@ -1101,160 +1141,180 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     required String urlPlaceholder,
     required VoidCallback onUpload,
   }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // En-tête plateforme
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: accentColor.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: PlatformLogo(
-                platform: brand,
-                color: accentColor,
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              platform,
-              style: const TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: AppColors.text,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: accentColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: accentColor.withValues(alpha: 0.3)),
-              ),
-              child: Text(
-                extensions.map((e) => '.$e').join(' / '),
-                style: TextStyle(
-                  fontSize: 10,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A1328),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(
+                    color: accentColor.withValues(alpha: 0.28),
+                  ),
+                ),
+                child: PlatformLogo(
+                  platform: brand,
                   color: accentColor,
-                  fontWeight: FontWeight.w600,
+                  size: 18,
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-
-        // URL + bouton upload
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextField(
-                controller: urlController,
-                decoration: InputDecoration(
-                  hintText: urlPlaceholder,
-                  prefixIcon: const Icon(Icons.link_rounded,
-                      color: AppColors.textMuted, size: 18),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+              const SizedBox(width: 10),
+              Text(
+                platform,
+                style: const TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.text,
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            SizedBox(
-              height: 50,
-              child: ElevatedButton.icon(
-                onPressed: isUploading ? null : onUpload,
-                icon: isUploading
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.upload_file_rounded, size: 18),
-                label: Text(isUploading ? 'Upload...' : 'Uploader'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: accentColor.withValues(alpha: 0.15),
-                  foregroundColor: accentColor,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2.5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: accentColor.withValues(alpha: 0.28),
+                    ),
+                  ),
+                  child: Text(
+                    extensions.map((e) => '.$e').join(' / '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 10,
+                      color: accentColor,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-
-        // Champ taille
-        Row(
-          children: [
-            const Icon(Icons.straighten_rounded,
-                color: AppColors.textMuted, size: 16),
-            const SizedBox(width: 8),
-            Expanded(
-              child: SizedBox(
-                width: 200,
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
                 child: TextField(
-                  controller: sizeController,
+                  controller: urlController,
+                  style: const TextStyle(color: AppColors.text, fontSize: 13),
                   decoration: InputDecoration(
-                    hintText: sizePlaceholder,
+                    hintText: urlPlaceholder,
                     hintStyle: const TextStyle(
-                        color: AppColors.textMuted, fontSize: 13),
-                    prefixText: 'Taille :  ',
-                    prefixStyle: const TextStyle(
-                        color: AppColors.textMuted,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600),
+                      color: AppColors.textMuted,
+                      fontSize: 12.5,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.link_rounded,
+                      color: AppColors.textMuted,
+                      size: 17,
+                    ),
                     contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 12),
+                      horizontal: 12,
+                      vertical: 11,
+                    ),
                     isDense: true,
                   ),
-                  style: const TextStyle(color: AppColors.text, fontSize: 13),
                 ),
               ),
+              const SizedBox(width: 8),
+              AdminActionButton(
+                icon: isUploading
+                    ? Icons.hourglass_top_rounded
+                    : Icons.upload_file_rounded,
+                label: isUploading ? 'Envoi...' : 'Uploader',
+                tooltip: 'Téléverser le fichier $platform',
+                color: accentColor,
+                onPressed: isUploading ? null : onUpload,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: sizeController,
+            style: const TextStyle(color: AppColors.text, fontSize: 13),
+            decoration: InputDecoration(
+              hintText: sizePlaceholder,
+              hintStyle: const TextStyle(
+                color: AppColors.textMuted,
+                fontSize: 12.5,
+              ),
+              prefixIcon: const Icon(
+                Icons.straighten_rounded,
+                color: AppColors.textMuted,
+                size: 16,
+              ),
+              prefixText: 'Taille : ',
+              prefixStyle: const TextStyle(
+                color: AppColors.textMuted,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 11,
+              ),
+              isDense: true,
             ),
-          ],
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildFeatureItem(ReleaseFeature feat, int index) {
+    final hasEn = (feat.titleEn ?? '').trim().isNotEmpty;
+
     return Container(
       key: ValueKey('feat_${feat.title}_$index'),
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF070E20),
+        color: const Color(0xFF0A1328),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Row(
         children: [
-          const Icon(Icons.drag_indicator_rounded, color: AppColors.textMuted),
+          const Icon(
+            Icons.drag_indicator_rounded,
+            color: AppColors.textMuted,
+            size: 20,
+          ),
           const SizedBox(width: 10),
           if (feat.effectiveImageUrls.isNotEmpty) ...[
             Stack(
               clipBehavior: Clip.none,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(9),
                   child: Image.network(
                     feat.firstImageUrl!,
                     width: 48,
                     height: 48,
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => const Icon(
-                        Icons.image_not_supported_rounded,
-                        size: 32,
-                        color: AppColors.textMuted),
+                      Icons.image_not_supported_rounded,
+                      size: 32,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ),
                 if (feat.effectiveImageUrls.length > 1)
@@ -1263,7 +1323,9 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     bottom: -4,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 5, vertical: 1),
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.cyan,
                         borderRadius: BorderRadius.circular(10),
@@ -1286,33 +1348,59 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  feat.title,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700, color: AppColors.text),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        feat.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Manrope',
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.text,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                    ),
+                    if (hasEn) ...[
+                      const SizedBox(width: 8),
+                      const AdminStatusPill(
+                        label: 'EN',
+                        color: AppColors.indigo,
+                        icon: Icons.language_rounded,
+                      ),
+                    ],
+                  ],
                 ),
                 const SizedBox(height: 4),
                 Text(
                   feat.body,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style:
-                      const TextStyle(color: AppColors.textMuted, fontSize: 12),
+                  style: const TextStyle(
+                    fontFamily: 'Manrope',
+                    color: AppColors.textMuted,
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
                 ),
               ],
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.edit_outlined,
-                color: AppColors.cyan, size: 20),
-            onPressed: () => _openFeatureEditorDialog(feat, index),
+          const SizedBox(width: 8),
+          AdminActionButton(
+            icon: Icons.edit_outlined,
             tooltip: 'Modifier',
+            color: AppColors.cyan,
+            onPressed: () => _openFeatureEditorDialog(feat, index),
           ),
-          IconButton(
-            icon: const Icon(Icons.delete_outline,
-                color: AppColors.error, size: 20),
-            onPressed: () => setState(() => _features.removeAt(index)),
+          const SizedBox(width: 6),
+          AdminActionButton(
+            icon: Icons.delete_outline_rounded,
             tooltip: 'Supprimer',
+            color: AppColors.error,
+            onPressed: () => setState(() => _features.removeAt(index)),
           ),
         ],
       ),
@@ -1328,49 +1416,77 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     required IconData icon,
     required Color iconColor,
   }) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: iconColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(10),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 170),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: value
+            ? activeColor.withValues(alpha: 0.08)
+            : const Color(0xFF0A1328),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: value
+              ? activeColor.withValues(alpha: 0.38)
+              : AppColors.cardBorder,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(9),
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: iconColor, size: 19),
           ),
-          child: Icon(icon, color: iconColor, size: 20),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
                   style: const TextStyle(
-                      fontWeight: FontWeight.w600, color: AppColors.text)),
-              const SizedBox(height: 2),
-              Text(subtitle,
+                    fontFamily: 'Manrope',
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.text,
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
                   style: const TextStyle(
-                      color: AppColors.textMuted, fontSize: 12.5)),
-            ],
+                    fontFamily: 'Manrope',
+                    color: AppColors.textMuted,
+                    fontSize: 12,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Switch(
-          value: value,
-          onChanged: onChanged,
-          activeThumbColor: activeColor,
-        ),
-      ],
+          const SizedBox(width: 10),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeThumbColor: activeColor,
+          ),
+        ],
+      ),
     );
   }
 
   static Widget _fieldLabel(String text) => Text(
         text,
         style: const TextStyle(
-            fontWeight: FontWeight.w600, color: AppColors.text, fontSize: 13.5),
+          fontFamily: 'Manrope',
+          fontWeight: FontWeight.w600,
+          color: AppColors.text,
+          fontSize: 13,
+        ),
       );
-
-  static Widget _buildDivider() =>
-      const Divider(color: AppColors.cardBorder, height: 1);
 
   Widget _buildCardSection({
     required String title,
@@ -1380,58 +1496,60 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     String? subtitle,
     Widget? action,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
+    return AdminSurfaceCard(
+      padding: const EdgeInsets.all(24),
+      borderRadius: 20,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: iconColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(icon, color: iconColor, size: 20),
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.13),
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(
+                    color: iconColor.withValues(alpha: 0.25),
                   ),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                ),
+                child: Icon(icon, color: iconColor, size: 19),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 2),
                       Text(
-                        title,
+                        subtitle,
                         style: const TextStyle(
                           fontFamily: 'Manrope',
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.text,
+                          color: AppColors.textMuted,
+                          fontSize: 12,
                         ),
                       ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle,
-                          style: const TextStyle(
-                              color: AppColors.textMuted, fontSize: 12),
-                        ),
-                      ],
                     ],
-                  ),
-                ],
+                  ],
+                ),
               ),
-              if (action != null) action,
+              if (action != null) ...[
+                const SizedBox(width: 10),
+                action,
+              ],
             ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
           ...children,
         ],
       ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../widgets/admin_ui_components.dart';
 
 /// Écran de connexion sécurisé de l'espace d'administration (/admin/login)
 class AdminLoginPage extends ConsumerStatefulWidget {
@@ -253,328 +254,445 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Container(
-              padding: const EdgeInsets.all(36),
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.cardBorder, width: 1.5),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.5),
-                    blurRadius: 40,
-                    offset: const Offset(0, 16),
-                  ),
-                ],
-              ),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // En-tête
-                    Center(
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppColors.cyan.withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Image.asset(
-                          'assets/images/logo.png',
-                          width: 48,
-                          height: 48,
-                          errorBuilder: (_, __, ___) => const Icon(
-                            Icons.lock_rounded,
-                            color: AppColors.cyan,
-                            size: 36,
-                          ),
-                        ),
+      body: AdminAmbientBackdrop(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(26),
+                      border: Border.all(
+                        color: AppColors.cardBorder,
+                        width: 1.2,
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Center(
-                      child: Text(
-                        'Espace Administration',
-                        style: TextStyle(
-                          fontFamily: 'Fraunces',
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.text,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.48),
+                          blurRadius: 48,
+                          offset: const Offset(0, 20),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Center(
-                      child: Text(
-                        'Gestion des versions et fonctionnalités Ngenou',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.textMuted,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 28),
-
-                    // Message d'erreur
-                    if (_errorMessage != null) ...[
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.error.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.error.withValues(alpha: 0.4),
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.error_outline_rounded,
-                              color: AppColors.error,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                _errorMessage!,
-                                style: const TextStyle(
-                                  color: AppColors.error,
-                                  fontSize: 13,
-                                  height: 1.4,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-
-                    // Bouton Google Sign-In
-                    OutlinedButton(
-                      onPressed: isBusy ? null : _handleGoogleLogin,
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                          horizontal: 18,
-                        ),
-                        backgroundColor: Colors.white,
-                        foregroundColor: const Color(0xFF1F2937),
-                        disabledBackgroundColor:
-                            Colors.white.withValues(alpha: 0.6),
-                        side: BorderSide(
-                          color: AppColors.cardBorder.withValues(alpha: 0.7),
-                          width: 1,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: (_isGoogleLoading || _isCheckingSession)
-                          ? const Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2.2,
-                                    color: Color(0xFF1F2937),
-                                  ),
-                                ),
-                                SizedBox(width: 12),
-                                Text(
-                                  'Connexion en cours…',
-                                  style: TextStyle(
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF1F2937),
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CustomPaint(
-                                  size: const Size(20, 20),
-                                  painter: _GoogleLogoPainter(),
-                                ),
-                                const SizedBox(width: 12),
-                                const Text(
-                                  'Continuer avec Google',
-                                  style: TextStyle(
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF1F2937),
-                                  ),
-                                ),
-                              ],
-                            ),
-                    ),
-                    const SizedBox(height: 22),
-
-                    // Séparateur "ou"
-                    const Row(
-                      children: [
-                        Expanded(
-                          child: Divider(
-                            color: AppColors.cardBorder,
-                            thickness: 1,
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 14),
-                          child: Text(
-                            'OU',
-                            style: TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Divider(
-                            color: AppColors.cardBorder,
-                            thickness: 1,
-                          ),
+                        BoxShadow(
+                          color: AppColors.cyan.withValues(alpha: 0.08),
+                          blurRadius: 36,
+                          offset: const Offset(0, -6),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 22),
-
-                    // Champ Email
-                    const Text(
-                      'Adresse email administrateur',
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      enabled: !isBusy && !isLocked,
-                      decoration: const InputDecoration(
-                        hintText: 'admin@ngenou.com',
-                        prefixIcon: Icon(Icons.email_outlined,
-                            color: AppColors.textMuted, size: 20),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Veuillez renseigner votre adresse email';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Format d\'email invalide';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Champ Mot de passe
-                    const Text(
-                      'Mot de passe',
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      enabled: !isBusy && !isLocked,
-                      decoration: InputDecoration(
-                        hintText: '••••••••••••',
-                        prefixIcon: const Icon(Icons.lock_outline_rounded,
-                            color: AppColors.textMuted, size: 20),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined,
-                            color: AppColors.textMuted,
-                            size: 20,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(25),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Liseré supérieur dégradé Ngenou (cyan -> or)
+                          Container(
+                            height: 3.5,
+                            decoration: const BoxDecoration(
+                              gradient: AppColors.brandGradient,
+                            ),
                           ),
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Veuillez renseigner votre mot de passe';
-                        }
-                        return null;
-                      },
-                      onFieldSubmitted: (_) => _handleLogin(),
-                    ),
-                    const SizedBox(height: 28),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(34, 34, 34, 30),
+                            child: Form(
+                              key: _formKey,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  // Logo dans anneau dégradé
+                                  Center(
+                                    child: Container(
+                                      padding: const EdgeInsets.all(2.5),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            AppColors.cyan
+                                                .withValues(alpha: 0.7),
+                                            AppColors.gold
+                                                .withValues(alpha: 0.65),
+                                          ],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColors.cyan
+                                                .withValues(alpha: 0.2),
+                                            blurRadius: 24,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Container(
+                                        padding: const EdgeInsets.all(14),
+                                        decoration: const BoxDecoration(
+                                          color: Color(0xFF0B1426),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Image.asset(
+                                          'assets/images/logo.png',
+                                          width: 44,
+                                          height: 44,
+                                          errorBuilder: (_, __, ___) =>
+                                              const Icon(
+                                            Icons.lock_rounded,
+                                            color: AppColors.cyan,
+                                            size: 32,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 18),
+                                  Center(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 11,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.gold
+                                            .withValues(alpha: 0.11),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                        border: Border.all(
+                                          color: AppColors.gold
+                                              .withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.shield_outlined,
+                                            color: AppColors.gold,
+                                            size: 12.5,
+                                          ),
+                                          SizedBox(width: 6),
+                                          Text(
+                                            'ADMIN CONSOLE',
+                                            style: TextStyle(
+                                              fontFamily: 'Manrope',
+                                              color: AppColors.gold,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: 1.1,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  const Center(
+                                    child: Text(
+                                      'Espace Administration',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontFamily: 'Fraunces',
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.text,
+                                        letterSpacing: -0.4,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const Center(
+                                    child: Text(
+                                      'Gérez les versions, la traduction IA et les avis utilisateurs de Ngenou.',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontFamily: 'Manrope',
+                                        color: AppColors.textMuted,
+                                        fontSize: 13.5,
+                                        height: 1.45,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 28),
 
-                    // Bouton de connexion email/mot de passe
-                    ElevatedButton(
-                      onPressed: (isBusy || isLocked) ? null : _handleLogin,
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 18),
-                        backgroundColor: AppColors.cyan,
-                        foregroundColor: AppColors.background,
-                        disabledBackgroundColor: AppColors.cardBorder,
-                      ),
-                      child: _isLoading
-                          ? const SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: AppColors.background,
-                              ),
-                            )
-                          : Text(
-                              isLocked
-                                  ? 'Bloqué ($_lockoutSeconds s)'
-                                  : 'Se connecter',
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
+                                  // Message d'erreur
+                                  if (_errorMessage != null) ...[
+                                    Container(
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.error
+                                            .withValues(alpha: 0.12),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: AppColors.error
+                                              .withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          const Icon(
+                                            Icons.error_outline_rounded,
+                                            color: AppColors.error,
+                                            size: 19,
+                                          ),
+                                          const SizedBox(width: 10),
+                                          Expanded(
+                                            child: Text(
+                                              _errorMessage!,
+                                              style: const TextStyle(
+                                                fontFamily: 'Manrope',
+                                                color: AppColors.error,
+                                                fontSize: 13,
+                                                height: 1.4,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 20),
+                                  ],
+
+                                  // Bouton Google Sign-In
+                                  OutlinedButton(
+                                    onPressed: isBusy ? null : _handleGoogleLogin,
+                                    style: OutlinedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 15,
+                                        horizontal: 18,
+                                      ),
+                                      backgroundColor: Colors.white,
+                                      foregroundColor: const Color(0xFF1F2937),
+                                      disabledBackgroundColor:
+                                          Colors.white.withValues(alpha: 0.65),
+                                      side: BorderSide(
+                                        color: Colors.white
+                                            .withValues(alpha: 0.85),
+                                        width: 1,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                    ),
+                                    child: (_isGoogleLoading ||
+                                            _isCheckingSession)
+                                        ? const Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              SizedBox(
+                                                width: 18,
+                                                height: 18,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth: 2.2,
+                                                  color: Color(0xFF1F2937),
+                                                ),
+                                              ),
+                                              SizedBox(width: 12),
+                                              Text(
+                                                'Connexion en cours…',
+                                                style: TextStyle(
+                                                  fontFamily: 'Manrope',
+                                                  fontSize: 14.5,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xFF1F2937),
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        : Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              CustomPaint(
+                                                size: const Size(20, 20),
+                                                painter: _GoogleLogoPainter(),
+                                              ),
+                                              const SizedBox(width: 12),
+                                              const Text(
+                                                'Continuer avec Google',
+                                                style: TextStyle(
+                                                  fontFamily: 'Manrope',
+                                                  fontSize: 14.5,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xFF1F2937),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                  ),
+                                  const SizedBox(height: 22),
+
+                                  // Séparateur "OU"
+                                  const Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(
+                                          color: AppColors.cardBorder,
+                                          thickness: 1,
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 14),
+                                        child: Text(
+                                          'OU PAR EMAIL',
+                                          style: TextStyle(
+                                            fontFamily: 'Manrope',
+                                            color: AppColors.textMuted,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: 1.0,
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(
+                                          color: AppColors.cardBorder,
+                                          thickness: 1,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 20),
+
+                                  // Champ Email
+                                  const Text(
+                                    'Adresse email administrateur',
+                                    style: TextStyle(
+                                      fontFamily: 'Manrope',
+                                      color: AppColors.text,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextFormField(
+                                    controller: _emailController,
+                                    keyboardType: TextInputType.emailAddress,
+                                    enabled: !isBusy && !isLocked,
+                                    decoration: const InputDecoration(
+                                      hintText: 'admin@ngenou.com',
+                                      prefixIcon: Icon(
+                                        Icons.email_outlined,
+                                        color: AppColors.textMuted,
+                                        size: 19,
+                                      ),
+                                    ),
+                                    validator: (value) {
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
+                                        return 'Veuillez renseigner votre adresse email';
+                                      }
+                                      if (!value.contains('@')) {
+                                        return 'Format d\'email invalide';
+                                      }
+                                      return null;
+                                    },
+                                  ),
+                                  const SizedBox(height: 18),
+
+                                  // Champ Mot de passe
+                                  const Text(
+                                    'Mot de passe',
+                                    style: TextStyle(
+                                      fontFamily: 'Manrope',
+                                      color: AppColors.text,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextFormField(
+                                    controller: _passwordController,
+                                    obscureText: _obscurePassword,
+                                    enabled: !isBusy && !isLocked,
+                                    decoration: InputDecoration(
+                                      hintText: '••••••••••••',
+                                      prefixIcon: const Icon(
+                                        Icons.lock_outline_rounded,
+                                        color: AppColors.textMuted,
+                                        size: 19,
+                                      ),
+                                      suffixIcon: IconButton(
+                                        icon: Icon(
+                                          _obscurePassword
+                                              ? Icons.visibility_off_outlined
+                                              : Icons.visibility_outlined,
+                                          color: AppColors.textMuted,
+                                          size: 19,
+                                        ),
+                                        onPressed: () {
+                                          setState(() {
+                                            _obscurePassword =
+                                                !_obscurePassword;
+                                          });
+                                        },
+                                      ),
+                                    ),
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return 'Veuillez renseigner votre mot de passe';
+                                      }
+                                      return null;
+                                    },
+                                    onFieldSubmitted: (_) => _handleLogin(),
+                                  ),
+                                  const SizedBox(height: 26),
+
+                                  // Bouton principal dégradé Ngenou
+                                  AdminGradientButton(
+                                    label: isLocked
+                                        ? 'Bloqué ($_lockoutSeconds s)'
+                                        : 'Se connecter',
+                                    icon: isLocked
+                                        ? Icons.lock_clock_rounded
+                                        : Icons.login_rounded,
+                                    isLoading: _isLoading,
+                                    expand: true,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 16,
+                                    ),
+                                    borderRadius: 14,
+                                    onPressed: (isBusy || isLocked)
+                                        ? null
+                                        : _handleLogin,
+                                  ),
+                                ],
                               ),
                             ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    // Lien retour discret
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: () => context.go('/'),
-                        icon: const Icon(Icons.arrow_back_rounded,
-                            size: 16, color: AppColors.textMuted),
-                        label: const Text(
-                          'Retour au site public',
-                          style: TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 13,
                           ),
-                        ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 18),
+                  // Lien retour discret sous la carte
+                  TextButton.icon(
+                    onPressed: () => context.go('/'),
+                    icon: const Icon(
+                      Icons.arrow_back_rounded,
+                      size: 16,
+                      color: AppColors.textMuted,
+                    ),
+                    label: const Text(
+                      'Retour au site public ngenou.top',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        color: AppColors.textMuted,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
