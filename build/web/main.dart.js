@@ -108122,7 +108122,7 @@ A.JH.prototype={
 a9(){return new A.Zi()}}
 A.Zi.prototype={
 H(a){var s=this,r=null,q=s.a.c,p=s.d?B.fV.I(0.6):B.x,o=A.a7(10)
-return A.cL(A.cT(r,A.dR(A.d5(B.Xl,s.d?B.N:B.N.I(0.85),r,24),B.j,r,B.P,new A.a5(p,r,r,o,r,r,B.r),B.S,r,r,r,B.dw,r),B.W,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,q,r,r,r,r,r,r,r,r,r,!1,B.an),B.ao,r,new A.aCH(s),new A.aCI(s),r)}}
+return A.cL(A.cT(r,A.dR(A.d5(B.Xm,s.d?B.N:B.N.I(0.85),r,24),B.j,r,B.P,new A.a5(p,r,r,o,r,r,B.r),B.S,r,r,r,B.dw,r),B.W,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,q,r,r,r,r,r,r,r,r,r,!1,B.an),B.ao,r,new A.aCH(s),new A.aCI(s),r)}}
 A.aCH.prototype={
 $1(a){var s=this.a
 return s.L(new A.aCG(s))},
@@ -108141,7 +108141,7 @@ A.AT.prototype={
 H(a){var s,r=this,q=null,p=B.Te.I(0.96),o=A.bE(B.ab.I(0.6),1),n=A.af(q,q,B.j,q,q,new A.a5(B.ab.I(1),q,q,A.a7(2),q,q,B.r),q,4,q,q,q,q,q,36),m=t.p,l=A.aG(A.b([A.S("Navigation",q,q,q,B.ajW,q,q),B.xo],m),B.o,B.cG,B.m,0),k=r.c.a===B.a3,j=k?"Aper\xe7u de l'application":"App Preview",i=k?"Fonctionnalit\xe9s":"Features",h=k?"Nouveaut\xe9s & Mises \xe0 jour":"Updates & What's New"
 k=k?"Confidentialit\xe9 & CGU":"Privacy & Terms"
 s=A.a7(16)
-return A.pc(B.jS,A.aap(A.af(q,A.v0(!0,new A.aL(B.ch,A.aw(A.b([n,B.bH,new A.aL(B.Vi,l,q),new A.oE(B.Xo,j,B.p,new A.aK4(r),q),new A.oE(B.wS,i,B.ap,new A.aK5(r),q),new A.oE(B.wY,h,B.p,new A.aK6(r),q),new A.oE(B.Xe,"FAQ",B.ap,new A.aK7(r),q),new A.oE(B.Xp,k,B.y,new A.aK8(r),q),B.b_,A.cM(A.af(q,B.pa,B.j,q,q,new A.a5(q,q,A.bE(B.ab.I(0.5),1),s,q,q,B.r),q,q,q,q,B.pn,q,q,q),q,1/0),B.bH],m),B.o,q,B.h,B.U),q),B.aE,!0),B.j,q,q,new A.a5(p,q,o,B.jS,q,q,B.r),q,q,q,q,q,q,q,q),!0,new A.po(24,24,q)))}}
+return A.pc(B.jS,A.aap(A.af(q,A.v0(!0,new A.aL(B.ch,A.aw(A.b([n,B.bH,new A.aL(B.Vi,l,q),new A.oE(B.Xp,j,B.p,new A.aK4(r),q),new A.oE(B.wS,i,B.ap,new A.aK5(r),q),new A.oE(B.wY,h,B.p,new A.aK6(r),q),new A.oE(B.Xe,"FAQ",B.ap,new A.aK7(r),q),new A.oE(B.Xq,k,B.y,new A.aK8(r),q),B.b_,A.cM(A.af(q,B.pa,B.j,q,q,new A.a5(q,q,A.bE(B.ab.I(0.5),1),s,q,q,B.r),q,q,q,q,B.pn,q,q,q),q,1/0),B.bH],m),B.o,q,B.h,B.U),q),B.aE,!0),B.j,q,q,new A.a5(p,q,o,B.jS,q,q,B.r),q,q,q,q,q,q,q,q),!0,new A.po(24,24,q)))}}
 A.aK4.prototype={
 $0(){return this.a.d.$1("#showcase")},
 $S:0}
@@ -108777,7 +108777,7 @@ o=a.z
 return A.aw(A.b([m,B.bU,l,B.jw,k,B.fy,j,B.bU,A.hC(B.bV,A.b([s,q,this.Jb(p,B.er,"Linux"+(o!=null?" \xb7 "+o:""),B.hR)],r),B.cN,6,8)],r),B.G,n,B.h,B.m)},
 Jb(a,b,c,d){var s=null,r=a?b.I(0.12):B.k.I(0.03),q=A.a7(8),p=A.bE(a?b.I(0.4):B.k.I(0.08),1),o=a?b:B.y
 return A.af(s,A.aG(A.b([new A.nJ(d,o,14,s),B.d7,A.S(c,s,s,s,A.br(s,s,a?b:B.y,s,s,s,s,s,s,s,s,11.5,s,s,B.ai,s,s,!0,s,s,s,s,s,s,s,s),s,s)],t.p),B.o,B.h,B.U,0),B.j,s,s,new A.a5(r,s,p,q,s,s,B.r),s,s,s,s,B.Vv,s,s,s)},
-Vq(a){var s=this,r=null,q=a.as,p=q?"D\xe9publier (rendre brouillon)":"Publier en ligne",o=q?B.q5:B.Xr
+Vq(a){var s=this,r=null,q=a.as,p=q?"D\xe9publier (rendre brouillon)":"Publier en ligne",o=q?B.q5:B.Xs
 return A.hC(B.Pf,A.b([new A.M3(a,new A.aAw(s),r),A.hq(r,r,A.d5(o,q?B.ap:B.bf,r,r),r,r,new A.aAx(s,a),r,r,p),A.hq(r,r,B.Yi,r,r,new A.aAy(s,a),r,r,"Modifier cette version"),A.hq(r,r,B.Y8,r,r,new A.aAz(s,a),r,r,"Supprimer d\xe9finitivement")],t.p),B.cN,4,4)}}
 A.aAR.prototype={
 $1(a){var s=null,r=A.a7(20),q=A.aG(B.a5n,B.o,B.h,B.m,0),p=this.a
@@ -109391,7 +109391,7 @@ q=A.aV(a,B.ay,t.l).w.a.a<600?20:36
 p=i.Vf(A.b([A.aG(A.b([A.bS(A.aw(A.b([A.S("Nom de version (version_name) *",h,h,h,B.fC,h,h),B.bH,A.IR(i.x,B.Za,h,h,1,!1,h,new A.aCi())],r),B.G,h,B.h,B.m),6,h),B.fx,A.bS(A.aw(A.b([A.S("Code de build (version_code) *",h,h,h,B.fC,h,h),B.bH,A.IR(i.y,A.u_(h,h,h,h,h,h,h,h,!0,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,"Dernier existant : "+i.fy,h,h,h,h,"Ex: 12",h,h,h,h,h,h,h,h,h,h,!0,!0,!1,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h),h,B.aiq,1,!1,h,new A.aCj())],r),B.G,h,B.h,B.m),4,h)],r),B.G,B.h,B.m,0),B.b_,A.S("Titre de la mise \xe0 jour *",h,h,h,B.fC,h,h),B.bH,A.IR(i.z,B.Z8,h,h,1,!1,h,new A.aCn()),B.b_,A.S("Notes de version / Changelog global *",h,h,h,B.fC,h,h),B.bH,A.IR(i.Q,B.Zc,h,h,4,!1,h,new A.aCo())],r),B.wZ,B.p,"Informations de la version")
 o=t.s
 o=i.ai9(A.b([i.Jc(B.f2,B.hP,A.b(["apk"],o),i.dy,new A.aCp(i),"Android",i.ay,"Ex: 52 MB",i.as,"https://example.com/Ngenou.apk"),B.b_,B.vD,B.b_,i.Jc(B.fZ,B.hQ,A.b(["exe","msix","msi"],o),i.fr,new A.aCq(i),"Windows",i.ch,"Ex: 85 MB",i.at,"https://example.com/NgenouSetup.exe"),B.b_,B.vD,B.b_,i.Jc(B.er,B.hR,A.b(["deb","AppImage","tar","gz"],o),i.fx,new A.aCr(i),"Linux",i.CW,"Ex: 70 MB",i.ax,"https://example.com/Ngenou.AppImage")],r),B.WW,B.ap,"Chaque plateforme est ind\xe9pendante. Renseignez uniquement celles disponibles.","Fichiers de t\xe9l\xe9chargement par plateforme")
-n=i.Vf(A.b([i.Vu(B.ac,B.x8,B.ac,new A.aCs(i),"Si activ\xe9, l'application mobile affichera un dialogue bloquant invitant \xe0 mettre \xe0 jour.","Mise \xe0 jour obligatoire (force_update)",i.cx),B.jv,B.UE,i.Vu(B.bf,B.Xq,B.bf,new A.aCt(i),"Si d\xe9sactiv\xe9, la version reste en brouillon et est invisible pour le public.","Publier imm\xe9diatement (is_published)",i.cy)],r),B.Xy,B.ac,"Options de publication")
+n=i.Vf(A.b([i.Vu(B.ac,B.x8,B.ac,new A.aCs(i),"Si activ\xe9, l'application mobile affichera un dialogue bloquant invitant \xe0 mettre \xe0 jour.","Mise \xe0 jour obligatoire (force_update)",i.cx),B.jv,B.UE,i.Vu(B.bf,B.Xr,B.bf,new A.aCt(i),"Si d\xe9sactiv\xe9, la version reste en brouillon et est invisible pour le public.","Publier imm\xe9diatement (is_published)",i.cy)],r),B.Xy,B.ac,"Options de publication")
 m=i.go.length
 l=A.tx(B.Y4,B.anM,new A.aCu(i),A.kw(h,h,B.p.I(0.15),h,h,h,0,h,h,B.p,h,h,B.w_,h,new A.c0(A.a7(10),B.w),h,h,h,h,h))
 k=A.b([],r)
@@ -109768,7 +109768,7 @@ k=d?"Comportement acceptable : ":"Acceptable use: "
 i=d?"Il est strictement interdit d'utiliser le tuteur IA \xe0 des fins illicites, haineuses ou de tentative d'exploitation technique des serveurs.":"It is strictly forbidden to use the AI tutor for unlawful purposes, abusive behavior, or attempts to exploit server infrastructure."
 h=d?"Propri\xe9t\xe9 intellectuelle : ":"Intellectual property: "
 g=d?"L'architecture, la marque, les logos et les modules logiciels de Ngenou sont la propri\xe9t\xe9 exclusive de Yamga Mokube Franck Daniel.":"All architecture, brand names, logos, and software modules of Ngenou are the exclusive property of Yamga Mokube Franck Daniel."
-return A.aw(A.b([new A.re(B.Xn,B.p,"1",c,b,f.w),new A.re(B.Xv,B.ap,"2",s,j,f.x),new A.re(B.WV,B.p,"3",r,m,f.y),new A.re(B.q9,B.ap,"4",q,a,f.z),new A.re(B.WX,B.p,"5",p,A.aw(A.b([o,B.ca,new A.iB(n,l,e),new A.iB(k,i,e),new A.iB(h,g,e)],a0),B.G,e,B.h,B.m),f.Q)],a0),B.G,e,B.h,B.m)}}
+return A.aw(A.b([new A.re(B.Xo,B.p,"1",c,b,f.w),new A.re(B.Xw,B.ap,"2",s,j,f.x),new A.re(B.WV,B.p,"3",r,m,f.y),new A.re(B.q9,B.ap,"4",q,a,f.z),new A.re(B.WX,B.p,"5",p,A.aw(A.b([o,B.ca,new A.iB(n,l,e),new A.iB(k,i,e),new A.iB(h,g,e)],a0),B.G,e,B.h,B.m),f.Q)],a0),B.G,e,B.h,B.m)}}
 A.aF1.prototype={
 $0(){return this.a.as=this.b},
 $S:0}
@@ -109947,7 +109947,7 @@ Vi(a){var s=a?B.jD:B.bV,r=this.a,q=r.c.a===B.a3?"Voir l'application":"Explore th
 return A.hC(s,A.b([B.pa,new A.KN(q,r.d,null)],t.p),B.i1,16,16)},
 Vt(a){var s=null,r=a?B.jD:B.bV,q=this.a.c.a===B.a3,p=q?"Cours et planning hors-ligne":"Offline courses & schedule",o=q?"Du primaire au sup\xe9rieur":"From primary to higher ed",n=q?"Donn\xe9es sauvegard\xe9es en s\xe9curit\xe9":"Securely backed up data"
 q=q?"Fran\xe7ais & Anglais":"French & English"
-return A.hC(r,A.b([new A.vW(B.XB,p,B.p,s),new A.vW(B.X0,o,B.ap,s),new A.vW(B.wP,n,B.bf,s),new A.vW(B.Xx,q,B.cT,s)],t.p),B.cN,14,24)},
+return A.hC(r,A.b([new A.vW(B.XB,p,B.p,s),new A.vW(B.X0,o,B.ap,s),new A.vW(B.wP,n,B.bf,s),new A.vW(B.Xh,q,B.cT,s)],t.p),B.cN,14,24)},
 Je(a){var s,r,q,p,o,n,m,l=this,k=null,j=t.l,i=A.aV(a,B.ay,j).w.a.a<600,h=A.aV(a,B.ay,j).w.a.a>=1020,g=l.f
 if(g==null)g=h
 s=i?310:460
@@ -119761,22 +119761,22 @@ B.Xe=new A.aA(63460,"MaterialIcons",null,!0)
 B.wY=new A.aA(63471,"MaterialIcons",null,!1)
 B.wZ=new A.aA(63509,"MaterialIcons",null,!1)
 B.qb=new A.aA(63531,"MaterialIcons",null,!1)
+B.Xh=new A.aA(63551,"MaterialIcons",null,!1)
 B.x_=new A.aA(63559,"MaterialIcons",null,!1)
 B.x0=new A.aA(63573,"MaterialIcons",null,!1)
-B.Xl=new A.aA(63670,"MaterialIcons",null,!1)
-B.Xn=new A.aA(983148,"MaterialIcons",null,!1)
+B.Xm=new A.aA(63670,"MaterialIcons",null,!1)
+B.Xo=new A.aA(983148,"MaterialIcons",null,!1)
 B.l3=new A.aA(983160,"MaterialIcons",null,!1)
-B.Xo=new A.aA(983167,"MaterialIcons",null,!1)
-B.Xp=new A.aA(983214,"MaterialIcons",null,!1)
-B.Xq=new A.aA(983238,"MaterialIcons",null,!1)
-B.Xr=new A.aA(983239,"MaterialIcons",null,!1)
+B.Xp=new A.aA(983167,"MaterialIcons",null,!1)
+B.Xq=new A.aA(983214,"MaterialIcons",null,!1)
+B.Xr=new A.aA(983238,"MaterialIcons",null,!1)
+B.Xs=new A.aA(983239,"MaterialIcons",null,!1)
 B.x2=new A.aA(983308,"MaterialIcons",null,!1)
 B.x5=new A.aA(983403,"MaterialIcons",null,!1)
 B.x6=new A.aA(983451,"MaterialIcons",null,!1)
 B.qc=new A.aA(983503,"MaterialIcons",null,!1)
 B.iI=new A.aA(983508,"MaterialIcons",null,!1)
-B.Xv=new A.aA(983518,"MaterialIcons",null,!1)
-B.Xx=new A.aA(983632,"MaterialIcons",null,!1)
+B.Xw=new A.aA(983518,"MaterialIcons",null,!1)
 B.Xy=new A.aA(983640,"MaterialIcons",null,!1)
 B.Xz=new A.aA(983698,"MaterialIcons",null,!1)
 B.XA=new A.aA(983699,"MaterialIcons",null,!1)
@@ -119802,8 +119802,8 @@ B.x3=new A.aA(983334,"MaterialIcons",null,!1)
 B.XL=new A.b3(B.x3,18,null,null,null)
 B.WR=new A.aA(57926,"MaterialIcons",null,!1)
 B.XM=new A.b3(B.WR,null,null,null,null)
-B.Xk=new A.aA(63627,"MaterialIcons",null,!1)
-B.XN=new A.b3(B.Xk,20,B.ac,null,null)
+B.Xl=new A.aA(63627,"MaterialIcons",null,!1)
+B.XN=new A.b3(B.Xl,20,B.ac,null,null)
 B.X2=new A.aA(62784,"MaterialIcons",null,!1)
 B.XO=new A.b3(B.X2,null,B.p,null,null)
 B.wR=new A.aA(62775,"MaterialIcons",null,!1)
@@ -119824,15 +119824,15 @@ B.Xg=new A.aA(63507,"MaterialIcons",null,!1)
 B.Y_=new A.b3(B.Xg,48,B.y,null,null)
 B.wX=new A.aA(63198,"MaterialIcons",null,!1)
 B.Y0=new A.b3(B.wX,24,B.p,null,null)
-B.Xj=new A.aA(63625,"MaterialIcons",null,!1)
-B.Y1=new A.b3(B.Xj,36,B.p,null,null)
+B.Xk=new A.aA(63625,"MaterialIcons",null,!1)
+B.Y1=new A.b3(B.Xk,36,B.p,null,null)
 B.Y2=new A.b3(B.l0,18,B.bf,null,null)
 B.x4=new A.aA(983342,"MaterialIcons",null,!1)
 B.Y3=new A.b3(B.x4,32,B.p,null,null)
 B.Y4=new A.b3(B.wR,18,null,null,null)
 B.Y6=new A.b3(B.wP,16,B.p,null,null)
-B.Xw=new A.aA(983523,"MaterialIcons",null,!1)
-B.Y7=new A.b3(B.Xw,16,B.y,null,null)
+B.Xx=new A.aA(983523,"MaterialIcons",null,!1)
+B.Y7=new A.b3(B.Xx,16,B.y,null,null)
 B.Y8=new A.b3(B.q9,null,B.ac,null,null)
 B.Y9=new A.b3(B.iH,20,B.y,null,null)
 B.X8=new A.aA(63030,"MaterialIcons",null,!1)
@@ -119849,8 +119849,8 @@ B.Yg=new A.b3(B.Xd,14,B.y,null,null)
 B.X5=new A.aA(62842,"MaterialIcons",null,!0)
 B.Yh=new A.b3(B.X5,16,B.N,null,null)
 B.Yi=new A.b3(B.wK,null,B.p,null,null)
-B.Xs=new A.aA(983260,"MaterialIcons",null,!1)
-B.Yj=new A.b3(B.Xs,null,B.p,null,null)
+B.Xt=new A.aA(983260,"MaterialIcons",null,!1)
+B.Yj=new A.b3(B.Xt,null,B.p,null,null)
 B.xf=new A.b3(B.x4,28,B.p,null,null)
 B.X_=new A.aA(62234,"MaterialIcons",null,!1)
 B.Yk=new A.b3(B.X_,32,B.p,null,null)
@@ -119863,11 +119863,11 @@ B.X9=new A.aA(63045,"MaterialIcons",null,!1)
 B.Yp=new A.b3(B.X9,18,null,null,null)
 B.Xa=new A.aA(63203,"MaterialIcons",null,!1)
 B.Yq=new A.b3(B.Xa,null,B.y,null,null)
-B.Xi=new A.aA(63624,"MaterialIcons",null,!1)
-B.Yr=new A.b3(B.Xi,20,B.y,null,null)
+B.Xj=new A.aA(63624,"MaterialIcons",null,!1)
+B.Yr=new A.b3(B.Xj,20,B.y,null,null)
 B.Ys=new A.b3(B.l2,18,B.k,null,null)
-B.Xu=new A.aA(983357,"MaterialIcons",null,!1)
-B.Yt=new A.b3(B.Xu,20,B.y,null,null)
+B.Xv=new A.aA(983357,"MaterialIcons",null,!1)
+B.Yt=new A.b3(B.Xv,20,B.y,null,null)
 B.Yu=new A.b3(B.l2,26,B.b3,null,null)
 B.q6=new A.aA(62834,"MaterialIcons",null,!0)
 B.Yw=new A.b3(B.q6,18,null,null,null)
@@ -119877,19 +119877,19 @@ B.Yy=new A.b3(B.WZ,18,null,null,null)
 B.Yz=new A.b3(B.q9,17,null,null,null)
 B.YA=new A.b3(B.q6,16,B.y,null,null)
 B.YB=new A.b3(B.qb,22,B.b3,null,null)
-B.Xh=new A.aA(63578,"MaterialIcons",null,!1)
-B.YE=new A.b3(B.Xh,18,B.y,null,null)
+B.Xi=new A.aA(63578,"MaterialIcons",null,!1)
+B.YE=new A.b3(B.Xi,18,B.y,null,null)
 B.x1=new A.aA(983090,"MaterialIcons",null,!1)
 B.YF=new A.b3(B.x1,13,B.k,null,null)
-B.Xm=new A.aA(983092,"MaterialIcons",null,!0)
-B.YG=new A.b3(B.Xm,20,B.p,null,null)
+B.Xn=new A.aA(983092,"MaterialIcons",null,!0)
+B.YG=new A.b3(B.Xn,20,B.p,null,null)
 B.YH=new A.b3(B.x7,20,null,null,null)
 B.YI=new A.b3(B.q6,null,B.N,null,null)
 B.WQ=new A.aA(57862,"MaterialIcons",null,!1)
 B.YJ=new A.b3(B.WQ,null,null,null,null)
 B.YK=new A.b3(B.iH,null,B.y,null,null)
-B.Xt=new A.aA(983356,"MaterialIcons",null,!1)
-B.YL=new A.b3(B.Xt,48,B.y,null,null)
+B.Xu=new A.aA(983356,"MaterialIcons",null,!1)
+B.YL=new A.b3(B.Xu,48,B.y,null,null)
 B.YW=new A.ajx(0,"HtmlImage")
 B.YX=new A.xZ(0,"repeat")
 B.YY=new A.xZ(1,"repeatX")

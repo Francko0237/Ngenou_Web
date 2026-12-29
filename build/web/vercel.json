@@ -1,7 +1,8 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/((?!api/|nouveautes$|confidentialite$).*)", "destination": "/index.html" }
+    { "source": "/nouveautes", "destination": "/nouveautes.html" },
+    { "source": "/confidentialite", "destination": "/confidentialite.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -13,7 +14,19 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/assets/(FontManifest\\.json|AssetManifest.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },
     {
