@@ -22,6 +22,82 @@ const ALLOWED_CDN_PREFIXES = [
 const GITHUB_BASE =
   'https://github.com/Francko0237/Ngenou_Web/releases/download';
 
+const SUPABASE_EVENTS_URL =
+  'https://qfthojymggrpdxfhhzii.supabase.co/rest/v1/site_analytics_events';
+const SUPABASE_PUBLISHABLE_KEY =
+  'sb_publishable_eJiqM3WJki2ABQkvqxyq7A_daq6gfsB';
+
+function inferPlatformFromPath(urlOrFile) {
+  if (/\/android\/|\.apk$/i.test(urlOrFile)) return 'android';
+  if (/\/windows\/|\.(exe|msix|msi)$/i.test(urlOrFile)) return 'windows';
+  if (/\/linux\/|\.(deb|appimage|tar\.gz|tgz)$/i.test(urlOrFile)) return 'linux';
+  return null;
+}
+
+function inferVersionFromFile(fileName) {
+  const m = String(fileName || '').match(/(\d+\.\d+\.\d+)/);
+  return m ? m[1] : null;
+}
+
+function inferDeviceType(userAgent) {
+  const ua = String(userAgent || '');
+  if (/ipad|tablet|playbook|silk/i.test(ua)) return 'tablet';
+  if (/mobi|android|iphone|ipod/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
+
+function extractRefererInfo(referer) {
+  if (typeof referer !== 'string' || !referer.trim()) {
+    return { path: '/', referrerHost: null };
+  }
+  try {
+    const parsed = new URL(referer.trim());
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'ngenou.top' || host.endsWith('.ngenou.top')) {
+      let p = parsed.pathname || '/';
+      if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+      if (p.startsWith('/admin')) p = '/';
+      return { path: p.slice(0, 120), referrerHost: null };
+    }
+    return { path: '/', referrerHost: host ? host.slice(0, 120) : null };
+  } catch (_) {
+    return { path: '/', referrerHost: null };
+  }
+}
+
+async function logDownloadEvent({ req, platform, fileName, source }) {
+  try {
+    const rawCountry = String(req.headers?.['x-vercel-ip-country'] || '').trim().toUpperCase();
+    const country = /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : null;
+    const { path, referrerHost } = extractRefererInfo(req.headers?.referer);
+    const resolvedPlatform = platform || inferPlatformFromPath(fileName);
+    const versionName = inferVersionFromFile(fileName);
+    const deviceType = inferDeviceType(req.headers?.['user-agent']);
+
+    await fetch(SUPABASE_EVENTS_URL, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        event_type: 'download',
+        path,
+        platform: resolvedPlatform,
+        version_name: versionName,
+        download_source: source,
+        device_type: deviceType,
+        country,
+        referrer_host: referrerHost,
+      }),
+      signal: AbortSignal.timeout(700),
+    });
+  } catch (_) {
+    // Never block or fail a download redirect because of analytics.
+  }
+}
+
 async function resolveGitHubDirectUrl(githubUrl) {
   try {
     let upstream = await fetch(githubUrl, {
@@ -74,6 +150,12 @@ module.exports = async function handler(req, res) {
         signal: AbortSignal.timeout(4000),
       });
       if (check.ok) {
+        await logDownloadEvent({
+          req,
+          platform,
+          fileName,
+          source: 'cloudflare-r2',
+        });
         res.setHeader('Cache-Control', 'no-store');
         res.setHeader('X-Download-Source', 'cloudflare-r2');
         res.writeHead(302, { Location: rawUrl });
@@ -86,6 +168,12 @@ module.exports = async function handler(req, res) {
 
     const githubMirror = `${GITHUB_BASE}/${platform}/${fileName}`;
     const directUrl = await resolveGitHubDirectUrl(githubMirror);
+    await logDownloadEvent({
+      req,
+      platform,
+      fileName,
+      source: 'github-fallback',
+    });
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Download-Source', 'github-fallback');
     res.writeHead(302, { Location: directUrl });
@@ -95,6 +183,13 @@ module.exports = async function handler(req, res) {
 
   if (ALLOWED_GITHUB_RE.test(rawUrl)) {
     const directUrl = await resolveGitHubDirectUrl(rawUrl);
+    const fileName = rawUrl.split('/').pop() || '';
+    await logDownloadEvent({
+      req,
+      platform: inferPlatformFromPath(rawUrl),
+      fileName,
+      source: 'github-direct',
+    });
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Download-Source', 'github-direct');
     res.writeHead(302, { Location: directUrl });
