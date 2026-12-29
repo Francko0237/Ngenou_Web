@@ -476,17 +476,20 @@ class AdminPillTabBar<T> extends StatelessWidget {
         borderRadius: BorderRadius.circular(13),
         border: Border.all(color: AppColors.cardBorder),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: items.map((item) {
-          final isSelected = item.value == selectedValue;
-          return _AdminPillTab<T>(
-            item: item,
-            isSelected: isSelected,
-            compact: compact,
-            onTap: () => onChanged(item.value),
-          );
-        }).toList(),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: items.map((item) {
+            final isSelected = item.value == selectedValue;
+            return _AdminPillTab<T>(
+              item: item,
+              isSelected: isSelected,
+              compact: compact,
+              onTap: () => onChanged(item.value),
+            );
+          }).toList(),
+        ),
       ),
     );
   }

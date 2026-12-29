@@ -10,6 +10,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../widgets/admin_ui_components.dart';
+import 'admin_stats_panel.dart';
 
 /// Tableau de bord administrateur (/admin)
 class AdminDashboardPage extends ConsumerStatefulWidget {
@@ -47,6 +48,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
   void _handleRefresh() {
     ref.invalidate(adminReleasesProvider);
     ref.invalidate(adminReviewsProvider);
+    ref.invalidate(adminStatsProvider);
   }
 
   Future<void> _handleDelete(AppRelease release) async {
@@ -380,7 +382,9 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                       ),
                       const SizedBox(height: 26),
 
-                      if (_activeTab == 1)
+                      if (_activeTab == 2)
+                        const AdminStatsPanel()
+                      else if (_activeTab == 1)
                         _buildReviewsModerationPanel(reviewsAsync, isMobile)
                       else
                         _buildReleasesPanel(releasesAsync, isMobile),
@@ -414,10 +418,14 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
   }) {
     final title = _activeTab == 0
         ? 'Gestion des versions'
-        : 'Modération des avis';
+        : _activeTab == 1
+            ? 'Modération des avis'
+            : 'Statistiques du site';
     final subtitle = _activeTab == 0
         ? 'Publiez vos mises à jour, gérez les fichiers plateformes et laissez l\'IA traduire en anglais.'
-        : 'Consultez les retours des utilisateurs, modérez leur visibilité et suivez la note moyenne.';
+        : _activeTab == 1
+            ? 'Consultez les retours des utilisateurs, modérez leur visibilité et suivez la note moyenne.'
+            : 'Suivez la fréquentation, les téléchargements par plateforme et la croissance de Ngenou.';
 
     final titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -460,6 +468,11 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
           icon: Icons.reviews_rounded,
           label: 'Avis',
           count: reviewsCount,
+        ),
+        const AdminPillTabItem(
+          value: 2,
+          icon: Icons.bar_chart_rounded,
+          label: 'Statistiques',
         ),
       ],
     );

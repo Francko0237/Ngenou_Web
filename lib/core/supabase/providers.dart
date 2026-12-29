@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/app_release.dart';
 import '../models/app_review.dart';
+import 'analytics_repository.dart';
 import 'auth_repository.dart';
 import 'release_repository.dart';
 import 'review_repository.dart';
@@ -63,4 +64,16 @@ final adminReviewsProvider =
     FutureProvider.autoDispose<List<AppReview>>((ref) async {
   final repo = ref.watch(reviewRepositoryProvider);
   return repo.getAllReviewsAdmin();
+});
+
+/// Provider du repository de statistiques du site
+final analyticsRepositoryProvider = Provider<AnalyticsRepository>((ref) {
+  return AnalyticsRepository();
+});
+
+/// Provider des statistiques admin filtrées par période (7, 30, 90 jours)
+final adminStatsProvider =
+    FutureProvider.autoDispose.family<AdminSiteStats, int>((ref, days) async {
+  final repo = ref.watch(analyticsRepositoryProvider);
+  return repo.getAdminSiteStats(days: days);
 });

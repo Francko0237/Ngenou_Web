@@ -67,6 +67,9 @@ jobs:
           flutter config --enable-web
           flutter pub get
           flutter build web --release
+          FONT_HASH=$(sha256sum build/web/assets/fonts/MaterialIcons-Regular.otf | cut -c1-12)
+          echo "Injecting MaterialIcons cache-bust hash: ${FONT_HASH}"
+          sed -i "s/__FONT_CACHE_VER__/${FONT_HASH}/g" build/web/index.html build/web/nouveautes.html build/web/confidentialite.html
           cp vercel.json build/web/vercel.json
           rm -rf build/web/api
           cp -r api build/web/api
