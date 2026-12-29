@@ -4,6 +4,30 @@ import '../models/app_release.dart';
 import '../models/release_feature.dart';
 import 'supabase_config.dart';
 
+/// Résultat de la traduction automatique IA pour une fonctionnalité de release.
+class FeatureTranslationResult {
+  final String titleEn;
+  final String bodyEn;
+
+  const FeatureTranslationResult({
+    required this.titleEn,
+    required this.bodyEn,
+  });
+}
+
+/// Résultat de la traduction automatique IA FR → EN pour une release complète.
+class ReleaseTranslationResult {
+  final String titleEn;
+  final String notesEn;
+  final List<FeatureTranslationResult> features;
+
+  const ReleaseTranslationResult({
+    required this.titleEn,
+    required this.notesEn,
+    required this.features,
+  });
+}
+
 /// Repository gérant les versions de l'application et leurs fonctionnalités
 class ReleaseRepository {
   final SupabaseClient? _client;
@@ -175,6 +199,76 @@ class ReleaseRepository {
     await client.from('app_releases').delete().eq('id', id);
   }
 
+  /// Traduit automatiquement du français vers l'anglais les textes d'une release
+  /// via l'Edge Function `translate-release`.
+  Future<ReleaseTranslationResult> translateReleaseToEnglish({
+    required String title,
+    required String notes,
+    required List<ReleaseFeature> features,
+  }) async {
+    final client = _client;
+    if (client == null) {
+      throw Exception('Supabase n\'est pas configuré.');
+    }
+
+    try {
+      final session = client.auth.currentSession;
+      if (session != null && session.isExpired) {
+        await client.auth.refreshSession();
+      }
+    } catch (_) {}
+
+    final response = await client.functions
+        .invoke(
+          'translate-release',
+          body: {
+            'title': title,
+            'notes': notes,
+            'features': features
+                .map((f) => {
+                      'title': f.title,
+                      'body': f.body,
+                    })
+                .toList(),
+          },
+        )
+        .timeout(const Duration(seconds: 35));
+
+    final raw = response.data;
+    if (raw is! Map) {
+      throw Exception('Réponse invalide du service de traduction IA.');
+    }
+    final data = Map<String, dynamic>.from(raw);
+    if (data['error'] != null) {
+      throw Exception(data['error'].toString());
+    }
+
+    final titleEn = (data['title_en']?.toString() ?? '').trim();
+    final notesEn = (data['notes_en']?.toString() ?? '').trim();
+    final rawFeatures = data['features'] is List ? data['features'] as List : const [];
+
+    final translatedFeatures = <FeatureTranslationResult>[];
+    for (var i = 0; i < features.length; i++) {
+      final item = i < rawFeatures.length && rawFeatures[i] is Map
+          ? Map<String, dynamic>.from(rawFeatures[i] as Map)
+          : const <String, dynamic>{};
+      final fTitleEn = (item['title_en']?.toString() ?? '').trim();
+      final fBodyEn = (item['body_en']?.toString() ?? '').trim();
+      translatedFeatures.add(
+        FeatureTranslationResult(
+          titleEn: fTitleEn.isNotEmpty ? fTitleEn : features[i].title,
+          bodyEn: fBodyEn.isNotEmpty ? fBodyEn : features[i].body,
+        ),
+      );
+    }
+
+    return ReleaseTranslationResult(
+      titleEn: titleEn.isNotEmpty ? titleEn : title,
+      notesEn: notesEn.isNotEmpty ? notesEn : notes,
+      features: translatedFeatures,
+    );
+  }
+
   /// Enregistre les fonctionnalités d'une version
   Future<void> saveFeatures(
       String releaseId, List<ReleaseFeature> features) async {
@@ -192,7 +286,9 @@ class ReleaseRepository {
       return {
         'release_id': releaseId,
         'title': feat.title,
+        'title_en': feat.titleEn,
         'body': feat.body,
+        'body_en': feat.bodyEn,
         'image_url': feat.imageUrl,
         'sort_order': index,
       };
@@ -294,8 +390,12 @@ class ReleaseRepository {
         versionCode: 12,
         title:
             'Lancement officiel de Ngenou avec Ngenou Assets & Mode Hors-Ligne',
+        titleEn:
+            'Official launch of Ngenou with Ngenou Assets & Offline Mode',
         notes:
             'Cette version apporte le catalogue d\'extensions Ngenou Assets, les défis d\'apprentissage avec série de jours et le tuteur IA avec entrée vocale.',
+        notesEn:
+            'This release introduces the Ngenou Assets extension catalog, learning challenges with daily streaks, and the AI tutor with voice input.',
         apkUrl:
             'https://github.com/Francko0237/Ngenou_Web/releases/latest/download/Ngenou.apk',
         apkSize: '52 MB',
@@ -307,8 +407,11 @@ class ReleaseRepository {
             id: 'feat-1',
             releaseId: 'fallback-1',
             title: 'Tuteur IA conversationnel socratique',
+            titleEn: 'Socratic conversational AI tutor',
             body:
                 'Posez vos questions par écrit ou par dictée vocale. Le tuteur décompose les étapes et vous aide à comprendre par vous-même sans faire les devoirs à votre place.',
+            bodyEn:
+                'Ask questions by text or voice dictation. The tutor breaks down the steps and helps you understand on your own without doing homework for you.',
             imageUrl: 'assets/screenshots/Mobile/fr/ia_global.webp',
             sortOrder: 0,
           ),
@@ -316,8 +419,11 @@ class ReleaseRepository {
             id: 'feat-2',
             releaseId: 'fallback-1',
             title: 'Catalogue d\'extensions Ngenou Assets',
+            titleEn: 'Ngenou Assets extension catalog',
             body:
                 'Installez uniquement les modules complémentaires utiles à vos matières (sciences, mathématiques, outils de programmation) pour préserver la mémoire de votre téléphone.',
+            bodyEn:
+                'Install only the add-on modules useful for your subjects (sciences, math, programming tools) to save phone storage.',
             imageUrl: 'assets/screenshots/Mobile/fr/cours.webp',
             sortOrder: 1,
           ),
@@ -325,8 +431,11 @@ class ReleaseRepository {
             id: 'feat-3',
             releaseId: 'fallback-1',
             title: 'Emploi du temps & tâches avec alarmes',
+            titleEn: 'Timetable & tasks with alarms',
             body:
                 'Planifiez vos sessions d\'étude semaine par semaine avec rappels et export PDF en un clic. 100% utilisable hors-ligne.',
+            bodyEn:
+                'Plan your study sessions week by week with reminders and one-click PDF export. 100% usable offline.',
             imageUrl: 'assets/screenshots/Mobile/fr/quotidien.webp',
             sortOrder: 2,
           ),
@@ -334,8 +443,11 @@ class ReleaseRepository {
             id: 'feat-4',
             releaseId: 'fallback-1',
             title: 'Défis quotidiens et quiz interactifs',
+            titleEn: 'Daily challenges and interactive quizzes',
             body:
                 'Chaque jour, testez vos connaissances, gagnez des points d\'expérience et entretenez votre série de jours consécutifs.',
+            bodyEn:
+                'Test your knowledge every day, earn experience points, and keep your daily streak going.',
             imageUrl: 'assets/screenshots/Mobile/fr/bilan.webp',
             sortOrder: 3,
           ),

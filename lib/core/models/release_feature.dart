@@ -10,6 +10,8 @@ class ReleaseFeature {
   final String releaseId;
   final String title;
   final String body;
+  final String? titleEn;
+  final String? bodyEn;
   final List<String> imageUrls;
   final int sortOrder;
   final DateTime? createdAt;
@@ -19,6 +21,8 @@ class ReleaseFeature {
     required this.releaseId,
     required this.title,
     required this.body,
+    this.titleEn,
+    this.bodyEn,
     this.imageUrls = const [],
     String? imageUrl,
     this.sortOrder = 0,
@@ -26,6 +30,20 @@ class ReleaseFeature {
   }) : _legacyImageUrl = imageUrl;
 
   final String? _legacyImageUrl;
+
+  String localizedTitle({required bool isFr}) =>
+      (!isFr && titleEn != null && titleEn!.trim().isNotEmpty)
+          ? titleEn!.trim()
+          : title;
+
+  String localizedBody({required bool isFr}) =>
+      (!isFr && bodyEn != null && bodyEn!.trim().isNotEmpty)
+          ? bodyEn!.trim()
+          : body;
+
+  bool get hasEnglishTranslation =>
+      (titleEn != null && titleEn!.trim().isNotEmpty) &&
+      (bodyEn != null && bodyEn!.trim().isNotEmpty);
 
   /// Liste effective des URLs d'images (max 5).
   List<String> get effectiveImageUrls {
@@ -84,6 +102,8 @@ class ReleaseFeature {
       releaseId: json['release_id'] as String? ?? '',
       title: json['title'] as String? ?? '',
       body: (json['body'] ?? json['description'] ?? '') as String,
+      titleEn: json['title_en'] as String?,
+      bodyEn: json['body_en'] as String?,
       imageUrls: decodeImageUrls(json['image_url']),
       sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
       createdAt: json['created_at'] != null
@@ -97,6 +117,8 @@ class ReleaseFeature {
       'release_id': releaseId,
       'title': title,
       'body': body,
+      'title_en': titleEn,
+      'body_en': bodyEn,
       'image_url': imageUrl,
       'sort_order': sortOrder,
     };
@@ -111,6 +133,8 @@ class ReleaseFeature {
     String? releaseId,
     String? title,
     String? body,
+    String? titleEn,
+    String? bodyEn,
     List<String>? imageUrls,
     int? sortOrder,
     DateTime? createdAt,
@@ -120,6 +144,8 @@ class ReleaseFeature {
       releaseId: releaseId ?? this.releaseId,
       title: title ?? this.title,
       body: body ?? this.body,
+      titleEn: titleEn ?? this.titleEn,
+      bodyEn: bodyEn ?? this.bodyEn,
       imageUrls: imageUrls ?? effectiveImageUrls,
       sortOrder: sortOrder ?? this.sortOrder,
       createdAt: createdAt ?? this.createdAt,

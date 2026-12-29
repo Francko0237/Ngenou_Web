@@ -48,6 +48,12 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   bool _isUploadingApk = false;
   bool _isUploadingWindows = false;
   bool _isUploadingLinux = false;
+  String _loadingLabel = 'Enregistrement...';
+
+  String? _initialTitleFr;
+  String? _initialNotesFr;
+  String? _existingTitleEn;
+  String? _existingNotesEn;
 
   int _highestExistingVersionCode = 0;
   List<ReleaseFeature> _features = [];
@@ -97,6 +103,10 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           _versionCodeController.text = release.versionCode.toString();
           _titleController.text = release.title;
           _notesController.text = release.notes;
+          _initialTitleFr = release.title.trim();
+          _initialNotesFr = release.notes.trim();
+          _existingTitleEn = release.titleEn;
+          _existingNotesEn = release.notesEn;
           _apkUrlController.text = release.apkUrl ?? '';
           _windowsUrlController.text = release.windowsUrl ?? '';
           _linuxUrlController.text = release.linuxUrl ?? '';
@@ -449,11 +459,18 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                           );
                           return;
                         }
+                        final newTitle = titleCtrl.text.trim();
+                        final newBody = bodyCtrl.text.trim();
+                        final textChanged = existing == null ||
+                            newTitle != existing.title.trim() ||
+                            newBody != existing.body.trim();
                         final newFeature = ReleaseFeature(
                           id: existing?.id ?? '',
                           releaseId: widget.releaseId ?? '',
-                          title: titleCtrl.text.trim(),
-                          body: bodyCtrl.text.trim(),
+                          title: newTitle,
+                          body: newBody,
+                          titleEn: textChanged ? null : existing.titleEn,
+                          bodyEn: textChanged ? null : existing.bodyEn,
                           imageUrls: List<String>.from(imageUrls),
                           sortOrder: index ?? _features.length,
                         );
@@ -495,17 +512,71 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
       return;
     }
 
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _loadingLabel = 'Enregistrement...';
+    });
 
     try {
       final repo = ref.read(releaseRepositoryProvider);
+      final titleFr = _titleController.text.trim();
+      final notesFr = _notesController.text.trim();
+
+      String? titleEn =
+          titleFr == _initialTitleFr ? _existingTitleEn : null;
+      String? notesEn =
+          notesFr == _initialNotesFr ? _existingNotesEn : null;
+      List<ReleaseFeature> featuresToSave = List<ReleaseFeature>.from(_features);
+
+      final needsTranslation = !isEditing ||
+          titleFr != _initialTitleFr ||
+          notesFr != _initialNotesFr ||
+          (_existingTitleEn == null || _existingTitleEn!.trim().isEmpty) ||
+          (_existingNotesEn == null || _existingNotesEn!.trim().isEmpty) ||
+          featuresToSave.any((f) => !f.hasEnglishTranslation);
+
+      var translationFailed = false;
+      if (needsTranslation) {
+        if (mounted) {
+          setState(() => _loadingLabel = 'Traduction IA (EN)...');
+        }
+        try {
+          final translated = await repo.translateReleaseToEnglish(
+            title: titleFr,
+            notes: notesFr,
+            features: featuresToSave,
+          );
+          titleEn = translated.titleEn;
+          notesEn = translated.notesEn;
+          featuresToSave = List.generate(featuresToSave.length, (i) {
+            final feat = featuresToSave[i];
+            if (i < translated.features.length) {
+              final trFeat = translated.features[i];
+              return feat.copyWith(
+                titleEn: trFeat.titleEn,
+                bodyEn: trFeat.bodyEn,
+              );
+            }
+            return feat;
+          });
+        } catch (e) {
+          debugPrint('Traduction IA FR->EN échouée : $e');
+          translationFailed = true;
+        }
+      }
+
+      if (mounted) {
+        setState(() => _loadingLabel = 'Enregistrement...');
+      }
 
       final release = AppRelease(
         id: widget.releaseId ?? '',
         versionName: _versionNameController.text.trim(),
         versionCode: code,
-        title: _titleController.text.trim(),
-        notes: _notesController.text.trim(),
+        title: titleFr,
+        notes: notesFr,
+        titleEn: titleEn,
+        notesEn: notesEn,
         apkUrl: _apkUrlController.text.trim().isNotEmpty
             ? _apkUrlController.text.trim()
             : null,
@@ -530,21 +601,25 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
       );
 
       final saved = await repo.saveRelease(release);
-      await repo.saveFeatures(saved.id, _features);
+      await repo.saveFeatures(saved.id, featuresToSave);
 
       ref.invalidate(adminReleasesProvider);
       ref.invalidate(publishedReleasesProvider);
       ref.invalidate(latestReleaseProvider);
 
       if (mounted) {
+        final message = translationFailed
+            ? 'Version ${saved.versionName} enregistrée, mais la traduction anglaise IA a échoué. Modifiez puis réenregistrez pour réessayer.'
+            : needsTranslation
+                ? 'Version ${saved.versionName} enregistrée et traduite en anglais automatiquement !'
+                : isEditing
+                    ? 'Version ${saved.versionName} mise à jour avec succès.'
+                    : 'Nouvelle version ${saved.versionName} créée avec succès !';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              isEditing
-                  ? 'Version ${saved.versionName} mise à jour avec succès.'
-                  : 'Nouvelle version ${saved.versionName} créée avec succès !',
-            ),
-            backgroundColor: AppColors.success,
+            content: Text(message),
+            backgroundColor:
+                translationFailed ? AppColors.warning : AppColors.success,
           ),
         );
         context.go('/admin');
@@ -631,7 +706,11 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                           strokeWidth: 2, color: AppColors.background),
                     )
                   : const Icon(Icons.save_rounded, size: 18),
-              label: Text(isEditing ? 'Mettre à jour' : 'Enregistrer'),
+              label: Text(
+                _isLoading
+                    ? _loadingLabel
+                    : (isEditing ? 'Mettre à jour' : 'Enregistrer'),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.cyan,
                 foregroundColor: AppColors.background,
@@ -661,6 +740,34 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                   icon: Icons.info_outline_rounded,
                   iconColor: AppColors.cyan,
                   children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.cyan.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                            color: AppColors.cyan.withValues(alpha: 0.25)),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.translate_rounded,
+                              color: AppColors.cyan, size: 18),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Saisissez vos textes en français : l\'IA génère automatiquement la version anglaise à l\'enregistrement. Les captures d\'écran restent identiques dans les deux langues.',
+                              style: TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 12.5,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -947,9 +1054,11 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                             )
                           : const Icon(Icons.save_rounded, size: 20),
                       label: Text(
-                        isEditing
-                            ? 'Mettre à jour la version'
-                            : 'Enregistrer la version',
+                        _isLoading
+                            ? _loadingLabel
+                            : (isEditing
+                                ? 'Mettre à jour la version'
+                                : 'Enregistrer la version'),
                         style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                       style: ElevatedButton.styleFrom(

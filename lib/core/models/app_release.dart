@@ -9,6 +9,8 @@ class AppRelease {
   final int versionCode;
   final String title;
   final String notes;
+  final String? titleEn;
+  final String? notesEn;
 
   // --- URLs de téléchargement par plateforme ---
   /// APK universel Android (un seul fichier, compatible ARM32 & ARM64)
@@ -37,6 +39,8 @@ class AppRelease {
     required this.versionCode,
     required this.title,
     required this.notes,
+    this.titleEn,
+    this.notesEn,
     this.apkUrl,
     this.windowsUrl,
     this.linuxUrl,
@@ -60,6 +64,8 @@ class AppRelease {
       versionCode: (json['version_code'] as num?)?.toInt() ?? 0,
       title: json['title'] as String? ?? '',
       notes: json['notes'] as String? ?? '',
+      titleEn: json['title_en'] as String?,
+      notesEn: json['notes_en'] as String?,
       apkUrl: json['apk_url'] as String?,
       windowsUrl: json['windows_url'] as String?,
       linuxUrl: json['linux_url'] as String?,
@@ -84,6 +90,8 @@ class AppRelease {
       'version_code': versionCode,
       'title': title,
       'notes': notes,
+      'title_en': titleEn,
+      'notes_en': notesEn,
       'apk_url': apkUrl,
       'windows_url': windowsUrl,
       'linux_url': linuxUrl,
@@ -100,6 +108,20 @@ class AppRelease {
     return map;
   }
 
+  String localizedTitle({required bool isFr}) =>
+      (!isFr && titleEn != null && titleEn!.trim().isNotEmpty)
+          ? titleEn!.trim()
+          : title;
+
+  String localizedNotes({required bool isFr}) =>
+      (!isFr && notesEn != null && notesEn!.trim().isNotEmpty)
+          ? notesEn!.trim()
+          : notes;
+
+  bool get hasEnglishTranslation =>
+      (titleEn != null && titleEn!.trim().isNotEmpty) &&
+      (notesEn != null && notesEn!.trim().isNotEmpty);
+
   /// Indique si au moins une plateforme de téléchargement est disponible
   bool get hasAnyDownload =>
       (apkUrl != null && apkUrl!.isNotEmpty) ||
@@ -112,6 +134,8 @@ class AppRelease {
     int? versionCode,
     String? title,
     String? notes,
+    String? titleEn,
+    String? notesEn,
     String? apkUrl,
     String? windowsUrl,
     String? linuxUrl,
@@ -130,6 +154,8 @@ class AppRelease {
       versionCode: versionCode ?? this.versionCode,
       title: title ?? this.title,
       notes: notes ?? this.notes,
+      titleEn: titleEn ?? this.titleEn,
+      notesEn: notesEn ?? this.notesEn,
       apkUrl: apkUrl ?? this.apkUrl,
       windowsUrl: windowsUrl ?? this.windowsUrl,
       linuxUrl: linuxUrl ?? this.linuxUrl,

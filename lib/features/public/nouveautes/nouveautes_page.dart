@@ -329,8 +329,8 @@ class _ReleaseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  release.title,
-                  style: TextStyle(
+                  release.localizedTitle(isFr: strings.isFr),
+                  style: const TextStyle(
                     fontFamily: 'Fraunces',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
@@ -339,7 +339,7 @@ class _ReleaseCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  release.notes,
+                  release.localizedNotes(isFr: strings.isFr),
                   style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 15,
@@ -371,6 +371,10 @@ class _ReleaseCard extends StatelessWidget {
                   const SizedBox(height: 20),
                   ...release.features.map((feature) {
                     final images = feature.effectiveImageUrls;
+                    final featureTitle =
+                        feature.localizedTitle(isFr: strings.isFr);
+                    final featureBody =
+                        feature.localizedBody(isFr: strings.isFr);
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 20),
@@ -405,7 +409,7 @@ class _ReleaseCard extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      feature.title,
+                                      featureTitle,
                                       style: const TextStyle(
                                         color: AppColors.text,
                                         fontSize: 16,
@@ -414,7 +418,7 @@ class _ReleaseCard extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      feature.body,
+                                      featureBody,
                                       style: const TextStyle(
                                         color: AppColors.textMuted,
                                         fontSize: 14,
@@ -446,12 +450,12 @@ class _ReleaseCard extends StatelessWidget {
                                               (u) => MockupPreviewItem(
                                                 imagePath: u,
                                                 isNetwork: u.startsWith('http'),
-                                                label: feature.title,
+                                                label: featureTitle,
                                               ),
                                             )
                                             .toList(),
                                         initialIndex: i,
-                                        title: feature.title,
+                                        title: featureTitle,
                                         isDesktopMockup: false,
                                       ),
                                       child: PhoneMockup(
@@ -695,7 +699,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
     if (release.apkUrl != null && release.apkUrl!.isNotEmpty) {
       platforms.add(_SheetPlatformEntry(
         label: 'Android',
-        sublabel: 'APK universel',
+        sublabel: strings.isFr ? 'APK universel' : 'Universal APK',
         brand: PlatformBrand.android,
         color: const Color(0xFF3DDC84),
         url: release.apkUrl!,
@@ -705,7 +709,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
     if (release.windowsUrl != null && release.windowsUrl!.isNotEmpty) {
       platforms.add(_SheetPlatformEntry(
         label: 'Windows',
-        sublabel: 'Installateur .exe',
+        sublabel: strings.isFr ? 'Installateur .exe' : '.exe Installer',
         brand: PlatformBrand.windows,
         color: const Color(0xFF0078D4),
         url: release.windowsUrl!,
