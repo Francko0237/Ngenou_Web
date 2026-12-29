@@ -92005,7 +92005,7 @@ A.a5_.prototype={}
 A.xV.prototype={
 I(a){var s=null,r=this.c
 r=r==null?s:"GoException: "+r.a
-return A.zf(!0,A.dn(A.ah(A.b([B.apf,B.bE,A.N(r==null?"page not found":r,s,s,s,s,s,s),B.bE,new A.K5(new A.afE(a),B.ap_,s)],t.p),B.n,s,B.eO,B.k),s,s),B.aT,!0)}}
+return A.zf(!0,A.dn(A.ah(A.b([B.apf,B.bE,A.N(r==null?"page not found":r,s,s,s,s,s,s),B.bE,new A.K5(new A.afE(a),B.aoZ,s)],t.p),B.n,s,B.eO,B.k),s,s),B.aT,!0)}}
 A.afE.prototype={
 $0(){return A.eO(this.a).eT("/",null)},
 $S:0}
@@ -107423,7 +107423,7 @@ gO(){return this.c}}
 A.Ih.prototype={
 xs(){var s=0,r=A.u(t.H),q
 var $async$xs=A.p(function(a,b){if(a===1)return A.q(b,r)
-for(;;)switch(s){case 0:q=A.bU("mailto:ngenou.support@gmail.com",0,null)
+for(;;)switch(s){case 0:q=A.bU("mailto:support@ngenou.top",0,null)
 s=4
 return A.o(A.a8Y(q),$async$xs)
 case 4:s=b?2:3
@@ -107769,7 +107769,7 @@ B.b.J(s,A.b([A.a8(n,A.ak(A.b([B.Yo,B.bx,A.ba(A.N(p,n,n,n,B.amU,n,n),1,n)],r),B.x
 e=B.l.D(0.65)
 q=B.l.D(0.85)
 q=A.aWt(n,n,B.l,e,n,n,n,n,n,B.p9,n,n,B.W6,n,new A.ch(A.a4(14),B.y),new A.aS(q,1,B.H,-1),n,n,n,n)
-s.push(new A.Gj(!1,i,n,n,n,q,n,n,!1,n,n,!0,n,o.Q||o.as?B.afv:A.ak(A.b([A.ij(n,n,n,new A.a1o(n),B.ahM),B.bg,B.aoN],r),B.n,B.eO,B.k,0),n))
+s.push(new A.Gj(!1,i,n,n,n,q,n,n,!1,n,n,!0,n,o.Q||o.as?B.afv:A.ak(A.b([A.ij(n,n,n,new A.a1o(n),B.ahM),B.bg,B.aoM],r),B.n,B.eO,B.k,0),n))
 s.push(B.dt)
 s.push(B.afo)
 s.push(B.bh)
@@ -107779,7 +107779,7 @@ i=!l
 e=i&&!m
 s.push(A.vx(o.x,B.Zu,e,B.OR,1,!1,n,new A.aBA()))
 s.push(B.cu)
-s.push(B.aoY)
+s.push(B.aoX)
 s.push(B.by)
 e=o.at
 q=i&&!m
@@ -108279,7 +108279,7 @@ return new A.aH(B.pC,A.jv(k,20,A.ah(A.b([n,B.aQ,i,B.ch,r,B.aQ,B.kH,B.c0,A.ak(A.b
 A.aB3.prototype={
 $1(a){var s=null,r=A.a4(22),q=this.a
 q=A.N("\xcates-vous certain de vouloir supprimer d\xe9finitivement la version "+q.b+" ("+q.d+") ?\n\nCette action est irr\xe9versible et supprimera \xe9galement toutes ses fonctionnalit\xe9s associ\xe9es.",s,s,s,B.alH,s,s)
-return A.a9Y(A.b([A.IR(B.tF,new A.aB1(a),s),A.S9(B.apn,new A.aB2(a),A.E5(s,s,B.ad,s,s,s,s,s,s,B.l,s,s,s,s,s,s,s,s,s,s))],t.p),B.aI,q,new A.ch(r,B.bM),B.afn)},
+return A.a9Y(A.b([A.IR(B.tF,new A.aB1(a),s),A.S9(B.apm,new A.aB2(a),A.E5(s,s,B.ad,s,s,s,s,s,s,B.l,s,s,s,s,s,s,s,s,s,s))],t.p),B.aI,q,new A.ch(r,B.bM),B.afn)},
 $S:264}
 A.aB1.prototype={
 $0(){A.ec(this.a,!1).i8(!1)
@@ -108291,7 +108291,7 @@ return null},
 $S:0}
 A.aB0.prototype={
 $1(a){var s=null,r=A.a4(22),q=A.N("L'avis de "+this.a.b+" sera supprim\xe9 d\xe9finitivement.",s,s,s,B.eV,s,s)
-return A.a9Y(A.b([A.IR(B.tF,new A.aAZ(a),s),A.S9(B.aoS,new A.aB_(a),A.E5(s,s,B.ad,s,s,s,s,s,s,B.l,s,s,s,s,s,s,s,s,s,s))],t.p),B.aI,q,new A.ch(r,B.bM),B.aoO)},
+return A.a9Y(A.b([A.IR(B.tF,new A.aAZ(a),s),A.S9(B.aoR,new A.aB_(a),A.E5(s,s,B.ad,s,s,s,s,s,s,B.l,s,s,s,s,s,s,s,s,s,s))],t.p),B.aI,q,new A.ch(r,B.bM),B.aoN)},
 $S:264}
 A.aAZ.prototype={
 $0(){A.ec(this.a,!1).i8(!1)
@@ -108366,7 +108366,7 @@ $S:131}
 A.aAG.prototype={
 $1(a){var s=null,r=this.a,q=J.PX(a,new A.aAr(r)),p=A.a1(q,q.$ti.i("C.E"))
 B.b.e6(p,new A.aAs(r))
-if(p.length===0)return A.jv(s,20,A.dn(A.ah(A.b([A.a8(s,B.YX,B.h,s,s,new A.Y(B.o.D(0.1),s,s,s,s,s,B.aG),s,s,s,s,B.fl,s,s,s),B.bE,B.apr,B.eU,B.apj,B.bh,A.Cd(12,!1,B.lk,!1,"Cr\xe9er une version",new A.aAt(r),B.pH)],t.p),B.n,s,B.f,B.k),s,s),!1,s,B.Wm)
+if(p.length===0)return A.jv(s,20,A.dn(A.ah(A.b([A.a8(s,B.YX,B.h,s,s,new A.Y(B.o.D(0.1),s,s,s,s,s,B.aG),s,s,s,s,B.fl,s,s,s),B.bE,B.apq,B.eU,B.api,B.bh,A.Cd(12,!1,B.lk,!1,"Cr\xe9er une version",new A.aAt(r),B.pH)],t.p),B.n,s,B.f,B.k),s,s),!1,s,B.Wm)
 q=A.a0(p).i("X<1,e>")
 r=A.a1(new A.X(p,new A.aAu(r,this.b),q),q.i("am.E"))
 return A.ah(r,B.n,s,B.f,B.k)},
@@ -108560,7 +108560,7 @@ case 7:case 1:return A.r(q,r)
 case 2:return A.q(o.at(-1),r)}})
 return A.t($async$tR,r)},
 I(a){var s,r=this,q=null,p=A.a4(24),o=A.b4(B.Y,1.2),n=A.b([new A.bD(0,B.ab,B.r.D(0.55),B.Jy,42)],t.V),m=A.a4(23),l=A.a8(q,q,B.h,q,q,B.uv,q,3,q,q,q,q,q,q),k=B.b0.D(0.14),j=A.a4(12),i=t.p
-j=A.b([A.ak(A.b([A.a8(q,B.Yg,B.h,q,q,new A.Y(k,q,A.b4(B.b0.D(0.3),1),j,q,q,B.q),q,q,q,q,B.fk,q,q,q),B.ds,A.ba(A.ah(A.b([B.aoP,A.N("Version "+r.a.d.b,q,q,q,B.jO,q,q)],i),B.x,q,B.f,B.k),1,q),A.ya(q,B.kb,B.YB,q,q,new A.aMe(a),B.aT,q,q)],i),B.n,B.f,B.k,0),B.cu,B.aoJ,B.aQ],i)
+j=A.b([A.ak(A.b([A.a8(q,B.Yg,B.h,q,q,new A.Y(k,q,A.b4(B.b0.D(0.3),1),j,q,q,B.q),q,q,q,q,B.fk,q,q,q),B.ds,A.ba(A.ah(A.b([B.aoO,A.N("Version "+r.a.d.b,q,q,q,B.jO,q,q)],i),B.x,q,B.f,B.k),1,q),A.ya(q,B.kb,B.YB,q,q,new A.aMe(a),B.aT,q,q)],i),B.n,B.f,B.k,0),B.cu,B.aoJ,B.aQ],i)
 B.b.J(j,new A.X(B.Ba,new A.aMf(r),t.QC))
 j.push(B.cu)
 k=r.x
@@ -108640,7 +108640,7 @@ n.push(A.a8(s,B.Ul,B.h,s,s,new A.Y(B.dZ,s,A.b4(B.Y,1),p,s,s,B.q),s,170,s,s,s,s,s
 return A.jv(s,20,A.ah(n,B.x,s,B.f,B.k),!1,s,new A.T(q,q,q,q))},
 LI(a,b,c,d,e,f){var s=null,r=t.p
 return A.ah(A.b([A.ak(A.b([A.a8(s,new A.mc(d,a,16,s),B.h,s,s,new A.Y(a.D(0.12),s,s,A.a4(8),s,s,B.q),s,s,s,s,B.ez,s,s,s),B.bx,A.ba(A.N(b,s,s,s,B.tD,s,s),1,s),A.N(A.hk(c),s,s,s,A.bd(s,s,a,s,s,s,s,s,"Manrope",s,s,14,s,s,B.bk,s,s,!0,s,s,s,s,s,s,s,s),s,s),B.bQ,A.N("(total "+A.hk(f)+")",s,s,s,B.jP,s,s)],r),B.n,B.f,B.k,0),B.by,new A.Mg(e,a,8,s)],r),B.x,s,B.f,B.k)},
-ahO(a){var s=this,r=null,q=a.CW,p=a.cx,o=q+p,n=a.cy,m=a.db,l=a.dx,k=n+m+l,j=a.ch,i=j.length===0?1:Math.max(1,B.b.ga2(j).b),h=t.p,g=A.b([s.Dj(B.o,B.qy,"Langues, appareils et pages les plus vues","Audience & Pages populaires"),B.cu,B.aoX,B.ch],h)
+ahO(a){var s=this,r=null,q=a.CW,p=a.cx,o=q+p,n=a.cy,m=a.db,l=a.dx,k=n+m+l,j=a.ch,i=j.length===0?1:Math.max(1,B.b.ga2(j).b),h=t.p,g=A.b([s.Dj(B.o,B.qy,"Langues, appareils et pages les plus vues","Audience & Pages populaires"),B.cu,B.aoW,B.ch],h)
 if(j.length===0)g.push(B.ape)
 else B.b.J(g,new A.X(j,new A.aCE(i),A.a0(j).i("X<1,e>")))
 g.push(B.aQ)
@@ -108650,8 +108650,8 @@ g.push(A.ak(A.b([A.ba(s.xn(B.o,q,"Fran\xe7ais (FR)",o),1,r),B.bx,A.ba(s.xn(B.b0,
 g.push(B.ch)
 g.push(A.ak(A.b([A.ba(s.xn(B.aH,n,"Mobile",k),1,r),B.aK,A.ba(s.xn(B.a8,m,"Tablette",k),1,r),B.aK,A.ba(s.xn(B.b0,l,"PC",k),1,r)],h),B.n,B.f,B.k,0))
 return A.jv(r,20,A.ah(g,B.x,r,B.f,B.k),!1,r,B.fm)},
-ahR(a){var s,r=A.b([this.Dj(B.b0,B.Y_,"Origine g\xe9ographique et sites r\xe9f\xe9rents","Pays & Sources de trafic"),B.cu,B.apo,B.ch],t.p),q=a.dy
-if(q.length===0)r.push(B.aoQ)
+ahR(a){var s,r=A.b([this.Dj(B.b0,B.Y_,"Origine g\xe9ographique et sites r\xe9f\xe9rents","Pays & Sources de trafic"),B.cu,B.apn,B.ch],t.p),q=a.dy
+if(q.length===0)r.push(B.aoP)
 else{s=A.a0(q).i("X<1,hK>")
 q=A.a1(new A.X(q,new A.aCF(),s),s.i("am.E"))
 r.push(A.er(B.bK,q,B.dh,8,8))}r.push(B.cu)
@@ -109479,7 +109479,7 @@ j.push(B.bg)
 i=A.b([new A.e4(1,B.co,A.N(q.c,1,B.am,p,A.bd(p,p,B.D,p,p,p,p,p,"Fraunces",p,p,o?16:19,p,p,B.J,p,p,!0,p,-0.2,p,p,p,p,p,p),p,p),p)],k)
 if(!o){s=B.a8.D(0.12)
 r=A.a4(999)
-B.b.J(i,A.b([B.bx,A.a8(p,B.aoT,B.h,p,p,new A.Y(s,p,A.b4(B.a8.D(0.35),1),r,p,p,B.q),p,p,p,p,B.wq,p,p,p)],k))}i=A.b([A.ak(i,B.n,B.f,B.k,0)],k)
+B.b.J(i,A.b([B.bx,A.a8(p,B.aoS,B.h,p,p,new A.Y(s,p,A.b4(B.a8.D(0.35),1),r,p,p,B.q),p,p,p,p,B.wq,p,p,p)],k))}i=A.b([A.ak(i,B.n,B.f,B.k,0)],k)
 s=q.d
 if(s!=null&&s.length!==0)B.b.J(i,A.b([B.ai7,A.N(s,1,B.am,p,B.jP,p,p)],k))
 j.push(A.ba(A.ah(i,B.x,p,B.eO,B.k),1,p))
@@ -109704,7 +109704,7 @@ s.toString
 A.aWL(s,0,B.No,B.vK,B.fj)}},
 wy(){var s=0,r=A.u(t.H),q
 var $async$wy=A.p(function(a,b){if(a===1)return A.q(b,r)
-for(;;)switch(s){case 0:q=A.bU("mailto:ngenou.support@gmail.com",0,null)
+for(;;)switch(s){case 0:q=A.bU("mailto:support@ngenou.top",0,null)
 s=4
 return A.o(A.a8Y(q),$async$wy)
 case 4:s=b?2:3
@@ -109734,7 +109734,7 @@ aij(a){var s=this,r=null,q=a.a===B.a1,p=q?"1. Responsable":"1. Controller",o=s.a
 q=q?"5. CGU":"5. Terms"
 return A.of(A.ak(A.b([new A.rH(p,o===0,new A.aFa(s),r),B.aK,new A.rH(n,o===1,new A.aFb(s),r),B.aK,new A.rH(m,o===2,new A.aFc(s),r),B.aK,new A.rH(l,o===3,new A.aFd(s),r),B.aK,new A.rH(q,o===4,new A.aFe(s),r)],t.p),B.n,B.f,B.k,0),r,r,B.aA)},
 Vb(a5){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=this,b=null,a=a5.a===B.a1,a0=a?"\xc9diteur et Responsable du traitement":"Publisher & Data Controller",a1=A.N(a?"L'application Ngenou (Android, Windows, Linux) et le site officiel https://www.ngenou.top/ sont d\xe9velopp\xe9s et \xe9dit\xe9s par Yamga Mokube Franck Daniel, bas\xe9 en R\xe9publique du Cameroun.":"The Ngenou application (Android, Windows, Linux) and the official website https://www.ngenou.top/ are developed and published by Yamga Mokube Franck Daniel, based in the Republic of Cameroon.",b,b,b,B.jQ,b,b),a2=A.N(a?"Ngenou est con\xe7u dans le respect des lois applicables en R\xe9publique du Cameroun, des principes du RGPD (UE 2016/679) et des directives de Google Play et du Microsoft Store.":"Ngenou complies with applicable laws of the Republic of Cameroon, GDPR principles (EU 2016/679), and Google Play / Microsoft Store guidelines.",b,b,b,B.nJ,b,b),a3=c.gajA(),a4=t.p
-a2=A.ah(A.b([a1,B.c0,a2,B.c0,A.er(B.bK,A.b([A.N(a?"Pour toute question relative \xe0 vos donn\xe9es personnelles ou pour exercer vos droits (acc\xe8s, rectification, portabilit\xe9, opposition, suppression), \xe9crivez \xe0 : ":"For any privacy inquiry or to exercise your rights (access, rectification, portability, objection, erasure), email us at: ",b,b,b,B.nJ,b,b),A.is(!1,b,!0,B.P9,b,!0,b,b,b,b,b,b,b,b,b,a3,b,b,b,b,b,b,b),B.aoZ],a4),B.dh,0,0)],a4),B.x,b,B.f,B.k)
+a2=A.ah(A.b([a1,B.c0,a2,B.c0,A.er(B.bK,A.b([A.N(a?"Pour toute question relative \xe0 vos donn\xe9es personnelles ou pour exercer vos droits (acc\xe8s, rectification, portabilit\xe9, opposition, suppression), \xe9crivez \xe0 : ":"For any privacy inquiry or to exercise your rights (access, rectification, portability, objection, erasure), email us at: ",b,b,b,B.nJ,b,b),A.is(!1,b,!0,B.P9,b,!0,b,b,b,b,b,b,b,b,b,a3,b,b,b,b,b,b,b),B.aoY],a4),B.dh,0,0)],a4),B.x,b,B.f,B.k)
 a1=a?"Donn\xe9es collect\xe9es, mineurs et mesure d'audience web":"Collected Data, Minors & Website Analytics"
 s=A.N(a?"Ngenou collecte et traite uniquement les donn\xe9es strictement n\xe9cessaires \xe0 ses services :":"Ngenou collects and processes only the data strictly required for its services:",b,b,b,B.jQ,b,b)
 r=a?"Donn\xe9es de compte : ":"Account data: "
@@ -110380,7 +110380,7 @@ A.KW.prototype={
 az_(a){this.K(new A.aHf(this,a))},
 xu(){var s=0,r=A.u(t.H),q
 var $async$xu=A.p(function(a,b){if(a===1)return A.q(b,r)
-for(;;)switch(s){case 0:q=A.bU("mailto:ngenou.support@gmail.com",0,null)
+for(;;)switch(s){case 0:q=A.bU("mailto:support@ngenou.top",0,null)
 s=4
 return A.o(A.a8Y(q),$async$xu)
 case 4:s=b?2:3
@@ -110390,14 +110390,14 @@ return A.o(A.rV(q,B.ft,null),$async$xu)
 case 5:case 3:return A.r(null,r)}})
 return A.t($async$xu,r)},
 I(a1){var s,r,q=this,p=null,o=q.a.c.a===B.a1,n=o?"Puis-je utiliser Ngenou sans connexion Internet ?":"Can I use Ngenou without an Internet connection?",m=o?"En grande partie, oui. Vos cours, vos dossiers de r\xe9vision, vos extensions Ngenou Assets install\xe9es, votre planning, vos t\xe2ches ainsi que vos groupes et m\xe9dias d\xe9j\xe0 en cache restent accessibles hors-ligne. Seul Ngenou IA et la synchronisation en ligne demandent Internet.":"For the most part, yes. Your courses, folders, installed Ngenou Assets extensions, timetable, tasks, and cached groups/media remain available offline. Only Ngenou AI and online sync require an Internet connection.",l=o?"Sur quelles plateformes Ngenou est-il disponible ?":"Which platforms is Ngenou available on?",k=o?"Ngenou est disponible sur Android (APK universel 32 et 64 bits, ~43,7 Mo), Windows (.exe, et version Microsoft Store en pr\xe9paration) et Linux (.deb / .AppImage). Tous les t\xe9l\xe9chargements officiels passent directement par https://www.ngenou.top/.":"Ngenou is available on Android (universal 32 & 64-bit APK, ~43.7 MB), Windows (.exe, with Microsoft Store packaging in progress), and Linux (.deb / .AppImage). All official downloads are served directly via https://www.ngenou.top/.",j=o?"Ngenou est-il gratuit ?":"Is Ngenou free?",i=o?"Oui, Ngenou est actuellement gratuit : toutes les fonctionnalit\xe9s d'\xe9tude, le mode Ngenou IA Flash (illimit\xe9) et un quota quotidien Ngenou IA Pro sont inclus. Des options ou formules premium optionnelles pourront \xeatre propos\xe9es plus tard en toute transparence, sans frais cach\xe9s.":"Yes, Ngenou is currently free: all study features, unlimited Ngenou AI Flash mode, and a daily Ngenou AI Pro quota are included. Optional premium features or plans may be introduced later transparently, with no hidden fees.",h=o?"Comment fonctionnent le r\xe9seau social, les groupes et la messagerie ?":"How do the social feed, study groups, and messaging work?",g=o?"Le fil D\xe9couvrir et les groupes d'\xe9tude permettent d'\xe9changer entre apprenants et enseignants. La messagerie priv\xe9e et de groupe prend en charge les r\xe9ponses en glissant, les r\xe9actions, les vocaux, les images compress\xe9es et les PDF (5 Mo max par fichier). Des outils de signalement et de blocage prot\xe8gent la communaut\xe9.":"The Discover feed and study groups let students and teachers collaborate. Private and group messaging supports swipe replies, reactions, voice notes, optimized images, and PDFs (5 MB max per file). Built-in reporting and blocking tools keep the community safe.",f=o?"Quels niveaux scolaires sont pris en charge (et quid des parents) ?":"Which education levels are supported (and what about parents)?",e=o?"Ngenou s'adapte du primaire \xe0 l'enseignement sup\xe9rieur (primaire, secondaire, universit\xe9). L'utilisation est autonome d\xe8s 13 ans et recommand\xe9e sous la supervision d'un parent ou enseignant pour le primaire. Les comptes Parents d\xe9di\xe9s ne sont pas encore inclus dans la version 2.0.0, mais un espace Parent est pr\xe9vu prochainement.":"Ngenou adapts from primary school through higher education (primary, secondary, university). Use is independent from age 13, and under parent or teacher supervision for primary school. Dedicated Parent accounts are not yet included in v2.0.0, but a Parent Space is planned in an upcoming release.",d=o?"Comment sont prot\xe9g\xe9es mes questions pos\xe9es au tuteur IA ?":"How are my questions to the AI tutor protected?",c=o?"Vos questions passent par notre passerelle serveur chiffr\xe9e (HTTPS/TLS) sans inclure votre nom complet ni votre adresse e-mail. Vos \xe9changes ne sont jamais utilis\xe9s pour entra\xeener des mod\xe8les publics et vous pouvez effacer votre historique IA \xe0 tout instant.":"Your questions go through our encrypted server gateway (HTTPS/TLS) without sending your full name or email address. Your conversations are never used to train public models, and you can clear your AI history anytime.",b=o?"Dans quelles langues l'application et le site sont-ils disponibles ?":"Which languages are the app and website available in?",a=o?"Ngenou (application et site officiel) est 100 % bilingue fran\xe7ais et anglais : interface, cours int\xe9gr\xe9s, g\xe9n\xe9ration IA, emplois du temps et page Nouveaut\xe9s. La langue est synchronis\xe9e avec votre compte et modifiable \xe0 tout moment.":"Ngenou (both app and official website) is 100% bilingual in French and English: interface, built-in courses, AI generation, timetables, and the Releases page. Your language stays synced with your account and can be changed anytime.",a0=o?"Comment supprimer d\xe9finitivement mon compte et mes donn\xe9es ?":"How can I permanently delete my account and data?"
-o=o?"Ouvrez Param\xe8tres > \xab Supprimer d\xe9finitivement mon compte \xbb dans l'application pour effacer imm\xe9diatement vos donn\xe9es locales et cloud. Vous pouvez aussi \xe9crire \xe0 ngenou.support@gmail.com (demande trait\xe9e sous 48 h ouvr\xe9es).":'Open Settings > "Permanently delete my account" in the app to immediately erase your local and cloud data. You can also email ngenou.support@gmail.com (processed within 48 business hours).'
+o=o?"Ouvrez Param\xe8tres > \xab Supprimer d\xe9finitivement mon compte \xbb dans l'application pour effacer imm\xe9diatement vos donn\xe9es locales et cloud. Vous pouvez aussi \xe9crire \xe0 support@ngenou.top (demande trait\xe9e sous 48 h ouvr\xe9es).":'Open Settings > "Permanently delete my account" in the app to immediately erase your local and cloud data. You can also email support@ngenou.top (processed within 48 business hours).'
 s=A.b([new A.li(n,m),new A.li(l,k),new A.li(j,i),new A.li(h,g),new A.li(f,e),new A.li(d,c),new A.li(b,a),new A.li(a0,o)],t.zX)
 o=q.a
 n=o.c.a===B.a1
 m=n?"Questions fr\xe9quentes":"Frequently Asked Questions"
 o=o.d
 l=t.p
-r=A.a8(p,new A.fP(A.ah(A.b([new A.Bt(m,p,o,p),B.c0,A.er(B.jS,A.b([A.N(n?"Une autre question ? \xc9crivez-nous \xe0 ":"Have another question? Email us at ",p,p,p,B.tB,p,p),A.cr(A.cH(p,B.aoM,B.Q,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,q.gauv(),p,p,p,p,p,p,p,p,p,!1,B.ai),B.bq,p,p,p,p)],l),B.cI,0,0),B.ai9,new A.el(B.QR,A.ah(A.nH(8,new A.aHh(q,s),!0,t.C),B.n,p,B.f,B.k),p)],l),B.n,p,B.f,B.k),1200,p,p),B.h,p,p,p,p,p,p,p,B.w6,p,p,p)
+r=A.a8(p,new A.fP(A.ah(A.b([new A.Bt(m,p,o,p),B.c0,A.er(B.jS,A.b([A.N(n?"Une autre question ? \xc9crivez-nous \xe0 ":"Have another question? Email us at ",p,p,p,B.tB,p,p),A.cr(A.cH(p,B.aps,B.Q,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,q.gauv(),p,p,p,p,p,p,p,p,p,!1,B.ai),B.bq,p,p,p,p)],l),B.cI,0,0),B.ai9,new A.el(B.QR,A.ah(A.nH(8,new A.aHh(q,s),!0,t.C),B.n,p,B.f,B.k),p)],l),B.n,p,B.f,B.k),1200,p,p),B.h,p,p,p,p,p,p,p,B.w6,p,p,p)
 if(q.a.d||q.e)return r
 q.e=!0
 return A.jk(A.im(A.id(r),B.bU,p,A.b8(6e5,0,0)),0.04,p,p,A.b8(6e5,0,0),0)}}
@@ -111044,7 +111044,7 @@ $2(a,b){return A.BQ(new A.wS(b.r.h(0,"id"),null),b.y)},
 $S:52}
 A.aT4.prototype={
 $2(a,b){var s=null
-return A.zg(s,s,A.dn(A.ah(A.b([B.apk,B.bE,A.S9(B.ap4,new A.aSX(a),s)],t.p),B.n,s,B.f,B.G),s,s),s)},
+return A.zg(s,s,A.dn(A.ah(A.b([B.apj,B.bE,A.S9(B.ap4,new A.aSX(a),s)],t.p),B.n,s,B.f,B.G),s,s),s)},
 $S:761}
 A.aSX.prototype={
 $0(){return A.eO(this.a).eT("/",null)},
@@ -119147,8 +119147,8 @@ B.aQ=new A.bA(null,14,null,null)
 B.D=new A.A(1,0.9529411764705882,0.9333333333333333,0.8862745098039215,B.i)
 B.af=new A.iq(600)
 B.tz=new A.n(!0,B.D,null,"Manrope",null,null,15,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.ap2=new A.bP("Aucun avis ne correspond \xe0 votre filtre.",null,B.tz,null,null,null,null,null,null)
-B.a7G=s([B.Yj,B.aQ,B.ap2],t.p)
+B.ap1=new A.bP("Aucun avis ne correspond \xe0 votre filtre.",null,B.tz,null,null,null,null,null,null)
+B.a7G=s([B.Yj,B.aQ,B.ap1],t.p)
 B.Ui=new A.jD(B.aF,B.f,B.k,B.n,null,B.bz,null,0,B.a7G,null)
 B.Sz=new A.f0(B.C,null,null,B.Ui,null)
 B.VI=new A.T(0,32,0,32)
@@ -119167,11 +119167,11 @@ B.SD=new A.f0(B.C,null,null,B.adE,null)
 B.J=new A.iq(700)
 B.akf=new A.n(!0,B.D,null,"Fraunces",null,null,26,B.J,null,-0.4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.b4=new A.om(2,"center")
-B.app=new A.bP("Espace Administration",null,B.akf,B.b4,null,null,null,null,null)
-B.SE=new A.f0(B.C,null,null,B.app,null)
+B.apo=new A.bP("Espace Administration",null,B.akf,B.b4,null,null,null,null,null)
+B.SE=new A.f0(B.C,null,null,B.apo,null)
 B.P6=new A.n(!0,B.u,null,"Manrope",null,null,13.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.ap1=new A.bP("G\xe9rez les versions, la traduction IA et les avis utilisateurs de Ngenou.",null,B.P6,B.b4,null,null,null,null,null)
-B.SF=new A.f0(B.C,null,null,B.ap1,null)
+B.ap0=new A.bP("G\xe9rez les versions, la traduction IA et les avis utilisateurs de Ngenou.",null,B.P6,B.b4,null,null,null,null,null)
+B.SF=new A.f0(B.C,null,null,B.ap0,null)
 B.SG=new A.jB(0,"close")
 B.v3=new A.jB(1,"error")
 B.SH=new A.jB(2,"join")
@@ -119346,17 +119346,17 @@ B.Ue=new A.A(1,0.13333333333333333,0.19607843137254902,0.32941176470588235,B.i)
 B.p9=new A.A(1,0.12156862745098039,0.1607843137254902,0.21568627450980393,B.i)
 B.x=new A.tu(0,"start")
 B.nK=new A.n(!0,B.D,null,"Manrope",null,null,16,B.J,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoV=new A.bP("Activit\xe9 des 14 derniers jours",null,B.nK,null,null,null,null,null,null)
+B.aoU=new A.bP("Activit\xe9 des 14 derniers jours",null,B.nK,null,null,null,null,null,null)
 B.tC=new A.n(!0,B.u,null,"Manrope",null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aps=new A.bP("Pages vues et t\xe9l\xe9chargements quotidiens",null,B.tC,null,null,null,null,null,null)
-B.a6e=s([B.aoV,B.aps],t.p)
+B.apr=new A.bP("Pages vues et t\xe9l\xe9chargements quotidiens",null,B.tC,null,null,null,null,null,null)
+B.a6e=s([B.aoU,B.apr],t.p)
 B.Uj=new A.jD(B.aF,B.f,B.k,B.x,null,B.bz,null,0,B.a6e,null)
 B.x1=new A.ax(61097,"MaterialIcons",null,!1)
 B.Z5=new A.bc(B.x1,36,B.u,null,null)
 B.c0=new A.bA(null,12,null,null)
 B.am_=new A.n(!0,B.u,null,"Manrope",null,null,13,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.api=new A.bP("Aucune fonctionnalit\xe9 ajout\xe9e.\nCliquez sur \xab Ajouter \xbb pour illustrer cette version.",null,B.am_,B.b4,null,null,null,null,null)
-B.a5_=s([B.Z5,B.c0,B.api],t.p)
+B.aph=new A.bP("Aucune fonctionnalit\xe9 ajout\xe9e.\nCliquez sur \xab Ajouter \xbb pour illustrer cette version.",null,B.am_,B.b4,null,null,null,null,null)
+B.a5_=s([B.Z5,B.c0,B.aph],t.p)
 B.Uk=new A.jD(B.aF,B.f,B.k,B.n,null,B.bz,null,0,B.a5_,null)
 B.eO=new A.q6(2,"center")
 B.XH=new A.ax(63520,"MaterialIcons",null,!1)
@@ -122509,8 +122509,8 @@ B.JC=new A.ap_(0,"max")
 B.adz=new A.V4(0,"nearestOverlay")
 B.adA=new A.V4(1,"rootOverlay")
 B.aln=new A.n(!0,B.o,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aph=new A.bP("ngenou.support@gmail.com",null,B.aln,null,null,null,null,null,null)
-B.adB=new A.aH(B.pD,B.aph,null)
+B.ap2=new A.bP("support@ngenou.top",null,B.aln,null,null,null,null,null,null)
+B.adB=new A.aH(B.pD,B.ap2,null)
 B.adG=new A.Go(null)
 B.cP=new A.Va(0,"fill")
 B.c_=new A.Va(1,"stroke")
@@ -122628,23 +122628,23 @@ B.rJ=new A.jh(null,null)
 B.YM=new A.bc(B.xs,26,B.ad,null,null)
 B.bg=new A.bA(12,null,null,null)
 B.ajQ=new A.n(!0,B.D,null,"Fraunces",null,null,19,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoU=new A.bP("Confirmer la suppression",null,B.ajQ,null,null,null,null,null,null)
-B.WM=new A.fH(1,B.eA,B.aoU,null)
+B.aoT=new A.bP("Confirmer la suppression",null,B.ajQ,null,null,null,null,null,null)
+B.WM=new A.fH(1,B.eA,B.aoT,null)
 B.a_U=s([B.YM,B.bg,B.WM],t.p)
 B.afn=new A.hW(B.aA,B.f,B.k,B.n,null,B.bz,null,0,B.a_U,null)
 B.UY=new A.xH(null,1,null)
 B.wz=new A.fH(1,B.eA,B.UY,null)
 B.VU=new A.T(14,0,14,0)
 B.am8=new A.n(!0,B.u,null,"Manrope",null,null,10.5,B.J,null,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.apl=new A.bP("OU PAR EMAIL",null,B.am8,null,null,null,null,null,null)
-B.adC=new A.aH(B.VU,B.apl,null)
+B.apk=new A.bP("OU PAR EMAIL",null,B.am8,null,null,null,null,null,null)
+B.adC=new A.aH(B.VU,B.apk,null)
 B.a3j=s([B.wz,B.adC,B.wz],t.p)
 B.afo=new A.hW(B.aA,B.f,B.k,B.n,null,B.bz,null,0,B.a3j,null)
 B.YE=new A.bc(B.hr,19,B.o,null,null)
 B.bx=new A.bA(10,null,null,null)
 B.amZ=new A.n(!0,B.u,null,"Manrope",null,null,12.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.apm=new A.bP("Saisissez vos textes en fran\xe7ais : l'IA g\xe9n\xe8re automatiquement la version anglaise (FR \u2192 EN) \xe0 l'enregistrement. Les captures d'\xe9cran restent identiques dans les deux langues.",null,B.amZ,null,null,null,null,null,null)
-B.WL=new A.fH(1,B.eA,B.apm,null)
+B.apl=new A.bP("Saisissez vos textes en fran\xe7ais : l'IA g\xe9n\xe8re automatiquement la version anglaise (FR \u2192 EN) \xe0 l'enregistrement. Les captures d'\xe9cran restent identiques dans les deux langues.",null,B.amZ,null,null,null,null,null,null)
+B.WL=new A.fH(1,B.eA,B.apl,null)
 B.a47=s([B.YE,B.bx,B.WL],t.p)
 B.afp=new A.hW(B.aA,B.f,B.k,B.x,null,B.bz,null,0,B.a47,null)
 B.Yw=new A.bc(B.qr,12.5,B.a8,null,null)
@@ -122656,8 +122656,8 @@ B.afq=new A.hW(B.aA,B.f,B.G,B.n,null,B.bz,null,0,B.a4P,null)
 B.TL=new A.A(1,0.9882352941176471,0.6470588235294118,0.6470588235294118,B.i)
 B.Yk=new A.bc(B.lo,20,B.TL,null,null)
 B.OZ=new A.n(!0,B.l,null,null,null,null,13,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.ap0=new A.bP("Impossible de d\xe9marrer le t\xe9l\xe9chargement.",null,B.OZ,null,null,null,null,null,null)
-B.WK=new A.fH(1,B.eA,B.ap0,null)
+B.ap_=new A.bP("Impossible de d\xe9marrer le t\xe9l\xe9chargement.",null,B.OZ,null,null,null,null,null,null)
+B.WK=new A.fH(1,B.eA,B.ap_,null)
 B.a7c=s([B.Yk,B.bg,B.WK],t.p)
 B.afr=new A.hW(B.aA,B.f,B.k,B.n,null,B.bz,null,0,B.a7c,null)
 B.Y8=new A.bc(B.hr,17,B.o,null,null)
@@ -122669,8 +122669,8 @@ B.afs=new A.hW(B.aA,B.f,B.G,B.n,null,B.bz,null,0,B.a6q,null)
 B.Z1=new A.bc(B.xj,12,B.l,null,null)
 B.fR=new A.bA(5,null,null,null)
 B.am3=new A.n(!0,B.l,null,null,null,null,10.5,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoR=new A.bP("Agrandir",null,B.am3,null,null,null,null,null,null)
-B.a1L=s([B.Z1,B.fR,B.aoR],t.p)
+B.aoQ=new A.bP("Agrandir",null,B.am3,null,null,null,null,null,null)
+B.a1L=s([B.Z1,B.fR,B.aoQ],t.p)
 B.aft=new A.hW(B.aA,B.f,B.G,B.n,null,B.bz,null,0,B.a1L,null)
 B.arT=new A.Lz(B.o,"Vues",null)
 B.fQ=new A.bA(16,null,null,null)
@@ -122680,8 +122680,8 @@ B.afu=new A.hW(B.aA,B.f,B.G,B.n,null,B.bz,null,0,B.a77,null)
 B.SQ=new A.lG(2.2,B.p9,null)
 B.ai3=new A.bA(18,18,B.SQ,null)
 B.OW=new A.n(!0,B.p9,null,"Manrope",null,null,14.5,B.J,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.apq=new A.bP("Connexion en cours\u2026",null,B.OW,null,null,null,null,null,null)
-B.a8K=s([B.ai3,B.bg,B.apq],t.p)
+B.app=new A.bP("Connexion en cours\u2026",null,B.OW,null,null,null,null,null,null)
+B.a8K=s([B.ai3,B.bg,B.app],t.p)
 B.afv=new A.hW(B.aA,B.eO,B.k,B.n,null,B.bz,null,0,B.a8K,null)
 B.afw=new A.HD(1333)
 B.rK=new A.HD(2222)
@@ -122986,8 +122986,8 @@ B.aih=new A.mo(5,"timeout")
 B.aii=new A.zC(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.apb=new A.bP("Avis supprim\xe9.",null,null,null,null,null,null,null,null)
 B.aij=new A.mn(B.apb,B.aH,null,null,null,null,null,null,B.cG,null,null,null,null,B.b1,!1,null,null,null,B.A,null)
-B.aoW=new A.bP("Veuillez renseigner le titre et la description.",null,null,null,null,null,null,null,null)
-B.aik=new A.mn(B.aoW,B.oX,null,null,null,null,null,null,null,null,null,null,null,B.b1,!1,null,null,null,B.A,null)
+B.aoV=new A.bP("Veuillez renseigner le titre et la description.",null,null,null,null,null,null,null,null)
+B.aik=new A.mn(B.aoV,B.oX,null,null,null,null,null,null,null,null,null,null,null,B.b1,!1,null,null,null,B.A,null)
 B.ny=new A.vo(0,"connecting")
 B.i7=new A.vo(1,"open")
 B.tp=new A.vo(2,"disconnecting")
@@ -123452,31 +123452,29 @@ B.amR=new A.n(!0,B.ay,null,".AppleSystemUIFont",null,null,null,null,null,null,nu
 B.ani=new A.n(!0,B.r,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.p,null,null,null,"blackRedwoodCity labelMedium",null,null,null,null)
 B.ajs=new A.n(!0,B.r,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.p,null,null,null,"blackRedwoodCity labelSmall",null,null,null,null)
 B.aoH=new A.eU(B.alI,B.akk,B.alJ,B.amn,B.ajV,B.ak2,B.akI,B.ame,B.akZ,B.amV,B.ajj,B.ajF,B.amR,B.ani,B.ajs)
-B.ak4=new A.n(!0,B.o,null,null,null,null,null,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.P9=new A.bP("ngenou.support@gmail.com",null,B.ak4,null,null,null,null,null,null)
 B.aoI=new A.bP("Ngenou",null,B.P3,null,null,null,null,null,null)
 B.anx=new A.n(!0,B.u,null,"Manrope",null,null,13,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aoJ=new A.bP("S\xe9lectionnez la plateforme \xe0 mettre \xe0 jour :",null,B.anx,null,null,null,null,null,null)
 B.amo=new A.n(!0,B.u,null,"Manrope",null,null,13,B.as,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aoK=new A.bP("Retour au site public ngenou.top",null,B.amo,null,null,null,null,null,null)
 B.aoL=new A.bP("Enregistrer la fonctionnalit\xe9",null,null,null,null,null,null,null,null)
-B.ajk=new A.n(!0,B.o,null,null,null,null,15,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoM=new A.bP("ngenou.support@gmail.com",null,B.ajk,null,null,null,null,null,null)
-B.aoN=new A.bP("Continuer avec Google",null,B.OW,null,null,null,null,null,null)
+B.aoM=new A.bP("Continuer avec Google",null,B.OW,null,null,null,null,null,null)
 B.ak9=new A.n(!0,B.D,null,"Fraunces",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoO=new A.bP("Supprimer cet avis ?",null,B.ak9,null,null,null,null,null,null)
+B.aoN=new A.bP("Supprimer cet avis ?",null,B.ak9,null,null,null,null,null,null)
 B.amv=new A.n(!0,B.D,null,"Fraunces",null,null,19,B.J,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoP=new A.bP("Mettre \xe0 jour un fichier",null,B.amv,null,null,null,null,null,null)
-B.aoQ=new A.bP("Aucune donn\xe9e g\xe9ographique pour le moment.",null,B.jO,null,null,null,null,null,null)
-B.aoS=new A.bP("Supprimer",null,null,null,null,null,null,null,null)
+B.aoO=new A.bP("Mettre \xe0 jour un fichier",null,B.amv,null,null,null,null,null,null)
+B.aoP=new A.bP("Aucune donn\xe9e g\xe9ographique pour le moment.",null,B.jO,null,null,null,null,null,null)
+B.aoR=new A.bP("Supprimer",null,null,null,null,null,null,null,null)
 B.ao6=new A.n(!0,B.a8,null,"Manrope",null,null,9.5,B.bk,null,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoT=new A.bP("ADMIN",null,B.ao6,null,null,null,null,null,null)
+B.aoS=new A.bP("ADMIN",null,B.ao6,null,null,null,null,null,null)
 B.tA=new A.n(!0,B.u,null,"Manrope",null,null,10.5,B.bk,null,0.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aoX=new A.bP("PAGES LES PLUS CONSULT\xc9ES",null,B.tA,null,null,null,null,null,null)
-B.aoY=new A.bP("Mot de passe",null,B.cX,null,null,null,null,null,null)
-B.aoZ=new A.bP(".",null,B.eV,null,null,null,null,null,null)
+B.aoW=new A.bP("PAGES LES PLUS CONSULT\xc9ES",null,B.tA,null,null,null,null,null,null)
+B.ak4=new A.n(!0,B.o,null,null,null,null,null,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.P9=new A.bP("support@ngenou.top",null,B.ak4,null,null,null,null,null,null)
+B.aoX=new A.bP("Mot de passe",null,B.cX,null,null,null,null,null,null)
+B.aoY=new A.bP(".",null,B.eV,null,null,null,null,null,null)
 B.akw=new A.n(!0,B.l,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.ap_=new A.bP("Go to home page",null,B.akw,null,null,null,null,null,null)
+B.aoZ=new A.bP("Go to home page",null,B.akw,null,null,null,null,null,null)
 B.ap3=new A.bP("Adresse email administrateur",null,B.cX,null,null,null,null,null,null)
 B.ap4=new A.bP("Retour \xe0 l'accueil",null,null,null,null,null,null,null,null)
 B.ap5=new A.bP("Trafic direct uniquement (aucun r\xe9f\xe9rent externe sur la p\xe9riode).",null,B.jO,null,null,null,null,null,null)
@@ -123489,13 +123487,15 @@ B.akJ=new A.n(!0,B.l,null,null,null,null,13.5,B.J,null,null,null,null,1.2,null,n
 B.apd=new A.bP("T\xe9l\xe9chargement lanc\xe9",null,B.akJ,null,null,null,null,null,null)
 B.ape=new A.bP("En attente des premi\xe8res visites.",null,B.jO,null,null,null,null,null,null)
 B.apf=new A.bP("Page Not Found",null,B.jN,null,null,null,null,null,null)
-B.apj=new A.bP("Modifiez votre recherche ou cr\xe9ez une nouvelle version.",null,B.ia,null,null,null,null,null,null)
+B.api=new A.bP("Modifiez votre recherche ou cr\xe9ez une nouvelle version.",null,B.ia,null,null,null,null,null,null)
 B.alX=new A.n(!0,null,null,null,null,null,24,B.J,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.apk=new A.bP("404 - Page introuvable",null,B.alX,null,null,null,null,null,null)
-B.apn=new A.bP("Supprimer d\xe9finitivement",null,null,null,null,null,null,null,null)
-B.apo=new A.bP("PRINCIPAUX PAYS",null,B.tA,null,null,null,null,null,null)
+B.apj=new A.bP("404 - Page introuvable",null,B.alX,null,null,null,null,null,null)
+B.apm=new A.bP("Supprimer d\xe9finitivement",null,null,null,null,null,null,null,null)
+B.apn=new A.bP("PRINCIPAUX PAYS",null,B.tA,null,null,null,null,null,null)
 B.tF=new A.bP("Annuler",null,B.eV,null,null,null,null,null,null)
-B.apr=new A.bP("Aucune version trouv\xe9e avec ces crit\xe8res.",null,B.nK,null,null,null,null,null,null)
+B.apq=new A.bP("Aucune version trouv\xe9e avec ces crit\xe8res.",null,B.nK,null,null,null,null,null,null)
+B.ajk=new A.n(!0,B.o,null,null,null,null,15,B.af,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.aps=new A.bP("support@ngenou.top",null,B.ajk,null,null,null,null,null,null)
 B.apt=new A.Yv(0,"system")
 B.Pa=new A.Yv(2,"dark")
 B.adc=new A.h(0.05,0)

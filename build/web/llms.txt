@@ -2,7 +2,7 @@
 
 > Ngenou (v2.0.0) est une application d'étude tout-en-un bilingue (français & anglais) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Comprends · Maîtrise ».
 
-Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun). Site officiel : https://www.ngenou.top/. Contact : `ngenou.support@gmail.com`.
+Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun). Site officiel : https://www.ngenou.top/. Contact : `support@ngenou.top`.
 
 ## Modèle économique & Public
 - **Gratuit actuellement** : toutes les fonctionnalités d'étude, **Ngenou IA Flash illimité** et un quota quotidien **Pro**. Des formules premium optionnelles pourront être proposées ultérieurement en toute transparence.
