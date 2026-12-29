@@ -8,6 +8,7 @@ import '../models/app_release.dart';
 import '../supabase/providers.dart';
 import '../theme/app_colors.dart';
 import '../utils/download_url_helper.dart';
+import 'download_toast.dart';
 import 'platform_logo.dart';
 
 // ---------------------------------------------------------------------------
@@ -587,28 +588,13 @@ class _PlatformTileState extends State<_PlatformTile> {
       if (ok) {
         widget.entry.onDownloaded?.call();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Row(children: [
-              Icon(Icons.check_circle_rounded,
-                  color: AppColors.success, size: 20),
-              SizedBox(width: 10),
-              Text('Téléchargement en cours...'),
-            ]),
-            backgroundColor: const Color(0xFF0D172A),
-            behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            duration: const Duration(seconds: 4),
-          ));
+          final label = _platformMeta[widget.entry.platform]!.label;
+          showDownloadStartedToast(context, platformLabel: label);
         }
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Impossible de démarrer le téléchargement.'),
-          backgroundColor: AppColors.error,
-          behavior: SnackBarBehavior.floating,
-        ));
+        showDownloadErrorToast(context);
       }
     }
   }
@@ -770,28 +756,13 @@ class _PlatformRowState extends State<_PlatformRow> {
       if (ok) {
         widget.entry.onDownloaded?.call();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Row(children: [
-              Icon(Icons.check_circle_rounded,
-                  color: AppColors.success, size: 20),
-              SizedBox(width: 10),
-              Text('Téléchargement en cours...'),
-            ]),
-            backgroundColor: const Color(0xFF0D172A),
-            behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            duration: const Duration(seconds: 4),
-          ));
+          final label = _platformMeta[widget.entry.platform]!.label;
+          showDownloadStartedToast(context, platformLabel: label);
         }
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Impossible de démarrer le téléchargement.'),
-          backgroundColor: AppColors.error,
-          behavior: SnackBarBehavior.floating,
-        ));
+        showDownloadErrorToast(context);
       }
     }
   }

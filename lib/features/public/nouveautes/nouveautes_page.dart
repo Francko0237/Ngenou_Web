@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/mockup_lightbox.dart';
 import '../../../core/widgets/phone_mockup.dart';
 import '../../../core/utils/download_url_helper.dart';
+import '../../../core/widgets/download_toast.dart';
 import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
@@ -902,14 +903,16 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
     try {
       await launchUrl(uri,
           mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
-      if (mounted) Navigator.pop(context);
+      if (mounted) {
+        final label = widget.entry.label;
+        final navigator = Navigator.of(context);
+        final rootContext = navigator.context;
+        navigator.pop();
+        showDownloadStartedToast(rootContext, platformLabel: label);
+      }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Impossible de démarrer le téléchargement.'),
-          backgroundColor: AppColors.error,
-          behavior: SnackBarBehavior.floating,
-        ));
+        showDownloadErrorToast(context);
       }
     }
   }
