@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/app_release.dart';
@@ -211,16 +212,20 @@ class ReleaseRepository {
       throw Exception('Supabase n\'est pas configuré.');
     }
 
-    try {
-      final session = client.auth.currentSession;
-      if (session != null && session.isExpired) {
-        await client.auth.refreshSession();
-      }
-    } catch (_) {}
+    var session = client.auth.currentSession;
+    if (session == null || session.isExpired) {
+      final refreshed = await client.auth.refreshSession();
+      session = refreshed.session;
+    }
+    if (session == null || session.accessToken.isEmpty) {
+      throw Exception(
+          'Session administrateur expirée. Veuillez vous reconnecter.');
+    }
 
     final response = await client.functions
         .invoke(
           'translate-release',
+          headers: {'Authorization': 'Bearer ${session.accessToken}'},
           body: {
             'title': title,
             'notes': notes,
@@ -232,9 +237,22 @@ class ReleaseRepository {
                 .toList(),
           },
         )
-        .timeout(const Duration(seconds: 35));
+        .timeout(const Duration(seconds: 45));
 
-    final raw = response.data;
+    dynamic raw = response.data;
+    if (raw is String && raw.trim().isNotEmpty) {
+      try {
+        raw = jsonDecode(raw);
+      } catch (_) {}
+    }
+
+    if (response.status < 200 || response.status >= 300) {
+      final errMsg = raw is Map && raw['error'] != null
+          ? raw['error'].toString()
+          : 'HTTP ${response.status}';
+      throw Exception('Erreur de traduction IA ($errMsg).');
+    }
+
     if (raw is! Map) {
       throw Exception('Réponse invalide du service de traduction IA.');
     }

@@ -54,6 +54,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   String? _initialNotesFr;
   String? _existingTitleEn;
   String? _existingNotesEn;
+  DateTime? _initialPublishedAt;
 
   int _highestExistingVersionCode = 0;
   List<ReleaseFeature> _features = [];
@@ -107,6 +108,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           _initialNotesFr = release.notes.trim();
           _existingTitleEn = release.titleEn;
           _existingNotesEn = release.notesEn;
+          _initialPublishedAt = release.publishedAt;
           _apkUrlController.text = release.apkUrl ?? '';
           _windowsUrlController.text = release.windowsUrl ?? '';
           _linuxUrlController.text = release.linuxUrl ?? '';
@@ -532,8 +534,11 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           titleFr != _initialTitleFr ||
           notesFr != _initialNotesFr ||
           (_existingTitleEn == null || _existingTitleEn!.trim().isEmpty) ||
-          (_existingNotesEn == null || _existingNotesEn!.trim().isEmpty) ||
-          featuresToSave.any((f) => !f.hasEnglishTranslation);
+          (notesFr.isNotEmpty &&
+              (_existingNotesEn == null || _existingNotesEn!.trim().isEmpty)) ||
+          featuresToSave.any((f) =>
+              (f.titleEn ?? '').trim().isEmpty ||
+              (f.body.trim().isNotEmpty && (f.bodyEn ?? '').trim().isEmpty));
 
       var translationFailed = false;
       if (needsTranslation) {
@@ -597,7 +602,8 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             : null,
         forceUpdate: _forceUpdate,
         isPublished: _isPublished,
-        publishedAt: _isPublished ? DateTime.now() : null,
+        publishedAt:
+            _isPublished ? (_initialPublishedAt ?? DateTime.now()) : null,
       );
 
       final saved = await repo.saveRelease(release);
@@ -751,7 +757,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                       ),
                       child: const Row(
                         children: [
-                          Icon(Icons.translate_rounded,
+                          Icon(Icons.language_rounded,
                               color: AppColors.cyan, size: 18),
                           SizedBox(width: 10),
                           Expanded(
