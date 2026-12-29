@@ -37,7 +37,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
   }
 
   Future<void> _openEmail() async {
-    final uri = Uri.parse('mailto:ngenou.support@gmail.com');
+    final uri = Uri.parse('mailto:support@ngenou.top');
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     }
@@ -274,7 +274,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                   InkWell(
                     onTap: _openEmail,
                     child: const Text(
-                      'ngenou.support@gmail.com',
+                      'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
                         fontWeight: FontWeight.w600,
@@ -457,7 +457,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                   InkWell(
                     onTap: _openEmail,
                     child: const Text(
-                      'ngenou.support@gmail.com',
+                      'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
                         fontWeight: FontWeight.w600,

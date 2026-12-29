@@ -110,7 +110,7 @@ flutter run -d chrome \
 Un bug d'affichage, un lien de téléchargement cassé ou une suggestion d'amélioration pour le site ?
 
 - 🐛 **Ouvrir un ticket GitHub** : [github.com/Francko0237/Ngenou_Web/issues](https://github.com/Francko0237/Ngenou_Web/issues) *(précisez l'URL, le navigateur/appareil et une capture si possible)*
-- 📧 **Support & Protection des données** : `ngenou.support@gmail.com`
+- 📧 **Support & Protection des données** : `support@ngenou.top`
 
 ---
 

@@ -2230,7 +2230,7 @@ class _FaqSectionState extends State<_FaqSection> {
   }
 
   Future<void> _openSupportEmail() async {
-    final uri = Uri.parse('mailto:ngenou.support@gmail.com');
+    final uri = Uri.parse('mailto:support@ngenou.top');
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     }
@@ -2265,7 +2265,7 @@ class _FaqSectionState extends State<_FaqSection> {
                   child: GestureDetector(
                     onTap: _openSupportEmail,
                     child: const Text(
-                      'ngenou.support@gmail.com',
+                      'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
                         fontSize: 15,

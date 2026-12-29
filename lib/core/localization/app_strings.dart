@@ -367,8 +367,8 @@ class AppStrings {
       ? 'Comment supprimer définitivement mon compte et mes données ?'
       : 'How can I permanently delete my account and data?';
   String get faq8Answer => isFr
-      ? 'Ouvrez Paramètres > « Supprimer définitivement mon compte » dans l\'application pour effacer immédiatement vos données locales et cloud. Vous pouvez aussi écrire à ngenou.support@gmail.com (demande traitée sous 48 h ouvrées).'
-      : 'Open Settings > "Permanently delete my account" in the app to immediately erase your local and cloud data. You can also email ngenou.support@gmail.com (processed within 48 business hours).';
+      ? 'Ouvrez Paramètres > « Supprimer définitivement mon compte » dans l\'application pour effacer immédiatement vos données locales et cloud. Vous pouvez aussi écrire à support@ngenou.top (demande traitée sous 48 h ouvrées).'
+      : 'Open Settings > "Permanently delete my account" in the app to immediately erase your local and cloud data. You can also email support@ngenou.top (processed within 48 business hours).';
 
   // ---------------------------------------------------------------------------
   // Footer

@@ -11,7 +11,7 @@ class SiteFooter extends ConsumerWidget {
   const SiteFooter({super.key});
 
   Future<void> _openEmail() async {
-    final uri = Uri.parse('mailto:ngenou.support@gmail.com');
+    final uri = Uri.parse('mailto:support@ngenou.top');
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     }
@@ -137,7 +137,7 @@ class SiteFooter extends ConsumerWidget {
                         child: const Padding(
                           padding: EdgeInsets.symmetric(vertical: 4),
                           child: Text(
-                            'ngenou.support@gmail.com',
+                            'support@ngenou.top',
                             style: TextStyle(
                               color: AppColors.cyan,
                               fontSize: 13,
