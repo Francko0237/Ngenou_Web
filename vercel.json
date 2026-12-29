@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/((?!nouveautes$|confidentialite$).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|nouveautes$|confidentialite$).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

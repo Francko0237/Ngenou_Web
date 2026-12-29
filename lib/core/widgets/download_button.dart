@@ -7,6 +7,7 @@ import '../localization/app_strings.dart';
 import '../models/app_release.dart';
 import '../supabase/providers.dart';
 import '../theme/app_colors.dart';
+import '../utils/download_url_helper.dart';
 import 'platform_logo.dart';
 
 // ---------------------------------------------------------------------------
@@ -559,7 +560,7 @@ const _platformMeta = {
   PlatformBrand.linux: _PlatformMeta(
     label: 'Linux',
     sublabel: '.deb / AppImage',
-    accent: Color(0xFFE8A034),
+    accent: Color(0xFFE2E8F0),
   ),
 };
 
@@ -579,7 +580,7 @@ class _PlatformTileState extends State<_PlatformTile> {
   bool _isHovered = false;
 
   Future<void> _launch() async {
-    final uri = Uri.parse(widget.entry.url);
+    final uri = resolveDownloadUri(widget.entry.url);
     try {
       final ok = await launchUrl(uri,
           mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
@@ -762,7 +763,7 @@ class _PlatformRowState extends State<_PlatformRow> {
   bool _isHovered = false;
 
   Future<void> _launch() async {
-    final uri = Uri.parse(widget.entry.url);
+    final uri = resolveDownloadUri(widget.entry.url);
     try {
       final ok = await launchUrl(uri,
           mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');
@@ -903,7 +904,11 @@ class _PlatformRowState extends State<_PlatformRow> {
                   children: [
                     Icon(
                       Icons.download_rounded,
-                      color: _isHovered ? Colors.white : c,
+                      color: _isHovered
+                          ? (c.computeLuminance() > 0.5
+                              ? const Color(0xFF0A1428)
+                              : Colors.white)
+                          : c,
                       size: 15,
                     ),
                     const SizedBox(width: 5),
@@ -912,7 +917,11 @@ class _PlatformRowState extends State<_PlatformRow> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: _isHovered ? Colors.white : c,
+                        color: _isHovered
+                            ? (c.computeLuminance() > 0.5
+                                ? const Color(0xFF0A1428)
+                                : Colors.white)
+                            : c,
                       ),
                     ),
                   ],

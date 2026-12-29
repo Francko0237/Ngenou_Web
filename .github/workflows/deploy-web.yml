@@ -12,6 +12,7 @@ on:
       - "pubspec.yaml"
       - "pubspec.lock"
       - "vercel.json"
+      - "api/**"
 
 permissions:
   contents: write
@@ -66,6 +67,9 @@ jobs:
           flutter config --enable-web
           flutter pub get
           flutter build web --release
+          cp vercel.json build/web/vercel.json
+          rm -rf build/web/api
+          cp -r api build/web/api
 
       - name: Commiter WebP & build/web sur main (déclenche Vercel)
         run: |

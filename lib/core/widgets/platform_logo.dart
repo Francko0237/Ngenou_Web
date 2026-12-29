@@ -159,110 +159,146 @@ class _WindowsLogoPainter extends CustomPainter {
   bool shouldRepaint(_WindowsLogoPainter old) => old.color != color;
 }
 
-/// Logo Linux : pingouin Tux (silhouette nette).
+/// Logo Linux : pingouin Tux en noir et blanc (sans orange).
 class _LinuxLogoPainter extends CustomPainter {
   final Color color;
   const _LinuxLogoPainter({required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
     final w = size.width;
     final h = size.height;
 
+    final isMuted = color.a < 0.7 ||
+        (color.computeLuminance() < 0.45 &&
+            (color.r - color.g).abs() < 0.02 &&
+            (color.g - color.b).abs() < 0.02);
+
+    if (isMuted) {
+      canvas.saveLayer(
+        Rect.fromLTWH(0, 0, w, h),
+        Paint()..color = const Color(0x8CFFFFFF),
+      );
+    }
+
+    final blackFill = Paint()
+      ..color = const Color(0xFF111827)
+      ..style = PaintingStyle.fill;
+    final whiteFill = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill;
+    final silverFill = Paint()
+      ..color = const Color(0xFFE2E8F0)
+      ..style = PaintingStyle.fill;
+    final lightOutline = Paint()
+      ..color = const Color(0xFFE2E8F0)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.055
+      ..strokeJoin = StrokeJoin.round;
+    final darkOutline = Paint()
+      ..color = const Color(0xFF111827)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.032
+      ..strokeJoin = StrokeJoin.round;
+
     // Ailerons gauche & droit
     canvas.save();
-    canvas.translate(w * 0.18, h * 0.57);
-    canvas.rotate(0.35);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: w * 0.16, height: h * 0.36),
-      paint,
+    canvas.translate(w * 0.19, h * 0.57);
+    canvas.rotate(0.38);
+    final leftWing = Rect.fromCenter(
+      center: Offset.zero,
+      width: w * 0.18,
+      height: h * 0.36,
     );
+    canvas.drawOval(leftWing, lightOutline);
+    canvas.drawOval(leftWing, blackFill);
     canvas.restore();
 
     canvas.save();
-    canvas.translate(w * 0.82, h * 0.57);
-    canvas.rotate(-0.35);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: w * 0.16, height: h * 0.36),
-      paint,
+    canvas.translate(w * 0.81, h * 0.57);
+    canvas.rotate(-0.38);
+    final rightWing = Rect.fromCenter(
+      center: Offset.zero,
+      width: w * 0.18,
+      height: h * 0.36,
     );
+    canvas.drawOval(rightWing, lightOutline);
+    canvas.drawOval(rightWing, blackFill);
     canvas.restore();
 
     // Corps ovale
+    final bodyRect = Rect.fromCenter(
+      center: Offset(w * 0.5, h * 0.61),
+      width: w * 0.62,
+      height: h * 0.58,
+    );
+    canvas.drawOval(bodyRect, lightOutline);
+    canvas.drawOval(bodyRect, blackFill);
+
+    // Ventre blanc pur
     canvas.drawOval(
       Rect.fromCenter(
-        center: Offset(w * 0.5, h * 0.62),
-        width: w * 0.62,
-        height: h * 0.58,
+        center: Offset(w * 0.5, h * 0.64),
+        width: w * 0.42,
+        height: h * 0.42,
       ),
-      paint,
+      whiteFill,
     );
 
-    // Ventre clair
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.5, h * 0.66),
-        width: w * 0.38,
-        height: h * 0.38,
-      ),
-      Paint()..color = Colors.white.withValues(alpha: 0.85),
+    // Tête ronde noire avec contour clair
+    final headCenter = Offset(w * 0.5, h * 0.25);
+    final headRadius = w * 0.225;
+    canvas.drawCircle(headCenter, headRadius, lightOutline);
+    canvas.drawCircle(headCenter, headRadius, blackFill);
+
+    // Yeux blancs + pupilles noires + reflet blanc
+    final leftEye = Rect.fromCenter(
+      center: Offset(w * 0.42, h * 0.22),
+      width: w * 0.115,
+      height: h * 0.14,
     );
-
-    // Tête ronde
-    canvas.drawCircle(Offset(w * 0.5, h * 0.25), w * 0.22, paint);
-
-    // Yeux blancs + pupilles
-    final eyePaint = Paint()..color = Colors.white;
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.42, h * 0.22),
-        width: w * 0.1,
-        height: h * 0.13,
-      ),
-      eyePaint,
+    final rightEye = Rect.fromCenter(
+      center: Offset(w * 0.58, h * 0.22),
+      width: w * 0.115,
+      height: h * 0.14,
     );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.58, h * 0.22),
-        width: w * 0.1,
-        height: h * 0.13,
-      ),
-      eyePaint,
-    );
+    canvas.drawOval(leftEye, whiteFill);
+    canvas.drawOval(rightEye, whiteFill);
 
-    final pupilPaint = Paint()..color = const Color(0xFF0A1428);
-    canvas.drawCircle(Offset(w * 0.43, h * 0.23), w * 0.032, pupilPaint);
-    canvas.drawCircle(Offset(w * 0.57, h * 0.23), w * 0.032, pupilPaint);
+    final pupilPaint = Paint()..color = const Color(0xFF0A0F1E);
+    canvas.drawCircle(Offset(w * 0.435, h * 0.23), w * 0.036, pupilPaint);
+    canvas.drawCircle(Offset(w * 0.565, h * 0.23), w * 0.036, pupilPaint);
+    canvas.drawCircle(Offset(w * 0.447, h * 0.214), w * 0.013, whiteFill);
+    canvas.drawCircle(Offset(w * 0.577, h * 0.214), w * 0.013, whiteFill);
 
-    // Bec + pattes
-    final accentPaint = Paint()..color = const Color(0xFFF59E0B);
+    // Bec monochrome (gris clair / blanc avec contour noir)
     final beak = Path()
-      ..moveTo(w * 0.41, h * 0.31)
-      ..quadraticBezierTo(w * 0.5, h * 0.27, w * 0.59, h * 0.31)
-      ..quadraticBezierTo(w * 0.5, h * 0.4, w * 0.41, h * 0.31)
+      ..moveTo(w * 0.405, h * 0.305)
+      ..quadraticBezierTo(w * 0.5, h * 0.265, w * 0.595, h * 0.305)
+      ..quadraticBezierTo(w * 0.5, h * 0.395, w * 0.405, h * 0.305)
       ..close();
-    canvas.drawPath(beak, accentPaint);
+    canvas.drawPath(beak, silverFill);
+    canvas.drawPath(beak, darkOutline);
 
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.23, h * 0.85, w * 0.21, h * 0.12),
-        Radius.circular(w * 0.06),
-      ),
-      accentPaint,
+    // Pattes monochromes (gris clair / blanc avec contour noir)
+    final leftFoot = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.22, h * 0.84, w * 0.22, h * 0.12),
+      Radius.circular(w * 0.06),
     );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.56, h * 0.85, w * 0.21, h * 0.12),
-        Radius.circular(w * 0.06),
-      ),
-      accentPaint,
+    final rightFoot = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.56, h * 0.84, w * 0.22, h * 0.12),
+      Radius.circular(w * 0.06),
     );
+    canvas.drawRRect(leftFoot, silverFill);
+    canvas.drawRRect(leftFoot, darkOutline);
+    canvas.drawRRect(rightFoot, silverFill);
+    canvas.drawRRect(rightFoot, darkOutline);
+
+    if (isMuted) {
+      canvas.restore();
+    }
   }
 
   @override
   bool shouldRepaint(_LinuxLogoPainter old) => old.color != color;
 }
-

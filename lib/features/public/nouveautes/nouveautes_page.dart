@@ -8,6 +8,7 @@ import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/mockup_lightbox.dart';
 import '../../../core/widgets/phone_mockup.dart';
+import '../../../core/utils/download_url_helper.dart';
 import '../../../core/widgets/platform_logo.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
@@ -539,7 +540,7 @@ class _ReleaseDownloadBar extends StatelessWidget {
                       release.linuxUrl!.isNotEmpty) ...[
                     const SizedBox(width: 6),
                     _PlatformBadge(
-                        label: 'Linux', color: const Color(0xFFE8A034)),
+                        label: 'Linux', color: const Color(0xFFE2E8F0)),
                   ],
                   if (!hasAny)
                     Text(
@@ -715,7 +716,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
         label: 'Linux',
         sublabel: '.deb / AppImage',
         brand: PlatformBrand.linux,
-        color: const Color(0xFFE8A034),
+        color: const Color(0xFFE2E8F0),
         url: release.linuxUrl!,
         fileSize: release.linuxSize,
       ));
@@ -897,7 +898,7 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
   bool _isHovered = false;
 
   Future<void> _launch() async {
-    final uri = Uri.parse(widget.entry.url);
+    final uri = resolveDownloadUri(widget.entry.url);
     try {
       await launchUrl(uri,
           mode: LaunchMode.platformDefault, webOnlyWindowName: '_self');

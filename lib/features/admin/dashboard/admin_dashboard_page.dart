@@ -1011,7 +1011,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               label:
                   'Linux${release.linuxSize != null ? ' · ${release.linuxSize}' : ''}',
               platform: PlatformBrand.linux,
-              color: const Color(0xFFE8A034),
+              color: const Color(0xFFE2E8F0),
             ),
           ],
         ),
@@ -1207,7 +1207,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
       label: 'Linux',
       sublabel: '.deb / .AppImage',
       brand: PlatformBrand.linux,
-      color: Color(0xFFE8A034),
+      color: Color(0xFFE2E8F0),
       extensions: ['deb', 'AppImage', 'tar', 'gz'],
     ),
   ];

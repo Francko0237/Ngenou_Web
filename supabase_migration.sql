@@ -1,6 +1,7 @@
 -- ==============================================================================
 -- NGENOU - MIGRATION SUPABASE COMPLÈTE
--- Tables: app_releases, release_features, admin_users
+-- NOTE: En production, l'administration repose sur public.profiles.role = 'admin' (via public.is_admin()), pas sur admin_users.
+-- Tables: app_releases, release_features
 -- Storage: release-media, apks
 -- Politiques RLS (Row Level Security) strictes
 -- ==============================================================================
@@ -24,19 +25,12 @@ CREATE TABLE IF NOT EXISTS public.app_releases (
     version_code INT NOT NULL UNIQUE,            -- Ex: 12 (sert à comparer les versions)
     title TEXT NOT NULL,                         -- Ex: "Mise à jour majeure : Ngenou Assets"
     notes TEXT NOT NULL,                         -- Description globale / changelog
-<<<<<<< HEAD
-    apk_url TEXT,                                -- URL de téléchargement du fichier APK
-    apk_url_arm64 TEXT,                          -- URL APK Android 64 bits (ARM64)
-    apk_url_arm32 TEXT,                          -- URL APK Android 32 bits (ARMv7)
-    windows_url TEXT,                            -- URL installateur Windows (.exe / .msix / .zip)
-=======
     apk_url TEXT,                                -- URL APK universel Android (ARM32 + ARM64)
     windows_url TEXT,                            -- URL installateur Windows (.exe / .msix)
     linux_url TEXT,                              -- URL paquet Linux (.deb / .AppImage)
-    apk_size TEXT,                               -- Taille affichée du fichier Android (ex: "52 MB")
+    apk_size TEXT,                               -- Taille affichée du fichier Android (ex: "43.7")
     windows_size TEXT,                           -- Taille affichée du fichier Windows
     linux_size TEXT,                             -- Taille affichée du fichier Linux
->>>>>>> 3bc0f7a70857d19cb4ed3d4246dcc454b81151a2
     force_update BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, l'application mobile bloque jusqu'à màj
     is_published BOOLEAN NOT NULL DEFAULT FALSE, -- Si true, visible sur le site et renvoyé à l'app
     published_at TIMESTAMPTZ,                    -- Date effective de publication

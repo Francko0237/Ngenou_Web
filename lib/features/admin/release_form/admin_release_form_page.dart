@@ -800,7 +800,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     _buildPlatformUploadRow(
                       platform: 'Linux',
                       brand: PlatformBrand.linux,
-                      accentColor: const Color(0xFFE8A034),
+                      accentColor: const Color(0xFFE2E8F0),
                       extensions: ['deb', 'AppImage', 'tar', 'gz'],
                       urlController: _linuxUrlController,
                       sizeController: _linuxSizeController,
