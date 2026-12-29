@@ -488,7 +488,7 @@ class _HeroSectionState extends State<_HeroSection>
           color: AppColors.success,
         ),
         _HeroSpec(
-          icon: Icons.translate_rounded,
+          icon: Icons.language_rounded,
           text: widget.strings.heroSpecBilingual,
           color: AppColors.indigo,
         ),
