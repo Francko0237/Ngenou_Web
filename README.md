@@ -4,313 +4,132 @@
 
 # Ngenou Web
 
-**Site vitrine officiel et console d'administration de l'application mobile Ngenou**
+**Site vitrine bilingue, portail de téléchargement direct et console d'administration de Ngenou**
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev)
-[![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase)](https://supabase.com)
-[![Vercel](https://img.shields.io/badge/Vercel-Déployé-000000?logo=vercel)](https://ngenou.vercel.app)
-[![Licence](https://img.shields.io/badge/Licence-Propriétaire-red)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter%20Web-3.x-02569B?logo=flutter)](https://flutter.dev)
+[![Version](https://img.shields.io/badge/App-v2.0.0-brightgreen)](https://www.ngenou.top/nouveautes)
+[![Langues](https://img.shields.io/badge/Langues-FR%20%7C%20EN-F0B93A)](https://www.ngenou.top)
+[![Vercel](https://img.shields.io/badge/Vercel-Déployé-000000?logo=vercel)](https://www.ngenou.top)
+[![Backend](https://img.shields.io/badge/Supabase%20%2B%20Cloudflare%20R2-actif-3ECF8E)](https://supabase.com)
+[![Licence](https://img.shields.io/badge/Licence-Propri%C3%A9taire-red)](#licence)
 
-🌐 **Site en production** : [ngenou.vercel.app](https://ngenou.vercel.app)
+🌐 **Site officiel** : [www.ngenou.top](https://www.ngenou.top) · 🆕 **Nouveautés** : [www.ngenou.top/nouveautes](https://www.ngenou.top/nouveautes) · 🔒 **Confidentialité** : [www.ngenou.top/confidentialite](https://www.ngenou.top/confidentialite)
 
 </div>
 
 ---
 
-## À propos de Ngenou
+## Présentation
 
-**Ngenou** est une application mobile d'apprentissage intelligent conçue pour les élèves et étudiants francophones. Elle propose :
+Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'administration sécurisée** de l'écosystème [Ngenou](https://github.com/Francko0237/Ngenou) (application d'étude tout-en-un pour Android, Windows et Linux).
 
-- 🤖 **Tuteur IA conversationnel** — Guide pas à pas en maths, physique et informatique, avec dictée vocale et synthèse audio
-- 🏆 **Défis quotidiens et quiz** — Séries de jours consécutifs, QCM avec correction immédiate et badges XP
-- 🧩 **Ngenou Assets** — Catalogue d'extensions pédagogiques légères installables à la demande
-- 📅 **Emploi du temps & alarmes** — Planning hebdomadaire, rappels d'étude, export PDF
-- 📶 **Mode hors-ligne** — Cours, extensions installées, planning et tâches disponibles sans connexion Internet
-
-Ce dépôt contient le **site vitrine Flutter Web** et la **console d'administration** utilisés pour publier les mises à jour de l'APK.
+- **Gratuit actuellement** (Ngenou IA Flash illimité + quota quotidien Pro) ; des options premium optionnelles pourront être envisagées ultérieurement en toute transparence.
+- **Public & Mineurs** : autonomie dès 13 ans, supervision parentale/enseignante pour le primaire (espace Parent dédié prévu après la v2.0.0).
 
 ---
 
-## Fonctionnalités du Site
+## Routes & Fonctionnalités
 
-| Section | Route | Accès |
+| Route | Accès | Description |
 |---|---|---|
-| Page d'accueil | `/` | Public |
-| Nouveautés & historique des versions | `/nouveautes` | Public |
-| Politique de confidentialité | `/confidentialite` | Public |
-| Console d'administration | `/admin` | 🔒 Admin authentifié |
-| Connexion admin | `/admin/login` | 🔒 Admin |
-| Formulaire de version | `/admin/releases/new` | 🔒 Admin |
-| Édition d'une version | `/admin/releases/:id/edit` | 🔒 Admin |
+| `/` | Public | Vitrine bilingue FR/EN, aperçus mobile/desktop, téléchargement direct (Android/Windows/Linux), avis et FAQ (8 questions) |
+| `/nouveautes` | Public | Historique **bilingue FR/EN** des versions publiées (avec les mêmes captures d'écran dans les deux langues) |
+| `/confidentialite` | Public | Politique de confidentialité & CGU **v2.0.0** (Cameroun, RGPD, Supabase + Cloudflare R2, mineurs, analytics sans cookie) |
+| `/api/download` | API | Proxy de téléchargement direct : **Cloudflare R2** (`dl.ngenou.top`) prioritaire avec bascule automatique vers **GitHub Releases** + journalisation des téléchargements |
+| `/api/track` | API | Mesure d'audience légère et sans cookie tiers des pages publiques (stockée dans Supabase `site_analytics_events`) |
+| `/admin/login` | 🔒 Admin | Connexion sécurisée (Google OAuth / e-mail + anti-bruteforce + contrôle `profiles.role = 'admin'`) |
+| `/admin` | 🔒 Admin | Console modernisée : onglets **Versions**, **Avis utilisateurs** (modération) et **Statistiques** (vues, visiteurs uniques, téléchargements par plateforme, graphique 14 jours, pays, appareils, langues, écosystème Supabase) |
+| `/admin/releases/new` & `/:id/edit` | 🔒 Admin | Éditeur 2 colonnes avec **traduction IA automatique FR → EN** (Edge Function `translate-release` / DeepSeek), upload de binaires & captures (max 5/feature) et réorganisation par glisser-déposer |
 
 ---
 
-## Stack Technique
+## Architecture & Pipeline CI/CD
 
-```
-Flutter Web 3.x + Dart 3.x
-├── go_router           → Routage URL propre (sans #), gardes d'accès admin
-├── flutter_riverpod    → Gestion d'état globale
-├── supabase_flutter    → Auth, PostgreSQL (RLS), Storage
-├── google_fonts        → Fraunces (titres) + Manrope (corps)
-├── flutter_animate     → Animations d'entrée fluides
-├── url_launcher        → Liens externes (téléchargement APK)
-├── file_picker         → Upload images dans la console admin
-└── cached_network_image → Chargement optimisé des images Supabase
-```
-
-**Déploiement** : Vercel (SPA Flutter Web, build statique `build/web`)  
-**Base de données** : Supabase PostgreSQL avec Row Level Security (RLS)
-
----
-
-## Design System
-
-| Élément | Valeur |
-|---|---|
-| Fond principal | `#060B1A` |
-| Cartes | `#0F1A33` |
-| Couleur Cyan | `#3CC8E8` |
-| Couleur Or | `#F0B93A` |
-| Texte principal | `#F3EEE2` |
-| Texte secondaire | `#9BA8C4` |
-| Dégradé signature | Cyan `#3CC8E8` → Or `#F0B93A` |
-| Titre principal | **Fraunces** (Google Fonts) |
-| Corps & UI | **Manrope** (Google Fonts) |
-
----
-
-## Structure du Projet
-
-```
-ngenou_web/
-├── assets/
-│   ├── images/                   # logo.png, logo_full.png
-│   └── screenshots/              # Captures d'écran de l'app mobile
+```text
+Ngenou_Web/
+├── api/
+│   ├── download.js             # Proxy R2 -> failover GitHub Releases + suivi téléchargements
+│   └── track.js                # Comptage anonyme sans cookie des pages publiques
 ├── lib/
 │   ├── core/
-│   │   ├── models/               # AppRelease, ReleaseFeature
-│   │   ├── supabase/             # SupabaseConfig, ReleaseRepository,
-│   │   │                         # AuthRepository, Providers Riverpod
-│   │   ├── theme/                # AppColors, AppTheme
-│   │   └── widgets/              # SiteNavbar, SiteFooter, PhoneMockup,
-│   │                             # DualPhoneMockup, DownloadButton, Responsive
+│   │   ├── localization/       # AppLanguage, AppStrings (FR / EN)
+│   │   ├── models/             # AppRelease, ReleaseFeature (bilingue), AppReview
+│   │   ├── supabase/           # AuthRepository, ReleaseRepository (avec traduction IA),
+│   │   │                       # ReviewRepository, AnalyticsRepository, Providers Riverpod
+│   │   ├── theme/              # Palette (#0B1124, #111C38, #3CC8E8, #F0B93A) & polices locales (Fraunces + Manrope)
+│   │   └── widgets/            # Navbar, Footer, Mockups, Lightbox, DownloadButton, DownloadToast, PlatformLogo
 │   ├── features/
-│   │   ├── public/
-│   │   │   ├── home/             # Hero, Showcase tabs, Bento grid, CTA, FAQ
-│   │   │   ├── nouveautes/       # Historique des versions publiées
-│   │   │   └── confidentialite/  # Politique de confidentialité & CGU
-│   │   └── admin/
-│   │       ├── auth/             # Connexion admin + protection anti-bruteforce
-│   │       ├── dashboard/        # Liste versions, recherche, tri, publication
-│   │       └── release_form/     # Création/édition version, upload APK & images
-│   ├── routes/                   # GoRouter avec gardes admin
-│   └── main.dart
-├── mobile_integration/           # Code prêt à intégrer dans l'app mobile
-│   ├── update_checker_service.dart
-│   ├── update_dialog.dart
-│   └── parametres_update_tile.dart
+│   │   ├── public/             # home, nouveautes, confidentialite
+│   │   └── admin/              # auth, dashboard (+ admin_stats_panel), release_form, widgets/admin_ui_components
+│   └── routes/                 # GoRouter avec gardes d'accès admin
 ├── web/
-│   ├── index.html                # HTML principal, preload des assets critiques
-│   ├── robots.txt                # Disallow: /admin
-│   ├── sitemap.xml               # Sitemap public
-│   └── favicon.png
-├── build/web/                    # Build de production Flutter Web (commité)
-│   └── vercel.json               # Config SPA routing Vercel
-├── supabase_migration.sql        # Migration SQL complète (tables + RLS + buckets)
-├── vercel.json                   # Config Vercel racine
-└── pubspec.yaml
+│   ├── index.html              # SEO JSON-LD (FAQPage), loader centré (100dvh), cache-buster polices, tracker
+│   ├── nouveautes.html         # Page statique SEO + loader + cache-buster + tracker
+│   ├── confidentialite.html    # Page statique SEO + loader + cache-buster + tracker
+│   └── llms.txt                # Résumé structuré pour les moteurs IA
+├── .github/workflows/
+│   └── deploy-web.yml          # Conversion WebP -> flutter build web -> hash SHA-256 MaterialIcons -> commit build/web
+├── vercel.json                 # Routing SPA (/admin, /nouveautes, /confidentialite, /api/*) & en-têtes sécurité/cache
+└── build/web/                  # Sortie de production déployée par Vercel
 ```
+
+### Déploiement automatique
+1. Tout push sur `main` modifiant `lib/**`, `web/**`, `assets/**`, `api/**`, `vercel.json` ou `pubspec.*` déclenche **GitHub Actions** ([`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml)).
+2. Le workflow convertit les PNG mobiles en WebP, compile `flutter build web --release`, injecte un **hash SHA-256** sur `MaterialIcons-Regular.otf` / `FontManifest.json` (évite tout blocage de cache navigateur), copie `vercel.json` et `api/` dans `build/web/`, puis pousse le build (`[skip ci]`).
+3. **Vercel** déploie automatiquement `build/web/` sur `https://www.ngenou.top`.
 
 ---
 
-## Installation & Développement Local
-
-### Prérequis
-
-- Flutter SDK `>=3.0.0` ([installer Flutter](https://flutter.dev/docs/get-started/install))
-- Un projet Supabase configuré (voir section [Configuration Supabase](#configuration-supabase))
-- Un navigateur Chrome/Chromium
-
-### 1. Cloner et installer les dépendances
+## Développement local
 
 ```bash
 git clone https://github.com/Francko0237/Ngenou_Web.git
 cd Ngenou_Web
 flutter pub get
-```
 
-### 2. Lancer en développement
-
-```bash
 flutter run -d chrome \
   --dart-define=SUPABASE_URL=https://votre-projet.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=votre_cle_anon_publique
+  --dart-define=SUPABASE_ANON_KEY=votre_cle_publishable
 ```
 
-> **Clés par défaut** : Le projet contient des clés Supabase de développement codées en dur dans `supabase_config.dart`. Vous pouvez les utiliser directement pour tester sans les `--dart-define`.
-
-### 3. Compiler pour la production
-
-```bash
-flutter build web --release \
-  --dart-define=SUPABASE_URL=https://votre-projet.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=votre_cle_anon_publique
-```
-
-Les fichiers générés se trouvent dans `build/web/`.
-
-> ⚠️ **Sécurité** : N'utilisez **jamais** la clé `service_role` dans le client web. Seule la clé `anon` (publique) doit être exposée côté client.
-
----
-
-## Configuration Supabase
-
-### 1. Exécuter la migration SQL
-
-Dans le **SQL Editor** de votre tableau de bord Supabase, exécutez le contenu du fichier [`supabase_migration.sql`](supabase_migration.sql).
-
-Ce script crée :
-- Les tables `app_releases`, `release_features`, `profiles`
-- Les politiques **Row Level Security (RLS)** :
-  - Lecture publique des versions `is_published = true` uniquement
-  - Écriture (création, modification, suppression) réservée aux admins
-- Les buckets de stockage `release-media` et `apks`
-- Un jeu de données initial (version 1.1.0)
-
-### 2. Désactiver l'inscription publique
-
-Dans Supabase → **Authentication > Configuration > Sign Up**  
-→ Décochez **« Allow new users to sign up »**
-
-### 3. Créer le premier administrateur
-
-```sql
--- 1. Créer l'utilisateur dans Authentication > Users > Add user
--- 2. Récupérer son UUID, puis exécuter dans le SQL Editor :
-
-UPDATE public.profiles
-SET role = 'admin'
-WHERE id = 'VOTRE_UUID_UTILISATEUR';
-```
-
----
-
-## Déploiement sur Vercel
-
-Le projet est configuré pour être déployé **en tant que site statique** depuis le dossier `build/web/`.
-
-### Option A — Déploiement automatique via GitHub (recommandé)
-
-1. Connecter le dépôt GitHub à [Vercel](https://vercel.com/new)
-2. Dans **Build & Output Settings** :
-   - **Framework Preset** : `Other`
-   - **Build Command** : *(laisser vide — le build Flutter est commité)*
-   - **Output Directory** : `build/web`
-3. Cliquer sur **Deploy**
-
-### Option B — Déploiement manuel avec la CLI
-
-```bash
-# Installer Vercel CLI
-npm i -g vercel
-
-# Builder localement
-flutter build web --release
-
-# Déployer le répertoire de sortie
-vercel build/web --prod
-```
-
-### Gestion du routing SPA
-
-Le fichier `build/web/vercel.json` contient les règles de réécriture qui redirigent toutes les routes vers `index.html`, permettant à GoRouter de gérer la navigation côté client :
-
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
-
----
-
-## Intégration dans l'Application Mobile
-
-Le dossier [`mobile_integration/`](mobile_integration/) contient les fichiers prêts à copier dans l'application mobile Flutter pour gérer les mises à jour automatiques.
-
-### Vérification au démarrage (1 fois par jour)
-
-```dart
-// Dans votre main.dart ou écran principal :
-import 'mobile_integration/update_checker_service.dart';
-
-@override
-void initState() {
-  super.initState();
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    UpdateChecker.checkOnStartup(context);
-  });
-}
-```
-
-### Widget dans les Paramètres
-
-```dart
-import 'mobile_integration/parametres_update_tile.dart';
-
-// Dans votre ListView de paramètres :
-const ParametresUpdateTile(
-  currentVersionName: '1.1.0',
-  currentVersionCode: 11,
-),
-```
-
-### Comportement des mises à jour
-
-| Type | Description |
-|---|---|
-| **Mise à jour standard** | Boîte de dialogue avec les nouveautés, bouton « Télécharger » et « Plus tard » |
-| **Mise à jour obligatoire** (`force_update: true`) | Boîte de dialogue non-fermable, seul le téléchargement est disponible |
+> ⚠️ **Sécurité** : ne jamais exposer de clé `service_role` ou `sb_secret_*` côté client. Seule la clé publique (`publishable`/`anon`) est embarquée ; toutes les opérations privilégiées (traduction IA, publication automatisée) passent par des **Edge Functions Supabase** protégées.
 
 ---
 
 ## Sécurité
 
-| Mesure | Implémentation |
-|---|---|
-| **URL admin masquée** | Absent du sitemap, robots.txt, et de tous les liens publics |
-| **Row Level Security** | Toutes les requêtes Supabase sont filtrées au niveau PostgreSQL |
-| **Anti-bruteforce** | Verrouillage du formulaire de connexion après 5 tentatives échouées |
-| **Noindex automatique** | Meta-tag `robots: noindex, nofollow` injecté sur `/admin/*` |
-| **En-têtes HTTP** | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` |
-| **Clé anon uniquement** | La clé `service_role` Supabase n'est jamais exposée côté client |
+- **Politiques RLS strictes** sur toutes les tables (`app_releases`, `release_features`, `app_feedback`, `site_analytics_events`).
+- **Console `/admin` protégée** : vérification du rôle `admin` dans `public.profiles`, anti-bruteforce, en-tête `X-Robots-Tag: noindex, nofollow`.
+- **En-têtes HTTP renforcés** dans `vercel.json` (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+- **Analytics respectueux de la vie privée** : aucun cookie tiers ni traceur publicitaire, pages `/admin*` exclues.
 
 ---
 
-## Téléchargement de l'APK
+## Signalement de bugs & Suggestions
 
-La dernière version de l'application est disponible sur :  
-👉 [ngenou.vercel.app](https://ngenou.vercel.app) → Bouton **Télécharger**
+Un bug d'affichage, un lien de téléchargement cassé ou une suggestion d'amélioration pour le site ?
 
-Les releases sont également disponibles sur [GitHub Releases](https://github.com/Francko0237/Ngenou_Web/releases).
+- 🐛 **Ouvrir un ticket GitHub** : [github.com/Francko0237/Ngenou_Web/issues](https://github.com/Francko0237/Ngenou_Web/issues) *(précisez l'URL, le navigateur/appareil et une capture si possible)*
+- 📧 **Support & Protection des données** : `ngenou.support@gmail.com`
+
+---
+
+## Projets liés
+
+| Projet | Description | Lien |
+|---|---|---|
+| **Ngenou (App)** | Application mobile & desktop (Android, Windows, Linux) | [github.com/Francko0237/Ngenou](https://github.com/Francko0237/Ngenou) |
 
 ---
 
-## Contact & Support
+## Licence
 
-- 📧 **Support** : ngenou.support@gmail.com
-- 🌐 **Site officiel** : [ngenou.vercel.app](https://ngenou.vercel.app)
-- 📱 **Application** : Android (APK direct — compatible 32-bit et 64-bit)
-
----
+Ce dépôt et le site **Ngenou Web** sont sous **licence propriétaire**.  
+**© 2024–2026 Ngenou — Yamga Mokube Franck Daniel (République du Cameroun). Tous droits réservés.**  
+Toute reproduction, redistribution ou utilisation commerciale sans autorisation écrite préalable est interdite.
 
 <div align="center">
 
-**Ngenou** — *L'apprentissage intelligent dont vous êtes le maître*
-
-© 2024-2025 Ngenou. Tous droits réservés.
+**Ngenou** — *Apprends · Comprends · Maîtrise*
 
 </div>

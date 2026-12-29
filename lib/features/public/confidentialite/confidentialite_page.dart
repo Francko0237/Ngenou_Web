@@ -243,24 +243,31 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
           accent: AppColors.cyan,
           number: '1',
           title: isFr
-              ? 'Responsable du traitement des données'
-              : 'Data Controller & Contact Information',
+              ? 'Éditeur et Responsable du traitement'
+              : 'Publisher & Data Controller',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 isFr
-                    ? 'L\'application mobile Ngenou est éditée par Yamga Mokube Franck Daniel.'
-                    : 'The Ngenou mobile app is developed and published by Yamga Mokube Franck Daniel.',
+                    ? 'L\'application Ngenou (Android, Windows, Linux) et le site officiel https://www.ngenou.top/ sont développés et édités par Yamga Mokube Franck Daniel, basé en République du Cameroun.'
+                    : 'The Ngenou application (Android, Windows, Linux) and the official website https://www.ngenou.top/ are developed and published by Yamga Mokube Franck Daniel, based in the Republic of Cameroon.',
                 style: const TextStyle(color: AppColors.text, height: 1.6),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                isFr
+                    ? 'Ngenou est conçu dans le respect des lois applicables en République du Cameroun, des principes du RGPD (UE 2016/679) et des directives de Google Play et du Microsoft Store.'
+                    : 'Ngenou complies with applicable laws of the Republic of Cameroon, GDPR principles (EU 2016/679), and Google Play / Microsoft Store guidelines.',
+                style: const TextStyle(color: AppColors.textMuted, height: 1.6),
               ),
               const SizedBox(height: 12),
               Wrap(
                 children: [
                   Text(
                     isFr
-                        ? 'Pour toute question relative à la protection de votre vie privée ou pour exercer vos droits légaux (accès, rectification, suppression), vous pouvez nous contacter directement par courriel à : '
-                        : 'For any inquiry regarding privacy or to exercise your rights (access, rectification, erasure), contact us directly at: ',
+                        ? 'Pour toute question relative à vos données personnelles ou pour exercer vos droits (accès, rectification, portabilité, opposition, suppression), écrivez à : '
+                        : 'For any privacy inquiry or to exercise your rights (access, rectification, portability, objection, erasure), email us at: ',
                     style: const TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
@@ -288,45 +295,69 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
           accent: AppColors.gold,
           number: '2',
           title: isFr
-              ? 'Données collectées et finalités'
-              : 'Collected Data & Purposes',
+              ? 'Données collectées, mineurs et mesure d\'audience web'
+              : 'Collected Data, Minors & Website Analytics',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 isFr
-                    ? 'Ngenou collecte et traite uniquement les données strictement nécessaires aux services d\'apprentissage :'
-                    : 'Ngenou collects and processes only the data strictly required for educational features:',
+                    ? 'Ngenou collecte et traite uniquement les données strictement nécessaires à ses services :'
+                    : 'Ngenou collects and processes only the data strictly required for its services:',
                 style: const TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
                 title: isFr ? 'Données de compte : ' : 'Account data: ',
                 body: isFr
-                    ? 'Pseudonyme / nom choisi, adresse email (si connexion via email ou Google Sign-In) ou numéro de téléphone (utilisé sous forme d\'identifiant chiffré), rôle (élève, enseignant) et niveau scolaire (primaire, secondaire, supérieur).'
-                    : 'Chosen username / name, email address (if authenticated via email or Google) or phone number (as an encrypted unique identifier), role (student, teacher) and grade/education level.',
+                    ? 'Pseudonyme/nom affiché, adresse e-mail (e-mail ou Google Sign-In) ou identifiant téléphonique interne chiffré, rôle (élève, enseignant), niveau scolaire (primaire, secondaire, supérieur), langue préférée (FR/EN), photo de profil et justificatifs éventuels pour les demandes de statut enseignant.'
+                    : 'Display name/username, email address (email or Google Sign-In) or encrypted internal phone identifier, role (student, teacher), education level (primary, secondary, higher ed), preferred language (FR/EN), avatar, and optional teacher verification documents.',
               ),
               _BulletPoint(
                 title: isFr ? 'Contenu éducatif : ' : 'Educational content: ',
                 body: isFr
-                    ? 'Cours personnalisés créés ou importés, défis quotidiens, scores aux quiz, fiches de révision et codes algorithmiques sauvegardés.'
-                    : 'Personalized course notes, daily challenges, quiz scores, flashcards, and algorithm solutions.',
+                    ? 'Cours, dossiers personnalisés, défis quotidiens, scores, emploi du temps, tâches, projets et programmes algorithmiques.'
+                    : 'Courses, custom folders, daily challenges, quiz scores, timetables, tasks, projects, and algorithmic code.',
               ),
               _BulletPoint(
                 title: isFr
-                    ? 'Interactions avec le tuteur IA : '
-                    : 'Interactions with the AI tutor: ',
+                    ? 'Réseau social, groupes & messagerie : '
+                    : 'Social feed, groups & messaging: ',
                 body: isFr
-                    ? 'Les questions et prompts posés au tuteur sont traités pour délivrer des explications pédagogiques socratiques. Ces données restent privées et ne sont jamais vendues ni utilisées pour entraîner des modèles publics tiers.'
-                    : 'Questions and prompts sent to the tutor are processed to deliver step-by-step Socratic explanations. This data is private, strictly confidential, and never used to train public third-party models.',
+                    ? 'Publications publiques, commentaires, réactions, groupes d\'étude, messages privés et de groupe, médias partagés (images compressées, notes vocales, PDF/documents plafonnés à 5 Mo par fichier), ainsi que les signalements et blocages.'
+                    : 'Public posts, comments, reactions, study groups, private and group messages, shared media (compressed images, voice notes, PDFs/documents capped at 5 MB per file), plus reports and blocks.',
+              ),
+              _BulletPoint(
+                title: isFr
+                    ? 'Interactions avec Ngenou IA : '
+                    : 'Interactions with Ngenou AI: ',
+                body: isFr
+                    ? 'Vos questions passent de façon chiffrée (HTTPS/TLS) par notre passerelle serveur sécurisée (Edge Function ia-proxy / DeepSeek), sans envoyer votre nom complet ni votre e-mail. Elles ne sont jamais utilisées pour entraîner des modèles publics et vous pouvez supprimer votre historique à tout moment.'
+                    : 'Your prompts travel encrypted (HTTPS/TLS) through our secure server gateway (ia-proxy Edge Function / DeepSeek) without sending your full name or email address. They are never used to train public models and you can delete your history anytime.',
               ),
               _BulletPoint(
                 title: isFr
                     ? 'Autorisations matérielles : '
                     : 'Device permissions: ',
                 body: isFr
-                    ? '• Microphone : Activé exclusivement à la demande de l\'utilisateur pour la saisie vocale (Speech-to-Text). Aucun flux audio continu n\'est enregistré.\n• Haut-parleur et audio : Pour la synthèse vocale (TTS) des cours et les alarmes d\'étude.\n• Stockage local : Base locale chiffrée permettant à l\'application de fonctionner sans connexion Internet.'
-                    : '• Microphone: Activated solely upon explicit user request for speech-to-text dictation. No continuous audio stream is ever recorded.\n• Speaker/Audio: For text-to-speech audio explanations and study alarms.\n• Local storage: Encrypted local database allowing the app to run completely offline.',
+                    ? '• Microphone : activé uniquement sur demande pour la dictée vocale (STT) et les messages vocaux.\n• Audio / Haut-parleurs : pour la synthèse vocale (TTS), l\'écoute des vocaux et les alarmes d\'étude.\n• Stockage local : base SQLite et cache hors-ligne des médias consultés.'
+                    : '• Microphone: activated solely on request for speech-to-text dictation and voice messages.\n• Audio / Speakers: for text-to-speech playback, voice notes, and study alarms.\n• Local storage: SQLite database and offline cache for viewed media.',
+              ),
+              _BulletPoint(
+                title: isFr
+                    ? 'Mineurs & Espace Parents : '
+                    : 'Minors & Parent Space: ',
+                body: isFr
+                    ? 'Utilisation autonome dès 13 ans. Les élèves du primaire doivent utiliser Ngenou sous la supervision d\'un parent ou d\'un enseignant. Jusqu\'à la version 2.0.0 incluse, les comptes Parents dédiés ne sont pas encore intégrés ; un espace Parent dédié est prévu dans une prochaine mise à jour.'
+                    : 'Independent use is permitted from age 13. Primary school students should use Ngenou under parent or teacher supervision. Up through v2.0.0, dedicated Parent accounts are not yet included; a dedicated Parent Space is planned in an upcoming release.',
+              ),
+              _BulletPoint(
+                title: isFr
+                    ? 'Mesure d\'audience du site (ngenou.top) : '
+                    : 'Website analytics (ngenou.top): ',
+                body: isFr
+                    ? 'Comptage anonyme et sans cookie tiers des pages publiques consultées et des téléchargements (pays, type d\'appareil, langue, plateforme), sans traceur publicitaire ni revente de données.'
+                    : 'Anonymous, cookieless counting of public page views and downloads (country, device type, language, platform), with no ad trackers or data resale.',
               ),
             ],
           ),
@@ -339,15 +370,15 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
           accent: AppColors.cyan,
           number: '3',
           title: isFr
-              ? 'Synchronisation cloud et sécurité'
-              : 'Cloud Synchronization & Security',
+              ? 'Architecture Offline-First, hébergement hybride et sécurité'
+              : 'Offline-First Architecture, Hybrid Hosting & Security',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 isFr
-                    ? 'Ngenou adopte une philosophie Offline-First :'
-                    : 'Ngenou is built on an Offline-First philosophy:',
+                    ? 'Ngenou repose sur une architecture Offline-First avec un stockage cloud hybride sécurisé :'
+                    : 'Ngenou relies on an Offline-First architecture with secure hybrid cloud storage:',
                 style: const TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
@@ -356,16 +387,24 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     ? 'Stockage local prioritaire : '
                     : 'Local-first storage: ',
                 body: isFr
-                    ? 'Toutes vos données sont prioritairement stockées localement sur votre appareil dans une base de données chiffrée.'
-                    : 'All study materials are stored locally on your device in an encrypted database for zero-latency offline access.',
+                    ? 'Vos cours, plannings, tâches et médias en cache sont enregistrés localement sur votre appareil (SQLite) pour rester disponibles hors connexion.'
+                    : 'Your courses, timetables, tasks, and cached media are stored locally on your device (SQLite) so they remain accessible offline.',
               ),
               _BulletPoint(
                 title: isFr
-                    ? 'Chiffrement et sécurité : '
-                    : 'End-to-end encryption & security: ',
+                    ? 'Supabase (comptes, textes & profils) : '
+                    : 'Supabase (accounts, texts & profiles): ',
                 body: isFr
-                    ? 'Lorsque vous disposez d\'une connexion Internet et d\'un compte actif, vos données sont synchronisées via notre infrastructure cloud sécurisée avec chiffrement TLS et politiques strictes d\'accès garantissant que seul votre compte a accès à vos données.'
-                    : 'When online with an active account, your data syncs via encrypted TLS connections and strict row-level security policies ensuring only you have access to your data.',
+                    ? 'Héberge les comptes (Auth), la base PostgreSQL protégée par Row Level Security (RLS), les textes, cours, avatars, logos de groupes et justificatifs enseignants, avec chiffrement TLS et isolation stricte par utilisateur.'
+                    : 'Hosts authentication, the PostgreSQL database protected by Row Level Security (RLS), texts, courses, avatars, group logos, and teacher verification documents, with TLS encryption and strict per-user isolation.',
+              ),
+              _BulletPoint(
+                title: isFr
+                    ? 'Cloudflare R2 (médias partagés & téléchargements) : '
+                    : 'Cloudflare R2 (shared media & downloads): ',
+                body: isFr
+                    ? 'Stocke les images de publications, les fichiers des conversations privées et de groupe (vocaux, images optimisées, PDF, max 5 Mo) et les ressources de groupe via notre Worker authentifié (upload.ngenou.top / media.ngenou.top), ainsi que les binaires d\'installation (dl.ngenou.top, avec miroir de secours GitHub Releases).'
+                    : 'Stores social post images, private and group chat files (voice notes, optimized images, PDFs up to 5 MB), and group resources via our authenticated Worker (upload.ngenou.top / media.ngenou.top), as well as app installers (dl.ngenou.top, with GitHub Releases failover mirror).',
               ),
             ],
           ),
@@ -378,45 +417,40 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
           accent: AppColors.gold,
           number: '4',
           title: isFr
-              ? 'Droit à l\'effacement et suppression définitive du compte'
-              : 'Right to Erasure & Permanent Account Deletion',
+              ? 'Suppression définitive du compte et droits utilisateurs'
+              : 'Permanent Account Deletion & User Rights',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 isFr
-                    ? 'Conformément aux directives de l\'Apple App Store (Guideline 5.1.1(v)), du Google Play Store et au RGPD :'
-                    : 'In accordance with Apple App Store Guideline 5.1.1(v), Google Play policies, and GDPR requirements:',
+                    ? 'Conformément au RGPD et aux exigences de Google Play et du Microsoft Store :'
+                    : 'In accordance with GDPR, Google Play, and Microsoft Store requirements:',
                 style: const TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
-              Text(
-                isFr
-                    ? 'Chaque utilisateur peut à tout moment supprimer l\'intégralité de son compte et de ses données personnelles :'
-                    : 'Every user may at any time permanently delete their entire account and all associated personal data:',
-                style: const TextStyle(color: AppColors.textMuted, height: 1.6),
-              ),
-              const SizedBox(height: 12),
               _BulletPoint(
                 title: isFr
                     ? 'Directement dans l\'application : '
                     : 'Directly in-app: ',
                 body: isFr
-                    ? 'Ouvrez l\'onglet Paramètres > Faites défiler jusqu\'en bas > Cliquez sur « Supprimer définitivement mon compte ».'
-                    : 'Open the Settings tab > Scroll to the bottom > Tap "Permanently delete my account".',
+                    ? 'Ouvrez Paramètres > « Supprimer définitivement mon compte » pour lancer la suppression immédiate et irréversible de vos données locales et cloud.'
+                    : 'Open Settings > "Permanently delete my account" to trigger immediate, irreversible deletion of your local and cloud data.',
               ),
               _BulletPoint(
-                title: isFr ? 'Effacement immédiat : ' : 'Immediate deletion: ',
+                title: isFr
+                    ? 'Droits d\'accès, rectification et portabilité : '
+                    : 'Access, rectification & portability rights: ',
                 body: isFr
-                    ? 'Cette action entraîne la suppression instantanée et irréversible de l\'ensemble de vos données locales et de tous vos enregistrements sur les serveurs distants.'
-                    : 'This action triggers the immediate, irreversible deletion of all local storage and all remote cloud records.',
+                    ? 'Vous pouvez à tout moment demander l\'accès, la correction, l\'export ou l\'effacement de vos données personnelles.'
+                    : 'You may at any time request access to, correction, export, or deletion of your personal data.',
               ),
               Wrap(
                 children: [
                   Text(
                     isFr
-                        ? 'Vous pouvez également formuler une demande de suppression par email à '
-                        : 'You can also request account deletion by emailing ',
+                        ? 'Vous pouvez également formuler toute demande par e-mail à '
+                        : 'You can also submit any request by emailing ',
                     style: const TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
@@ -433,7 +467,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                   Text(
                     isFr
                         ? '. Votre demande sera traitée sous 48 heures ouvrées.'
-                        : '. Your request will be fulfilled within 48 business hours.',
+                        : '. Your request will be processed within 48 business hours.',
                     style: const TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
@@ -457,32 +491,50 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 isFr
-                    ? 'L\'utilisation de Ngenou implique l\'acceptation pleine et entière des présentes conditions :'
-                    : 'Using Ngenou constitutes full acceptance of the following terms:',
+                    ? 'L\'utilisation de l\'application Ngenou (Android, Windows, Linux) ou du site https://www.ngenou.top/ implique l\'acceptation des présentes conditions :'
+                    : 'Using the Ngenou application (Android, Windows, Linux) or https://www.ngenou.top/ constitutes acceptance of these terms:',
                 style: const TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
                 title: isFr
+                    ? 'Modèle économique : '
+                    : 'Business model: ',
+                body: isFr
+                    ? 'Ngenou est actuellement gratuit (cours hors-ligne, réseau d\'entraide, groupes, messagerie, Ngenou IA Flash illimité et quota quotidien Pro). Des fonctionnalités ou formules premium optionnelles pourront être ajoutées ultérieurement en toute transparence, sans frais cachés.'
+                    : 'Ngenou is currently free (offline courses, social feed, groups, messaging, unlimited Ngenou AI Flash, and a daily Pro quota). Optional premium features or plans may be introduced later transparently, with no hidden fees.',
+              ),
+              _BulletPoint(
+                title: isFr
                     ? 'Service d\'appoint éducatif : '
                     : 'Educational companion service: ',
                 body: isFr
-                    ? 'Le tuteur IA est un compagnon pédagogique destiné à faciliter la compréhension. Bien qu\'optimisé pour une exactitude maximale, l\'utilisateur est invité à vérifier les résultats avec ses supports de cours officiels.'
-                    : 'The AI tutor is a learning companion designed to foster comprehension. Although optimized for high accuracy, users are encouraged to cross-reference answers with official school textbooks and curriculum.',
+                    ? 'Le tuteur IA est une aide pédagogique destinée à faciliter la compréhension. L\'utilisateur est invité à vérifier les résultats auprès de ses manuels officiels et enseignants.'
+                    : 'The AI tutor is a learning companion designed to foster understanding. Users are encouraged to cross-check answers with official textbooks and teachers.',
               ),
               _BulletPoint(
-                title: isFr ? 'Comportement acceptable : ' : 'Acceptable use: ',
+                title: isFr
+                    ? 'Règles communautaires & modération : '
+                    : 'Community rules & moderation: ',
                 body: isFr
-                    ? 'Il est strictement interdit d\'utiliser le tuteur IA à des fins illicites, haineuses ou de tentative d\'exploitation technique des serveurs.'
-                    : 'It is strictly forbidden to use the AI tutor for unlawful purposes, abusive behavior, or attempts to exploit server infrastructure.',
+                    ? 'Aucun harcèlement, contenu illicite, haineux ou spam n\'est toléré dans le fil public, les groupes ou la messagerie. Respectez la limite de 5 Mo par fichier. Des outils de signalement et de blocage sont intégrés ; tout abus peut entraîner la suppression du contenu ou la suspension du compte.'
+                    : 'No harassment, illegal or hateful content, or spam is allowed in the public feed, groups, or messaging. Respect the 5 MB per-file limit. Reporting and blocking tools are built in; abuse may lead to content removal or account suspension.',
               ),
               _BulletPoint(
                 title: isFr
                     ? 'Propriété intellectuelle : '
                     : 'Intellectual property: ',
                 body: isFr
-                    ? 'L\'architecture, la marque, les logos et les modules logiciels de Ngenou sont la propriété exclusive de Yamga Mokube Franck Daniel.'
-                    : 'All architecture, brand names, logos, and software modules of Ngenou are the exclusive property of Yamga Mokube Franck Daniel.',
+                    ? 'La marque, le logo, le code et l\'architecture de Ngenou appartiennent exclusivement à Yamga Mokube Franck Daniel (tous droits réservés). Les contenus créés par l\'utilisateur lui appartiennent ; en publiant dans un espace public ou un groupe, il autorise Ngenou à les afficher aux membres concernés.'
+                    : 'The Ngenou brand, logo, source code, and architecture belong exclusively to Yamga Mokube Franck Daniel (all rights reserved). User-created content remains yours; by publishing in a public feed or group, you authorize Ngenou to display it to relevant members.',
+              ),
+              _BulletPoint(
+                title: isFr
+                    ? 'Loi applicable & juridiction : '
+                    : 'Governing law & jurisdiction: ',
+                body: isFr
+                    ? 'Les présentes CGU sont régies par les lois en vigueur en République du Cameroun, sous réserve des règles internationales impératives de protection des consommateurs et des données personnelles.'
+                    : 'These Terms are governed by the laws of the Republic of Cameroon, without prejudice to mandatory international consumer and data-protection rules.',
               ),
             ],
           ),

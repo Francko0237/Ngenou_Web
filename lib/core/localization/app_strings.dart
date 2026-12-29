@@ -318,36 +318,57 @@ class AppStrings {
       ? 'Puis-je utiliser Ngenou sans connexion Internet ?'
       : 'Can I use Ngenou without an Internet connection?';
   String get faq1Answer => isFr
-      ? 'En grande partie. Vos fiches de cours, vos extensions installées, votre planning et vos tâches restent accessibles sans connexion. Seul le tuteur IA a besoin d\'Internet. Dès que vous retrouvez du réseau, vos données sont sauvegardées automatiquement.'
-      : 'For the most part, yes. Your study sheets, installed extensions, timetable, and tasks remain fully accessible offline. Only the AI tutor requires an Internet connection. Once reconnected, your data syncs automatically.';
+      ? 'En grande partie, oui. Vos cours, vos dossiers de révision, vos extensions Ngenou Assets installées, votre planning, vos tâches ainsi que vos groupes et médias déjà en cache restent accessibles hors-ligne. Seul Ngenou IA et la synchronisation en ligne demandent Internet.'
+      : 'For the most part, yes. Your courses, folders, installed Ngenou Assets extensions, timetable, tasks, and cached groups/media remain available offline. Only Ngenou AI and online sync require an Internet connection.';
 
   String get faq2Question => isFr
-      ? 'Comment sont traitées mes questions posées au tuteur IA ?'
-      : 'How are my questions to the AI tutor handled?';
+      ? 'Sur quelles plateformes Ngenou est-il disponible ?'
+      : 'Which platforms is Ngenou available on?';
   String get faq2Answer => isFr
-      ? 'Vos questions sont envoyées de façon sécurisée à nos modèles pédagogiques, ce qui demande une connexion Internet. Vos échanges ne sont jamais utilisés pour entraîner des modèles publics et vous pouvez effacer votre historique de discussion à tout instant.'
-      : 'Your questions are securely sent to our educational models. Your conversations are never used to train public AI models, and you can clear your chat history at any moment.';
+      ? 'Ngenou est disponible sur Android (APK universel 32 et 64 bits, ~43,7 Mo), Windows (.exe, et version Microsoft Store en préparation) et Linux (.deb / .AppImage). Tous les téléchargements officiels passent directement par https://www.ngenou.top/.'
+      : 'Ngenou is available on Android (universal 32 & 64-bit APK, ~43.7 MB), Windows (.exe, with Microsoft Store packaging in progress), and Linux (.deb / .AppImage). All official downloads are served directly via https://www.ngenou.top/.';
 
   String get faq3Question => isFr
-      ? 'Comment puis-je supprimer définitivement mon compte et mes données ?'
-      : 'How can I permanently delete my account and data?';
+      ? 'Ngenou est-il gratuit ?'
+      : 'Is Ngenou free?';
   String get faq3Answer => isFr
-      ? 'Un bouton « Supprimer définitivement mon compte » est disponible dans les Paramètres de l\'application. Il efface immédiatement vos données sur votre téléphone ainsi que toutes vos données sauvegardées en ligne.'
-      : 'A "Permanently delete my account" button is available in the app settings. It immediately purges your local device data and all associated cloud backups.';
+      ? 'Oui, Ngenou est actuellement gratuit : toutes les fonctionnalités d\'étude, le mode Ngenou IA Flash (illimité) et un quota quotidien Ngenou IA Pro sont inclus. Des options ou formules premium optionnelles pourront être proposées plus tard en toute transparence, sans frais cachés.'
+      : 'Yes, Ngenou is currently free: all study features, unlimited Ngenou AI Flash mode, and a daily Ngenou AI Pro quota are included. Optional premium features or plans may be introduced later transparently, with no hidden fees.';
 
   String get faq4Question => isFr
-      ? 'Quels niveaux scolaires sont pris en charge ?'
-      : 'Which education levels are supported?';
+      ? 'Comment fonctionnent le réseau social, les groupes et la messagerie ?'
+      : 'How do the social feed, study groups, and messaging work?';
   String get faq4Answer => isFr
-      ? 'Ngenou s\'adapte au niveau défini dans votre profil : primaire, secondaire (collège et lycée) et enseignement supérieur / universitaire. Le ton, les exemples et la profondeur des explications du tuteur sont automatiquement ajustés.'
-      : 'Ngenou tailors itself to the level chosen in your profile: primary school, secondary/high school, and higher/university education. The AI tutor\'s tone, examples, and depth of explanation adapt automatically.';
+      ? 'Le fil Découvrir et les groupes d\'étude permettent d\'échanger entre apprenants et enseignants. La messagerie privée et de groupe prend en charge les réponses en glissant, les réactions, les vocaux, les images compressées et les PDF (5 Mo max par fichier). Des outils de signalement et de blocage protègent la communauté.'
+      : 'The Discover feed and study groups let students and teachers collaborate. Private and group messaging supports swipe replies, reactions, voice notes, optimized images, and PDFs (5 MB max per file). Built-in reporting and blocking tools keep the community safe.';
 
   String get faq5Question => isFr
-      ? 'Dans quelles langues l\'application Ngenou est-elle disponible ?'
-      : 'Which languages is the Ngenou app available in?';
+      ? 'Quels niveaux scolaires sont pris en charge (et quid des parents) ?'
+      : 'Which education levels are supported (and what about parents)?';
   String get faq5Answer => isFr
-      ? 'Ngenou est disponible en français et en anglais (interface complète, cours intégrés, génération IA et emplois du temps). La langue est détectée automatiquement au premier lancement puis modifiable à tout moment depuis l\'écran de connexion ou les Paramètres, et sauvegardée sur votre compte.'
-      : 'Ngenou is available in both French and English (full interface, built-in courses, AI generation, and study schedules). Your language is automatically detected on first launch, can be changed anytime from the sign-in screen or Settings, and stays synced to your account.';
+      ? 'Ngenou s\'adapte du primaire à l\'enseignement supérieur (primaire, secondaire, université). L\'utilisation est autonome dès 13 ans et recommandée sous la supervision d\'un parent ou enseignant pour le primaire. Les comptes Parents dédiés ne sont pas encore inclus dans la version 2.0.0, mais un espace Parent est prévu prochainement.'
+      : 'Ngenou adapts from primary school through higher education (primary, secondary, university). Use is independent from age 13, and under parent or teacher supervision for primary school. Dedicated Parent accounts are not yet included in v2.0.0, but a Parent Space is planned in an upcoming release.';
+
+  String get faq6Question => isFr
+      ? 'Comment sont protégées mes questions posées au tuteur IA ?'
+      : 'How are my questions to the AI tutor protected?';
+  String get faq6Answer => isFr
+      ? 'Vos questions passent par notre passerelle serveur chiffrée (HTTPS/TLS) sans inclure votre nom complet ni votre adresse e-mail. Vos échanges ne sont jamais utilisés pour entraîner des modèles publics et vous pouvez effacer votre historique IA à tout instant.'
+      : 'Your questions go through our encrypted server gateway (HTTPS/TLS) without sending your full name or email address. Your conversations are never used to train public models, and you can clear your AI history anytime.';
+
+  String get faq7Question => isFr
+      ? 'Dans quelles langues l\'application et le site sont-ils disponibles ?'
+      : 'Which languages are the app and website available in?';
+  String get faq7Answer => isFr
+      ? 'Ngenou (application et site officiel) est 100 % bilingue français et anglais : interface, cours intégrés, génération IA, emplois du temps et page Nouveautés. La langue est synchronisée avec votre compte et modifiable à tout moment.'
+      : 'Ngenou (both app and official website) is 100% bilingual in French and English: interface, built-in courses, AI generation, timetables, and the Releases page. Your language stays synced with your account and can be changed anytime.';
+
+  String get faq8Question => isFr
+      ? 'Comment supprimer définitivement mon compte et mes données ?'
+      : 'How can I permanently delete my account and data?';
+  String get faq8Answer => isFr
+      ? 'Ouvrez Paramètres > « Supprimer définitivement mon compte » dans l\'application pour effacer immédiatement vos données locales et cloud. Vous pouvez aussi écrire à ngenou.support@gmail.com (demande traitée sous 48 h ouvrées).'
+      : 'Open Settings > "Permanently delete my account" in the app to immediately erase your local and cloud data. You can also email ngenou.support@gmail.com (processed within 48 business hours).';
 
   // ---------------------------------------------------------------------------
   // Footer
@@ -403,8 +424,8 @@ class AppStrings {
       ? 'Politique de confidentialité et CGU'
       : 'Privacy Policy & Terms of Service';
   String get legalPageSubtitle => isFr
-      ? 'Dernière mise à jour : 28 octobre 2026. Application Ngenou, version 1.1.'
-      : 'Last updated: October 28, 2026. Ngenou Application, version 1.1.';
+      ? 'Dernière mise à jour : 29 décembre 2026 · Ngenou v2.0.0 (Android, Windows, Linux & Web).'
+      : 'Last updated: December 29, 2026 · Ngenou v2.0.0 (Android, Windows, Linux & Web).';
   String get legalSideSummary => isFr ? 'Sommaire' : 'Summary';
   String get legalSection1Nav =>
       isFr ? '1. Politique de confidentialité' : '1. Privacy Policy';

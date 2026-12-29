@@ -1,20 +1,27 @@
 # Ngenou
 
-> Ngenou est une application d'étude tout-en-un pour élèves et étudiants (du primaire à l'université), disponible sur Android et PC. Slogan : « Apprends · Comprends · Maîtrise ».
+> Ngenou (v2.0.0) est une application d'étude tout-en-un bilingue (français & anglais) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Comprends · Maîtrise ».
 
-Ngenou est une marque et une plateforme éducative distincte (site officiel : https://www.ngenou.top/). Elle ne doit pas être confondue avec d'autres noms proches.
+Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun). Site officiel : https://www.ngenou.top/. Contact : `ngenou.support@gmail.com`.
 
-## Ce que propose Ngenou
-- **Cours structurés & hors-ligne** : leçons organisées par matière et accessibles sans connexion Internet.
-- **Réseau social d'entraide & groupes d'étude** : poser des questions, partager des découvertes et réviser en groupe sans distraction.
-- **Planning & suivi de progression** : emploi du temps de révision, tâches quotidiennes, défis et bilan de maîtrise.
-- **Ngenou IA (tuteur pédagogique)** : un assistant intégré qui guide l'élève étape par étape pour qu'il comprenne par lui-même.
+## Modèle économique & Public
+- **Gratuit actuellement** : toutes les fonctionnalités d'étude, **Ngenou IA Flash illimité** et un quota quotidien **Pro**. Des formules premium optionnelles pourront être proposées ultérieurement en toute transparence.
+- **Mineurs & Espace Parents** : autonomie dès 13 ans, supervision parentale/enseignante pour le primaire. Les comptes Parents dédiés ne sont pas encore inclus dans la v2.0.0 et sont prévus prochainement.
 
-## Plateformes
-- Android (application mobile)
-- Desktop (Windows et Linux)
+## Fonctionnalités principales
+- **Cours structurés, dossiers & mode hors-ligne** : leçons organisées par matière et accessibles sans connexion Internet.
+- **Réseau social d'entraide & groupes d'étude** : fil Découvrir, commentaires, réactions, groupes collaboratifs et modération intégrée.
+- **Messagerie privée & de groupe** : réponses en glissant, réactions, notes vocales, images compressées et PDF (5 Mo max par fichier).
+- **Planning, tâches & défis quotidiens** : emploi du temps avec alarmes locales, export PDF, séries de jours et suivi de progression.
+- **Ngenou IA (tuteur pédagogique socratique)** : guide étape par étape avec dictée vocale, synthèse audio et OCR.
+- **Bilingue FR / EN** : application et site officiel intégralement disponibles en français et en anglais.
+
+## Plateformes & Téléchargement
+- Android (APK universel 32 & 64 bits, ~43,7 Mo)
+- Windows (.exe ; paquet Microsoft Store en préparation)
+- Linux (.deb / .AppImage)
 
 ## Pages officielles
-- [Accueil](https://www.ngenou.top/) : présentation de l'application et téléchargement officiel.
-- [Nouveautés & mises à jour](https://www.ngenou.top/nouveautes) : historique des versions et nouvelles fonctionnalités.
-- [Confidentialité & CGU](https://www.ngenou.top/confidentialite) : politique de confidentialité et conditions d'utilisation.
+- [Accueil](https://www.ngenou.top/) : présentation de l'application, FAQ et téléchargement officiel direct.
+- [Nouveautés & mises à jour](https://www.ngenou.top/nouveautes) : historique bilingue (FR/EN) des versions et fonctionnalités.
+- [Confidentialité & CGU](https://www.ngenou.top/confidentialite) : politique de confidentialité, sécurité (Supabase + Cloudflare R2) et conditions d'utilisation.

@@ -2197,6 +2197,18 @@ class _FaqSection extends StatefulWidget {
           question: strings.faq5Question,
           answer: strings.faq5Answer,
         ),
+        _FaqItem(
+          question: strings.faq6Question,
+          answer: strings.faq6Answer,
+        ),
+        _FaqItem(
+          question: strings.faq7Question,
+          answer: strings.faq7Answer,
+        ),
+        _FaqItem(
+          question: strings.faq8Question,
+          answer: strings.faq8Answer,
+        ),
       ];
 
   @override
