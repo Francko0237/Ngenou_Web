@@ -436,7 +436,8 @@ class _ReleaseCard extends StatelessWidget {
                                 spacing: 16,
                                 runSpacing: 16,
                                 children: List.generate(images.length, (i) {
-                                  final imgUrl = images[i];
+                                  final imgUrl =
+                                      strings.resolveScreenshotPath(images[i]);
                                   final isNet = imgUrl.startsWith('http');
                                   return MouseRegion(
                                     cursor: SystemMouseCursors.click,
@@ -446,7 +447,8 @@ class _ReleaseCard extends StatelessWidget {
                                         items: images
                                             .map(
                                               (u) => MockupPreviewItem(
-                                                imagePath: u,
+                                                imagePath: strings
+                                                    .resolveScreenshotPath(u),
                                                 isNetwork: u.startsWith('http'),
                                                 label: featureTitle,
                                               ),

@@ -64,8 +64,12 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        AppColors.gold.withValues(alpha: 0.35),
-                        AppColors.gold.withValues(alpha: 0.12),
+                        AppColors.ambientGlow.withValues(
+                          alpha: isDark ? 0.35 : 0.16,
+                        ),
+                        AppColors.ambientGlow.withValues(
+                          alpha: isDark ? 0.12 : 0.05,
+                        ),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.45, 1.0],
@@ -418,7 +422,7 @@ class _MobileMenuSheet extends StatelessWidget {
                   _MenuTile(
                     icon: Icons.auto_awesome_rounded,
                     title: strings.navFeatures,
-                    iconColor: AppColors.gold,
+                    iconColor: AppColors.accentSecondary,
                     onTap: () => onNavSelected('#features'),
                   ),
                   _MenuTile(
@@ -430,7 +434,7 @@ class _MobileMenuSheet extends StatelessWidget {
                   _MenuTile(
                     icon: Icons.help_outline_rounded,
                     title: strings.navFaq,
-                    iconColor: AppColors.gold,
+                    iconColor: AppColors.accentSecondary,
                     onTap: () => onNavSelected('#faq'),
                   ),
                   _MenuTile(

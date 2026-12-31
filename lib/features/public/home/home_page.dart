@@ -482,7 +482,7 @@ class _HeroSectionState extends State<_HeroSection>
         _HeroSpec(
           icon: Icons.school_outlined,
           text: widget.strings.heroSpecLevels,
-          color: AppColors.gold,
+          color: AppColors.accentSecondary,
         ),
         _HeroSpec(
           icon: Icons.shield_outlined,
@@ -559,8 +559,14 @@ class _AmbientGlowPainter extends CustomPainter {
     final paintGold = Paint()
       ..shader = RadialGradient(
         colors: [
-          AppColors.gold.withValues(alpha: 0.14 + progress * 0.07),
-          AppColors.gold.withValues(alpha: 0.04),
+          AppColors.ambientGlow.withValues(
+            alpha: AppColors.isDark
+                ? (0.14 + progress * 0.07)
+                : (0.06 + progress * 0.03),
+          ),
+          AppColors.ambientGlow.withValues(
+            alpha: AppColors.isDark ? 0.04 : 0.02,
+          ),
           Colors.transparent,
         ],
         stops: const [0.0, 0.4, 1.0],
@@ -2023,7 +2029,9 @@ class _DownloadCtaSection extends StatelessWidget {
                     offset: const Offset(0, 20),
                   ),
                   BoxShadow(
-                    color: AppColors.gold.withValues(alpha: 0.04),
+                    color: AppColors.ambientGlow.withValues(
+                      alpha: AppColors.isDark ? 0.04 : 0.06,
+                    ),
                     blurRadius: 60,
                     offset: const Offset(0, 10),
                   ),
@@ -2042,7 +2050,9 @@ class _DownloadCtaSection extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 gradient: RadialGradient(
                                   colors: [
-                                    AppColors.gold.withValues(alpha: 0.15),
+                                    AppColors.ambientGlow.withValues(
+                                      alpha: AppColors.isDark ? 0.15 : 0.12,
+                                    ),
                                     Colors.transparent,
                                   ],
                                 ),
@@ -2076,7 +2086,9 @@ class _DownloadCtaSection extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 gradient: RadialGradient(
                                   colors: [
-                                    AppColors.gold.withValues(alpha: 0.15),
+                                    AppColors.ambientGlow.withValues(
+                                      alpha: AppColors.isDark ? 0.15 : 0.12,
+                                    ),
                                     Colors.transparent,
                                   ],
                                 ),
@@ -2110,7 +2122,9 @@ class _DownloadCtaSection extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        AppColors.gold.withValues(alpha: 0.08),
+                        AppColors.ambientGlowSecondary.withValues(
+                          alpha: AppColors.isDark ? 0.08 : 0.09,
+                        ),
                         Colors.transparent,
                       ],
                     ),

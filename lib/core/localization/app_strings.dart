@@ -11,14 +11,27 @@ class AppStrings {
   String t(String key, [Map<String, String>? params]) =>
       WebL10n.tr(key, language.code, params);
 
-  /// Les captures d'écran existent en FR et EN ; les 6 autres langues affichent EN.
-  String get _screenshotLang => isFr ? 'fr' : 'en';
+  /// Langues disposant d'un dossier de captures dédié (`assets/screenshots/*/<lang>/`).
+  /// Toutes les autres langues affichent les captures anglaises (`en/`) par défaut.
+  static const Set<String> availableScreenshotLangs = {'fr', 'en'};
+
+  String get _screenshotLang =>
+      availableScreenshotLangs.contains(language.code) ? language.code : 'en';
 
   String desktopScreenshot(String fileName) =>
       'assets/screenshots/Desktop/$_screenshotLang/$fileName';
 
   String mobileScreenshot(String fileName) =>
       'assets/screenshots/Mobile/$_screenshotLang/$fileName';
+
+  /// Adapte un chemin local `assets/screenshots/.../{fr|en}/...` à la langue
+  /// de capture active (sans toucher aux URLs réseau).
+  String resolveScreenshotPath(String path) {
+    if (!path.startsWith('assets/screenshots/')) return path;
+    return path
+        .replaceAll('/fr/', '/$_screenshotLang/')
+        .replaceAll('/en/', '/$_screenshotLang/');
+  }
 
   // Language switcher
   String get langAuto => t('lang_auto');

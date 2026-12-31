@@ -276,7 +276,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
         _LegalArticle(
           key: _dataKey,
           icon: Icons.storage_rounded,
-          accent: AppColors.gold,
+          accent: AppColors.accentSecondary,
           number: '2',
           title: strings.t('legal_a2_title'),
           child: Column(
@@ -354,7 +354,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
         _LegalArticle(
           key: _deletionKey,
           icon: Icons.delete_outline_rounded,
-          accent: AppColors.gold,
+          accent: AppColors.accentSecondary,
           number: '4',
           title: strings.t('legal_a4_title'),
           child: Column(

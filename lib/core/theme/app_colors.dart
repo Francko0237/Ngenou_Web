@@ -46,7 +46,13 @@ class AppColors {
   static Color get indigo =>
       isDark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB);
   static Color get gold =>
-      isDark ? const Color(0xFFF0B93A) : const Color(0xFFD97706);
+      isDark ? const Color(0xFFF0B93A) : const Color(0xFFF59E0B);
+  static Color get accentSecondary =>
+      isDark ? const Color(0xFFF0B93A) : const Color(0xFF4F46E5);
+  static Color get ambientGlow =>
+      isDark ? const Color(0xFFF0B93A) : const Color(0xFF38BDF8);
+  static Color get ambientGlowSecondary =>
+      isDark ? const Color(0xFF3CC8E8) : const Color(0xFF6366F1);
   static Color get text =>
       isDark ? const Color(0xFFF3EEE2) : const Color(0xFF0F172A);
   static Color get textMuted =>
@@ -64,9 +70,11 @@ class AppColors {
   static Color get warning =>
       isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706);
 
-  // Dégradé emblématique bleu -> or (réservé aux mots et actions clés)
+  // Dégradé emblématique bleu -> or (sombre) / cyan -> indigo (clair)
   static LinearGradient get brandGradient => LinearGradient(
-        colors: [cyan, gold],
+        colors: isDark
+            ? const [Color(0xFF3CC8E8), Color(0xFFF0B93A)]
+            : const [Color(0xFF0284C7), Color(0xFF4F46E5)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       );
@@ -74,14 +82,14 @@ class AppColors {
   static LinearGradient get ctaBannerGradient => LinearGradient(
         colors: isDark
             ? const [Color(0xFF0D1C3A), Color(0xFF0A1328)]
-            : const [Color(0xFFE7F4FD), Color(0xFFFDF5E6)],
+            : const [Color(0xFFEAF4FE), Color(0xFFEEF2FF)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       );
 
   static LinearGradient get cardGlowCyan => LinearGradient(
         colors: [
-          Color(isDark ? 0x333CC8E8 : 0x1F0284C7),
+          Color(isDark ? 0x333CC8E8 : 0x1A0284C7),
           Colors.transparent,
         ],
         begin: Alignment.topCenter,
@@ -90,7 +98,7 @@ class AppColors {
 
   static LinearGradient get cardGlowGold => LinearGradient(
         colors: [
-          Color(isDark ? 0x33F0B93A : 0x1FD97706),
+          Color(isDark ? 0x33F0B93A : 0x164F46E5),
           Colors.transparent,
         ],
         begin: Alignment.topCenter,

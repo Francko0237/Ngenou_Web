@@ -72,7 +72,7 @@ class _DesktopMockupState extends State<DesktopMockup>
 
   @override
   Widget build(BuildContext context) {
-    final accent = widget.glowColor ?? AppColors.gold;
+    final accent = widget.glowColor ?? AppColors.ambientGlow;
     final frameWidth = widget.width;
 
     Widget buildContent(double floatOffset) {

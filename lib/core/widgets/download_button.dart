@@ -121,8 +121,11 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                       offset: Offset(0, _isHovered ? 12 : 10),
                     ),
                     BoxShadow(
-                      color: AppColors.gold
-                          .withValues(alpha: _isHovered ? 0.42 : 0.24),
+                      color: AppColors.ambientGlow.withValues(
+                        alpha: isDark
+                            ? (_isHovered ? 0.42 : 0.24)
+                            : (_isHovered ? 0.22 : 0.12),
+                      ),
                       blurRadius: _isHovered ? 30 : 24,
                       offset: const Offset(0, 4),
                     ),
@@ -318,8 +321,11 @@ class _CompactDownloadButtonState
                 ? const Color(0xFF0B1124)
                 : Colors.white,
             elevation: _isHovered ? 6 : 3,
-            shadowColor:
-                AppColors.gold.withValues(alpha: _isHovered ? 0.5 : 0.35),
+            shadowColor: AppColors.ambientGlow.withValues(
+              alpha: AppColors.isDark
+                  ? (_isHovered ? 0.5 : 0.35)
+                  : (_isHovered ? 0.24 : 0.14),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),

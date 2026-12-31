@@ -100,7 +100,7 @@ class _DualPhoneMockupState extends State<DualPhoneMockup>
     final phoneWidth = widget.width * 0.55;
     final phoneHeight = phoneWidth * 1.984;
     final totalHeight = phoneHeight + 70;
-    final accentGlow = widget.glowColor ?? AppColors.gold;
+    final accentGlow = widget.glowColor ?? AppColors.ambientGlow;
 
     if (widget.disableAnimations) {
       return _buildStatic(phoneWidth, phoneHeight, totalHeight, accentGlow);
