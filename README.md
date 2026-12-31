@@ -130,6 +130,6 @@ Toute reproduction, redistribution ou utilisation commerciale sans autorisation 
 
 <div align="center">
 
-**Ngenou** — *Apprends · Comprends · Maîtrise*
+**Ngenou** — *Apprends · Progresse · Maîtrise*
 
 </div>

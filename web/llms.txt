@@ -1,6 +1,6 @@
 # Ngenou
 
-> Ngenou (v2.0.0) est une application d'étude tout-en-un bilingue (français & anglais) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Comprends · Maîtrise ».
+> Ngenou (v2.0.0) est une application d'étude tout-en-un bilingue (français & anglais) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Progresse · Maîtrise ».
 
 Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun). Site officiel : https://www.ngenou.top/. Contact : `support@ngenou.top`.
 
