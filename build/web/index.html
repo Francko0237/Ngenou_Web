@@ -252,8 +252,8 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preload" as="script" href="flutter_bootstrap.js">
   <link rel="preload" as="script" href="main.dart.js">
-  <link rel="preload" as="image" href="assets/screenshots/Desktop/fr/decouvrir.webp" media="(min-width: 1020px)">
-  <link rel="preload" as="image" href="assets/screenshots/Mobile/fr/decouvrir.webp" media="(max-width: 1019px)">
+  <link rel="preload" as="image" href="assets/screenshots/Desktop/en/decouvrir.webp" media="(min-width: 1020px)">
+  <link rel="preload" as="image" href="assets/screenshots/Mobile/en/decouvrir.webp" media="(max-width: 1019px)">
 
   <link rel="manifest" href="manifest.json">
 
@@ -304,7 +304,10 @@
     html.theme-light .loader-bar-wrap { background: rgba(15, 23, 42, 0.08); }
     html.theme-light .loader-logo-ring {
       border-top-color: #0284C7;
-      border-right-color: rgba(217, 119, 6, 0.45);
+      border-right-color: rgba(79, 70, 229, 0.40);
+    }
+    html.theme-light #loading-indicator::after {
+      background: rgba(79, 70, 229, 0.07);
     }
 
     /* ── Conteneur principal ───────────────────────────────── */
