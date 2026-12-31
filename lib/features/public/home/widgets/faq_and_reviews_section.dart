@@ -26,18 +26,14 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
   Future<void> _openSubmitReviewDialog() async {
     final submitted = await showDialog<bool>(
       context: context,
-      builder: (ctx) => _SubmitReviewDialog(isFr: widget.strings.isFr),
+      builder: (ctx) => _SubmitReviewDialog(strings: widget.strings),
     );
     if (submitted == true && mounted) {
       ref.invalidate(publicReviewsProvider);
       ref.invalidate(adminReviewsProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            widget.strings.isFr
-                ? 'Merci ! Votre avis a bien été publié.'
-                : 'Thank you! Your review has been published.',
-          ),
+          content: Text(widget.strings.t('reviews_published_snack')),
           backgroundColor: AppColors.success,
         ),
       );
@@ -46,7 +42,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
 
   @override
   Widget build(BuildContext context) {
-    final isFr = widget.strings.isFr;
+    final strings = widget.strings;
     final isDesktop = Responsive.isDesktop(context);
     final isMobile = Responsive.isMobile(context);
     final reviewsAsync = ref.watch(publicReviewsProvider);
@@ -63,7 +59,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildReviewsHeader(context, isFr, isMobile, reviewsAsync),
+            _buildReviewsHeader(context, strings, isMobile, reviewsAsync),
             const SizedBox(height: 32),
             reviewsAsync.when(
               loading: () => const Center(
@@ -72,16 +68,16 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
                   child: CircularProgressIndicator(color: AppColors.cyan),
                 ),
               ),
-              error: (_, __) => _buildEmptyReviews(isFr),
+              error: (_, __) => _buildEmptyReviews(strings),
               data: (reviews) {
                 if (reviews.isEmpty) {
-                  return _buildEmptyReviews(isFr);
+                  return _buildEmptyReviews(strings);
                 }
                 final displayed =
                     _showAllReviews ? reviews : reviews.take(6).toList();
                 return Column(
                   children: [
-                    _buildReviewsGrid(displayed, isDesktop, isMobile, isFr),
+                    _buildReviewsGrid(displayed, isDesktop, isMobile, strings),
                     if (reviews.length > 6) ...[
                       const SizedBox(height: 24),
                       OutlinedButton.icon(
@@ -95,10 +91,11 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
                         ),
                         label: Text(
                           _showAllReviews
-                              ? (isFr ? 'Voir moins d\'avis' : 'Show fewer')
-                              : (isFr
-                                  ? 'Voir les ${reviews.length} avis'
-                                  : 'View all ${reviews.length} reviews'),
+                              ? strings.t('reviews_show_fewer')
+                              : strings.t(
+                                  'reviews_show_all',
+                                  {'count': '${reviews.length}'},
+                                ),
                         ),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.cyan,
@@ -127,7 +124,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
 
   Widget _buildReviewsHeader(
     BuildContext context,
-    bool isFr,
+    AppStrings strings,
     bool isMobile,
     AsyncValue<List<AppReview>> reviewsAsync,
   ) {
@@ -157,9 +154,10 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
                     color: AppColors.gold, size: 16),
                 const SizedBox(width: 6),
                 Text(
-                  isFr
-                      ? '${avg.toStringAsFixed(1)} / 5 · ${reviews.length} avis vérifiés'
-                      : '${avg.toStringAsFixed(1)} / 5 · ${reviews.length} reviews',
+                  strings.t('reviews_badge', {
+                    'avg': avg.toStringAsFixed(1),
+                    'count': '${reviews.length}',
+                  }),
                   style: const TextStyle(
                     color: AppColors.text,
                     fontSize: 12.5,
@@ -172,9 +170,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
           const SizedBox(height: 14),
         ],
         Text(
-          isFr
-              ? 'Ce que pensent les apprenants'
-              : 'What learners say about Ngenou',
+          strings.t('reviews_title'),
           textAlign: isMobile ? TextAlign.center : TextAlign.start,
           style: TextStyle(
             fontFamily: 'Fraunces',
@@ -186,9 +182,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
         ),
         const SizedBox(height: 8),
         Text(
-          isFr
-              ? 'Retours réels envoyés depuis l\'application mobile, PC et notre site.'
-              : 'Real feedback submitted from our mobile app, desktop app, and website.',
+          strings.t('reviews_subtitle'),
           textAlign: isMobile ? TextAlign.center : TextAlign.start,
           style: const TextStyle(
             color: AppColors.textMuted,
@@ -201,7 +195,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
     final ctaButton = ElevatedButton.icon(
       onPressed: _openSubmitReviewDialog,
       icon: const Icon(Icons.rate_review_outlined, size: 18),
-      label: Text(isFr ? 'Donner mon avis' : 'Leave a review'),
+      label: Text(strings.t('reviews_cta')),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.cyan,
         foregroundColor: const Color(0xFF061024),
@@ -237,7 +231,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
     );
   }
 
-  Widget _buildEmptyReviews(bool isFr) {
+  Widget _buildEmptyReviews(AppStrings strings) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
       decoration: BoxDecoration(
@@ -250,9 +244,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
           const Icon(Icons.reviews_outlined, color: AppColors.cyan, size: 32),
           const SizedBox(height: 12),
           Text(
-            isFr
-                ? 'Soyez le premier à partager votre avis sur Ngenou !'
-                : 'Be the first to share your experience with Ngenou!',
+            strings.t('reviews_empty_title'),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: AppColors.text,
@@ -262,9 +254,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
           ),
           const SizedBox(height: 6),
           Text(
-            isFr
-                ? 'Vos retours aident les nouveaux élèves et parents à découvrir l\'application.'
-                : 'Your feedback helps new students and parents discover the app.',
+            strings.t('reviews_empty_desc'),
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.textMuted, fontSize: 13.5),
           ),
@@ -277,7 +267,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
     List<AppReview> reviews,
     bool isDesktop,
     bool isMobile,
-    bool isFr,
+    AppStrings strings,
   ) {
     final cols = isDesktop ? 3 : (isMobile ? 1 : 2);
     final rows = <Widget>[];
@@ -295,7 +285,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
                   if (j > 0) const SizedBox(width: 16),
                   Expanded(
                     child: j < slice.length
-                        ? _ReviewCard(review: slice[j], isFr: isFr)
+                        ? _ReviewCard(review: slice[j])
                         : const SizedBox.shrink(),
                   ),
                 ],
@@ -312,9 +302,8 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
 
 class _ReviewCard extends StatelessWidget {
   final AppReview review;
-  final bool isFr;
 
-  const _ReviewCard({required this.review, required this.isFr});
+  const _ReviewCard({required this.review});
 
   String _platformLabel() {
     switch (review.appPlatform) {
@@ -439,9 +428,9 @@ class _ReviewCard extends StatelessWidget {
 }
 
 class _SubmitReviewDialog extends ConsumerStatefulWidget {
-  final bool isFr;
+  final AppStrings strings;
 
-  const _SubmitReviewDialog({required this.isFr});
+  const _SubmitReviewDialog({required this.strings});
 
   @override
   ConsumerState<_SubmitReviewDialog> createState() =>
@@ -467,9 +456,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
     final comment = _commentCtrl.text.trim();
     if (comment.length < 4) {
       setState(() {
-        _error = widget.isFr
-            ? 'Veuillez écrire au moins 4 caractères.'
-            : 'Please write at least 4 characters.';
+        _error = widget.strings.t('reviews_dialog_min_chars');
       });
       return;
     }
@@ -499,12 +486,12 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final isFr = widget.isFr;
+    final strings = widget.strings;
     final categories = [
-      ('general', isFr ? 'Général' : 'General'),
-      ('ui_ux', isFr ? 'Interface' : 'Design'),
-      ('feature', isFr ? 'Fonctionnalités' : 'Features'),
-      ('performance', isFr ? 'Rapidité' : 'Performance'),
+      ('general', strings.t('reviews_cat_general')),
+      ('ui_ux', strings.t('reviews_cat_ui_ux')),
+      ('feature', strings.t('reviews_cat_feature')),
+      ('performance', strings.t('reviews_cat_performance')),
     ];
 
     return AlertDialog(
@@ -519,7 +506,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              isFr ? 'Donner votre avis' : 'Share your feedback',
+              strings.t('reviews_dialog_title'),
               style: const TextStyle(
                 color: AppColors.text,
                 fontSize: 18,
@@ -541,7 +528,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                isFr ? 'Votre note' : 'Your rating',
+                strings.t('reviews_dialog_rating'),
                 style: const TextStyle(
                   color: AppColors.textMuted,
                   fontSize: 13,
@@ -591,12 +578,8 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                 controller: _nameCtrl,
                 style: const TextStyle(color: AppColors.text, fontSize: 14),
                 decoration: InputDecoration(
-                  labelText: isFr
-                      ? 'Prénom ou pseudo (optionnel)'
-                      : 'Name or nickname (optional)',
-                  hintText: isFr
-                      ? 'Ex : Alex · Sciences / Bac'
-                      : 'Ex: Sarah · High school',
+                  labelText: strings.t('reviews_dialog_name_label'),
+                  hintText: strings.t('reviews_dialog_name_hint'),
                   labelStyle: const TextStyle(color: AppColors.textMuted),
                   hintStyle: TextStyle(
                     color: AppColors.textMuted.withValues(alpha: 0.5),
@@ -620,10 +603,8 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                 maxLength: 500,
                 style: const TextStyle(color: AppColors.text, fontSize: 14),
                 decoration: InputDecoration(
-                  labelText: isFr ? 'Votre avis' : 'Your review',
-                  hintText: isFr
-                      ? 'Ce que vous appréciez ou ce qui vous aide dans Ngenou...'
-                      : 'What you like or what helps you in Ngenou...',
+                  labelText: strings.t('reviews_dialog_comment_label'),
+                  hintText: strings.t('reviews_dialog_comment_hint'),
                   labelStyle: const TextStyle(color: AppColors.textMuted),
                   hintStyle: TextStyle(
                     color: AppColors.textMuted.withValues(alpha: 0.5),
@@ -655,7 +636,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
         TextButton(
           onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
           child: Text(
-            isFr ? 'Annuler' : 'Cancel',
+            strings.t('reviews_dialog_cancel'),
             style: const TextStyle(color: AppColors.textMuted),
           ),
         ),
@@ -677,7 +658,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                     color: Color(0xFF061024),
                   ),
                 )
-              : Text(isFr ? 'Publier' : 'Submit'),
+              : Text(strings.t('reviews_dialog_submit')),
         ),
       ],
     );

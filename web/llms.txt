@@ -14,7 +14,7 @@ Ngenou est édité par **Yamga Mokube Franck Daniel**. Site officiel : https://w
 - **Messagerie privée & de groupe** : réponses en glissant, réactions, notes vocales, images compressées et PDF (5 Mo max par fichier).
 - **Planning, tâches & défis quotidiens** : emploi du temps avec alarmes locales, export PDF, séries de jours et suivi de progression.
 - **Ngenou IA (tuteur pédagogique socratique)** : guide étape par étape avec dictée vocale, synthèse audio et OCR.
-- **Multilingue (8 langues)** : application disponible en FR, EN, ES, DE, AR (RTL), HI, PT et ZH ; site officiel disponible en FR et EN.
+- **Multilingue (8 langues)** : application et site officiel disponibles en FR, EN, ES, DE, AR (RTL), HI, PT et ZH.
 
 ## Plateformes & Téléchargement
 - Android (APK universel 32 & 64 bits, ~43,7 Mo)

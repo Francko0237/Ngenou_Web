@@ -124,9 +124,10 @@ class NouveautesPage extends ConsumerWidget {
                               color: AppColors.error, size: 48),
                           const SizedBox(height: 16),
                           Text(
-                            strings.isFr
-                                ? 'Impossible de charger les mises à jour : $error'
-                                : 'Unable to load updates: $error',
+                            strings.t(
+                              'changelog_load_error',
+                              {'error': '$error'},
+                            ),
                             style: const TextStyle(color: AppColors.textMuted),
                             textAlign: TextAlign.center,
                           ),
@@ -208,12 +209,11 @@ class _ReleaseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String dateStr = strings.isFr ? 'Récemment' : 'Recently';
+    String dateStr = strings.t('changelog_recently');
     if (release.publishedAt != null) {
       try {
-        final localeStr = strings.isFr ? 'fr_FR' : 'en_US';
-        dateStr =
-            DateFormat('d MMMM yyyy', localeStr).format(release.publishedAt!);
+        dateStr = DateFormat('d MMMM yyyy', strings.language.intlLocale)
+            .format(release.publishedAt!);
       } catch (_) {
         final d = release.publishedAt!;
         dateStr = '${d.day}/${d.month}/${d.year}';
@@ -308,9 +308,7 @@ class _ReleaseCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          strings.isFr
-                              ? 'Mise à jour obligatoire'
-                              : 'Mandatory Update',
+                          strings.t('changelog_mandatory'),
                           style: const TextStyle(
                             color: AppColors.error,
                             fontWeight: FontWeight.w700,
@@ -358,9 +356,7 @@ class _ReleaseCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    strings.isFr
-                        ? 'Fonctionnalités & Améliorations'
-                        : 'Features & Improvements',
+                    strings.t('changelog_features_heading'),
                     style: const TextStyle(
                       fontFamily: 'Manrope',
                       fontSize: 16,
@@ -520,9 +516,7 @@ class _ReleaseDownloadBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                strings.isFr
-                    ? 'Télécharger cette version'
-                    : 'Download this version',
+                strings.t('changelog_download_this'),
                 style: const TextStyle(
                   color: AppColors.text,
                   fontSize: 13,
@@ -549,7 +543,7 @@ class _ReleaseDownloadBar extends StatelessWidget {
                   ],
                   if (!hasAny)
                     Text(
-                      strings.isFr ? 'Bientôt disponible' : 'Coming soon',
+                      strings.t('changelog_coming_soon'),
                       style: const TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 12,
@@ -662,7 +656,7 @@ class _ReleaseDownloadButtonState extends State<_ReleaseDownloadButton> {
               const Icon(Icons.download_rounded, color: Colors.white, size: 18),
               const SizedBox(width: 8),
               Text(
-                widget.strings.isFr ? 'Télécharger' : 'Download',
+                widget.strings.download,
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -699,7 +693,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
     if (release.apkUrl != null && release.apkUrl!.isNotEmpty) {
       platforms.add(_SheetPlatformEntry(
         label: 'Android',
-        sublabel: strings.isFr ? 'APK universel' : 'Universal APK',
+        sublabel: strings.downloadSubAndroid,
         brand: PlatformBrand.android,
         color: const Color(0xFF3DDC84),
         url: release.apkUrl!,
@@ -709,7 +703,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
     if (release.windowsUrl != null && release.windowsUrl!.isNotEmpty) {
       platforms.add(_SheetPlatformEntry(
         label: 'Windows',
-        sublabel: strings.isFr ? 'Installateur .exe' : '.exe Installer',
+        sublabel: strings.downloadSubWindows,
         brand: PlatformBrand.windows,
         color: const Color(0xFF0078D4),
         url: release.windowsUrl!,
@@ -823,9 +817,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              strings.isFr
-                  ? 'Choisissez votre plateforme'
-                  : 'Choose your platform',
+              strings.downloadChoosePlatform,
               style: const TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 12,

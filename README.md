@@ -4,11 +4,11 @@
 
 # Ngenou Web
 
-**Site vitrine bilingue, portail de téléchargement direct et console d'administration de Ngenou**
+**Site vitrine multilingue (8 langues), portail de téléchargement direct et console d'administration de Ngenou**
 
 [![Flutter](https://img.shields.io/badge/Flutter%20Web-3.x-02569B?logo=flutter)](https://flutter.dev)
 [![Version](https://img.shields.io/badge/App-v2.0.0-brightgreen)](https://www.ngenou.top/nouveautes)
-[![Langues](https://img.shields.io/badge/Langues-FR%20%7C%20EN-F0B93A)](https://www.ngenou.top)
+[![Langues](https://img.shields.io/badge/Langues-FR%20%7C%20EN%20%7C%20ES%20%7C%20DE%20%7C%20AR%20%7C%20HI%20%7C%20PT%20%7C%20ZH-F0B93A)](https://www.ngenou.top)
 [![Vercel](https://img.shields.io/badge/Vercel-Déployé-000000?logo=vercel)](https://www.ngenou.top)
 [![Backend](https://img.shields.io/badge/Supabase%20%2B%20Cloudflare%20R2-actif-3ECF8E)](https://supabase.com)
 [![Licence](https://img.shields.io/badge/Licence-Propri%C3%A9taire-red)](#licence)
@@ -21,7 +21,7 @@
 
 ## Présentation
 
-Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'administration sécurisée** de l'écosystème [Ngenou](https://github.com/Francko0237/Ngenou) (application d'étude tout-en-un en **8 langues** : FR, EN, ES, DE, AR, HI, PT, ZH, pour Android, Windows et Linux).
+Ce dépôt héberge le **site officiel multilingue (8 langues : FR, EN, ES, DE, AR RTL, HI, PT, ZH)** et la **console d'administration sécurisée** de l'écosystème [Ngenou](https://github.com/Francko0237/Ngenou) (application d'étude tout-en-un pour Android, Windows et Linux).
 
 - **Gratuit actuellement** (Ngenou IA Flash illimité + quota quotidien Pro) ; des options premium optionnelles pourront être envisagées ultérieurement en toute transparence.
 - **Public & Mineurs** : autonomie dès 13 ans, supervision parentale/enseignante pour le primaire (espace Parent dédié prévu après la v2.0.0).
@@ -32,7 +32,7 @@ Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'admi
 
 | Route | Accès | Description |
 |---|---|---|
-| `/` | Public | Vitrine bilingue FR/EN, aperçus mobile/desktop, téléchargement direct (Android/Windows/Linux), avis et FAQ (8 questions) |
+| `/` | Public | Vitrine multilingue (8 langues), aperçus mobile/desktop, téléchargement direct (Android/Windows/Linux), avis et FAQ (8 questions) |
 | `/nouveautes` | Public | Historique **bilingue FR/EN** des versions publiées (avec les mêmes captures d'écran dans les deux langues) |
 | `/confidentialite` | Public | Politique de confidentialité & CGU **v2.0.0** (RGPD, Supabase + Cloudflare R2, mineurs, analytics sans cookie) |
 | `/api/download` | API | Proxy de téléchargement direct : **Cloudflare R2** (`dl.ngenou.top`) prioritaire avec bascule automatique vers **GitHub Releases** + journalisation des téléchargements |

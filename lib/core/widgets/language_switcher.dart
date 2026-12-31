@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../localization/app_language.dart';
+import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
 
-/// Sélecteur de langue FR / EN.
-/// Chaque slot porte sa propre pilule animée — pas de Stack global,
-/// donc aucun risque de débordement quelle que soit la contrainte parente.
-class LanguageSwitcher extends ConsumerStatefulWidget {
+/// Sélecteur compact de langue (Auto Système + 8 langues) aux couleurs du site.
+class LanguageSwitcher extends ConsumerWidget {
   final bool isCompact;
 
   const LanguageSwitcher({
@@ -15,147 +14,185 @@ class LanguageSwitcher extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<LanguageSwitcher> createState() => _LanguageSwitcherState();
-}
-
-class _LanguageSwitcherState extends ConsumerState<LanguageSwitcher> {
-  int? _hoveredIndex;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final currentLang = ref.watch(appLanguageProvider);
     final notifier = ref.read(appLanguageProvider.notifier);
-    final isFr = currentLang == AppLanguage.fr;
+    final strings = ref.watch(appStringsProvider);
+    final isAuto = notifier.isFollowingSystem;
+    final detectedLang = AppLanguage.detectSystemLanguage();
 
-    final double slotW = widget.isCompact ? 36.0 : 42.0;
-    final double slotH = widget.isCompact ? 24.0 : 28.0;
-    const double pad = 3.0;
-
-    return Container(
-      padding: const EdgeInsets.all(pad),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0B1426),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xFF1E2D4A), width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-          BoxShadow(
-            color: AppColors.cyan.withValues(alpha: 0.05),
-            blurRadius: 12,
-          ),
-        ],
+    return PopupMenuButton<String>(
+      tooltip: strings.langChoose,
+      color: const Color(0xFF0B1426),
+      surfaceTintColor: Colors.transparent,
+      elevation: 16,
+      offset: const Offset(0, 10),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFF1E2D4A), width: 1.2),
       ),
-      // Row naturel — se dimensionne à slotW*2 + pad*2, sans contrainte rigide externe
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _Slot(
-            label: 'FR',
-            index: 0,
-            isSelected: isFr,
-            isCompact: widget.isCompact,
-            width: slotW,
-            height: slotH,
-            hoveredIndex: _hoveredIndex,
-            onHover: (v) => setState(() => _hoveredIndex = v ? 0 : null),
-            onTap: () => notifier.setLanguage(AppLanguage.fr),
+      constraints: const BoxConstraints(minWidth: 225, maxWidth: 260),
+      onSelected: (value) {
+        if (value == '__auto__') {
+          notifier.setFollowSystem();
+          return;
+        }
+        final lang = AppLanguage.tryFromCode(value);
+        if (lang != null) {
+          notifier.setLanguage(lang);
+        }
+      },
+      itemBuilder: (ctx) => [
+        PopupMenuItem<String>(
+          value: '__auto__',
+          height: 50,
+          child: _MenuLangRow(
+            badge: 'AUTO',
+            title: strings.langAuto,
+            subtitle: detectedLang.label,
+            selected: isAuto,
           ),
-          _Slot(
-            label: 'EN',
-            index: 1,
-            isSelected: !isFr,
-            isCompact: widget.isCompact,
-            width: slotW,
-            height: slotH,
-            hoveredIndex: _hoveredIndex,
-            onHover: (v) => setState(() => _hoveredIndex = v ? 1 : null),
-            onTap: () => notifier.setLanguage(AppLanguage.en),
+        ),
+        const PopupMenuDivider(height: 8),
+        for (final lang in AppLanguage.values)
+          PopupMenuItem<String>(
+            value: lang.code,
+            height: 44,
+            child: _MenuLangRow(
+              badge: lang.shortLabel,
+              title: lang.label,
+              selected: !isAuto && currentLang == lang,
+            ),
           ),
-        ],
+      ],
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: isCompact ? 9 : 12,
+          vertical: isCompact ? 6 : 7,
+        ),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0B1426),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: const Color(0xFF1E2D4A), width: 1.2),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.35),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+            BoxShadow(
+              color: AppColors.cyan.withValues(alpha: 0.08),
+              blurRadius: 12,
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.language_rounded,
+              color: AppColors.cyan,
+              size: isCompact ? 15 : 16,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              currentLang.shortLabel,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: isCompact ? 11.5 : 12,
+                fontWeight: FontWeight.w800,
+                color: AppColors.text,
+                letterSpacing: 0.4,
+              ),
+            ),
+            const SizedBox(width: 2),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: AppColors.textMuted,
+              size: isCompact ? 15 : 16,
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _Slot extends StatelessWidget {
-  final String label;
-  final int index;
-  final bool isSelected;
-  final bool isCompact;
-  final double width;
-  final double height;
-  final int? hoveredIndex;
-  final ValueChanged<bool> onHover;
-  final VoidCallback onTap;
+class _MenuLangRow extends StatelessWidget {
+  final String badge;
+  final String title;
+  final String? subtitle;
+  final bool selected;
 
-  const _Slot({
-    required this.label,
-    required this.index,
-    required this.isSelected,
-    required this.isCompact,
-    required this.width,
-    required this.height,
-    required this.hoveredIndex,
-    required this.onHover,
-    required this.onTap,
+  const _MenuLangRow({
+    required this.badge,
+    required this.title,
+    this.subtitle,
+    required this.selected,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isHovered = hoveredIndex == index;
-
-    return MouseRegion(
-      onEnter: (_) => onHover(true),
-      onExit: (_) => onHover(false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOutCubic,
-          width: width,
-          height: height,
+    return Row(
+      children: [
+        Container(
+          constraints: const BoxConstraints(minWidth: 40),
+          height: 24,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            gradient: isSelected
-                ? const LinearGradient(
-                    colors: [AppColors.cyan, Color(0xFF00B4D8)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(999),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: AppColors.cyan.withValues(alpha: 0.40),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : null,
+            color: selected ? AppColors.cyan : const Color(0xFF121F38),
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(
+              color: selected ? AppColors.cyan : const Color(0xFF1E2D4A),
+            ),
           ),
-          child: Center(
-            child: AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 180),
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: isCompact ? 11.0 : 12.0,
-                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected
-                    ? const Color(0xFF040A14)
-                    : (isHovered ? AppColors.text : const Color(0xFF8E9CB2)),
-                letterSpacing: 0.5,
-              ),
-              child: Text(label),
+          child: Text(
+            badge,
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 10.5,
+              fontWeight: FontWeight.w800,
+              color: selected ? const Color(0xFF061024) : AppColors.textMuted,
+              letterSpacing: 0.3,
             ),
           ),
         ),
-      ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 13,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color: selected ? AppColors.cyan : AppColors.text,
+                ),
+              ),
+              if (subtitle != null && subtitle!.isNotEmpty)
+                Text(
+                  subtitle!,
+                  style: const TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 11,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (selected)
+          const Icon(
+            Icons.check_rounded,
+            size: 16,
+            color: AppColors.cyan,
+          ),
+      ],
     );
   }
 }

@@ -54,15 +54,13 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
     }
 
     // --- Version pleine (Hero) ---
-    String releaseMeta =
-        strings.isFr ? 'Application mobile' : 'Mobile Application';
+    String releaseMeta = strings.downloadMobileApp;
     if (release != null) {
       String dateStr = strings.latestBadge;
       if (release.publishedAt != null) {
         try {
-          final localeStr = strings.isFr ? 'fr_FR' : 'en_US';
-          dateStr =
-              DateFormat('d MMMM yyyy', localeStr).format(release.publishedAt!);
+          dateStr = DateFormat('d MMMM yyyy', strings.language.intlLocale)
+              .format(release.publishedAt!);
         } catch (_) {
           final d = release.publishedAt!;
           dateStr = '${d.day}/${d.month}/${d.year}';
@@ -138,9 +136,7 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          strings.isFr
-                              ? 'Application mobile'
-                              : 'Mobile Application',
+                          strings.downloadMobileApp,
                           style: const TextStyle(
                             fontSize: 11.5,
                             color: Color(0xFF55607C),
@@ -150,9 +146,7 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          strings.isFr
-                              ? 'Télécharger Ngenou'
-                              : 'Download Ngenou',
+                          strings.downloadApp,
                           style: const TextStyle(
                             fontSize: 17.5,
                             color: Color(0xFF0B1124),
@@ -444,9 +438,7 @@ class _PlatformPanel extends StatelessWidget {
                   color: AppColors.cyan, size: 16),
               const SizedBox(width: 7),
               Text(
-                strings.isFr
-                    ? 'Choisissez votre plateforme'
-                    : 'Choose your platform',
+                strings.downloadChoosePlatform,
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
@@ -467,9 +459,7 @@ class _PlatformPanel extends StatelessWidget {
                       color: AppColors.textMuted, size: 17),
                   const SizedBox(width: 10),
                   Text(
-                    strings.isFr
-                        ? 'Aucun fichier disponible pour l\'instant.'
-                        : 'No files available yet.',
+                    strings.downloadNoFiles,
                     style: const TextStyle(
                         color: AppColors.textMuted, fontSize: 13),
                   ),
@@ -490,7 +480,7 @@ class _PlatformPanel extends StatelessWidget {
                       return Expanded(
                         child: Padding(
                           padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
-                          child: _PlatformTile(entry: entry),
+                          child: _PlatformTile(entry: entry, strings: strings),
                         ),
                       );
                     }).toList(),
@@ -504,7 +494,7 @@ class _PlatformPanel extends StatelessWidget {
                   final entry = e.$2;
                   return Padding(
                     padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
-                    child: _PlatformRow(entry: entry),
+                    child: _PlatformRow(entry: entry, strings: strings),
                   );
                 }).toList(),
               );
@@ -571,7 +561,8 @@ const _platformMeta = {
 
 class _PlatformTile extends StatefulWidget {
   final _PlatformEntry entry;
-  const _PlatformTile({required this.entry});
+  final AppStrings strings;
+  const _PlatformTile({required this.entry, required this.strings});
 
   @override
   State<_PlatformTile> createState() => _PlatformTileState();
@@ -670,7 +661,14 @@ class _PlatformTileState extends State<_PlatformTile> {
                           ),
                         ),
                         Text(
-                          meta.sublabel,
+                          switch (widget.entry.platform) {
+                            PlatformBrand.android =>
+                              widget.strings.downloadSubAndroid,
+                            PlatformBrand.windows =>
+                              widget.strings.downloadSubWindows,
+                            PlatformBrand.linux =>
+                              widget.strings.downloadSubLinux,
+                          },
                           style: const TextStyle(
                             fontSize: 10.5,
                             color: AppColors.textMuted,
@@ -739,7 +737,8 @@ class _PlatformTileState extends State<_PlatformTile> {
 
 class _PlatformRow extends StatefulWidget {
   final _PlatformEntry entry;
-  const _PlatformRow({required this.entry});
+  final AppStrings strings;
+  const _PlatformRow({required this.entry, required this.strings});
 
   @override
   State<_PlatformRow> createState() => _PlatformRowState();
@@ -826,7 +825,13 @@ class _PlatformRowState extends State<_PlatformRow> {
                       ),
                     ),
                     Text(
-                      meta.sublabel,
+                      switch (widget.entry.platform) {
+                        PlatformBrand.android =>
+                          widget.strings.downloadSubAndroid,
+                        PlatformBrand.windows =>
+                          widget.strings.downloadSubWindows,
+                        PlatformBrand.linux => widget.strings.downloadSubLinux,
+                      },
                       style: const TextStyle(
                           fontSize: 10.5, color: AppColors.textMuted),
                     ),
@@ -884,7 +889,7 @@ class _PlatformRowState extends State<_PlatformRow> {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      'Télécharger',
+                      widget.strings.download,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
