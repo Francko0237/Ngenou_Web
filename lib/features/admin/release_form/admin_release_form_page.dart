@@ -216,13 +216,13 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             backgroundColor: AppColors.card,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
-              side: const BorderSide(color: AppColors.cardBorder),
+              side: BorderSide(color: AppColors.cardBorder),
             ),
             title: Text(
               existing == null
                   ? 'Ajouter une fonctionnalité'
                   : 'Modifier la fonctionnalité',
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: 'Fraunces', fontSize: 20, color: AppColors.text),
             ),
             content: SingleChildScrollView(
@@ -265,7 +265,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                           ),
                           child: Text(
                             '${imageUrls.length} / ${ReleaseFeature.maxImages}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.cyan,
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
@@ -288,7 +288,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                                 width: 96,
                                 height: 120,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF070E20),
+                                  color: AppColors.backgroundDeep,
                                   borderRadius: BorderRadius.circular(12),
                                   border:
                                       Border.all(color: AppColors.cardBorder),
@@ -298,7 +298,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                                   child: Image.network(
                                     url,
                                     fit: BoxFit.cover,
-                                    errorBuilder: (_, __, ___) => const Icon(
+                                    errorBuilder: (_, __, ___) => Icon(
                                       Icons.broken_image_rounded,
                                       color: AppColors.textMuted,
                                     ),
@@ -444,7 +444,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogCtx),
-                child: const Text('Annuler',
+                child: Text('Annuler',
                     style: TextStyle(color: AppColors.textMuted)),
               ),
               ElevatedButton(
@@ -454,7 +454,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                         if (titleCtrl.text.trim().isEmpty ||
                             bodyCtrl.text.trim().isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
                                   'Veuillez renseigner le titre et la description.'),
                               backgroundColor: AppColors.warning,
@@ -652,7 +652,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
   @override
   Widget build(BuildContext context) {
     if (_isInitialLoading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.background,
         body: AdminAmbientBackdrop(
           child: Center(
@@ -681,7 +681,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               color: AppColors.cyan.withValues(alpha: 0.25),
             ),
           ),
-          child: const Row(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(
@@ -825,7 +825,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: AppColors.cardBorder),
             ),
-            child: const Column(
+            child: Column(
               children: [
                 Icon(
                   Icons.auto_awesome_outlined,
@@ -1062,7 +1062,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                             alignment: WrapAlignment.spaceBetween,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              const Row(
+                              Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
@@ -1171,7 +1171,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               const SizedBox(width: 10),
               Text(
                 platform,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
@@ -1214,14 +1214,14 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               Expanded(
                 child: TextField(
                   controller: urlController,
-                  style: const TextStyle(color: AppColors.text, fontSize: 13),
+                  style: TextStyle(color: AppColors.text, fontSize: 13),
                   decoration: InputDecoration(
                     hintText: urlPlaceholder,
-                    hintStyle: const TextStyle(
+                    hintStyle: TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 12.5,
                     ),
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.link_rounded,
                       color: AppColors.textMuted,
                       size: 17,
@@ -1249,20 +1249,20 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
           const SizedBox(height: 10),
           TextField(
             controller: sizeController,
-            style: const TextStyle(color: AppColors.text, fontSize: 13),
+            style: TextStyle(color: AppColors.text, fontSize: 13),
             decoration: InputDecoration(
               hintText: sizePlaceholder,
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 12.5,
               ),
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 Icons.straighten_rounded,
                 color: AppColors.textMuted,
                 size: 16,
               ),
               prefixText: 'Taille : ',
-              prefixStyle: const TextStyle(
+              prefixStyle: TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
@@ -1293,7 +1293,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.drag_indicator_rounded,
             color: AppColors.textMuted,
             size: 20,
@@ -1310,7 +1310,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     width: 48,
                     height: 48,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
+                    errorBuilder: (_, __, ___) => Icon(
                       Icons.image_not_supported_rounded,
                       size: 32,
                       color: AppColors.textMuted,
@@ -1332,7 +1332,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                       ),
                       child: Text(
                         '+${feat.effectiveImageUrls.length - 1}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.background,
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
@@ -1355,7 +1355,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                         feat.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Manrope',
                           fontWeight: FontWeight.w700,
                           color: AppColors.text,
@@ -1365,7 +1365,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                     ),
                     if (hasEn) ...[
                       const SizedBox(width: 8),
-                      const AdminStatusPill(
+                      AdminStatusPill(
                         label: 'EN',
                         color: AppColors.indigo,
                         icon: Icons.language_rounded,
@@ -1378,7 +1378,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                   feat.body,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     color: AppColors.textMuted,
                     fontSize: 12,
@@ -1447,7 +1447,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
@@ -1457,7 +1457,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     color: AppColors.textMuted,
                     fontSize: 12,
@@ -1480,7 +1480,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
 
   static Widget _fieldLabel(String text) => Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Manrope',
           fontWeight: FontWeight.w600,
           color: AppColors.text,
@@ -1492,10 +1492,11 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
     required String title,
     required IconData icon,
     required List<Widget> children,
-    Color iconColor = AppColors.cyan,
+    Color? iconColor,
     String? subtitle,
     Widget? action,
   }) {
+    final resolvedIconColor = iconColor ?? AppColors.cyan;
     return AdminSurfaceCard(
       padding: const EdgeInsets.all(24),
       borderRadius: 20,
@@ -1507,13 +1508,13 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
               Container(
                 padding: const EdgeInsets.all(9),
                 decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.13),
+                  color: resolvedIconColor.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(11),
                   border: Border.all(
-                    color: iconColor.withValues(alpha: 0.25),
+                    color: resolvedIconColor.withValues(alpha: 0.25),
                   ),
                 ),
-                child: Icon(icon, color: iconColor, size: 19),
+                child: Icon(icon, color: resolvedIconColor, size: 19),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1522,7 +1523,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
@@ -1533,7 +1534,7 @@ class _AdminReleaseFormPageState extends ConsumerState<AdminReleaseFormPage> {
                       const SizedBox(height: 2),
                       Text(
                         subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Manrope',
                           color: AppColors.textMuted,
                           fontSize: 12,

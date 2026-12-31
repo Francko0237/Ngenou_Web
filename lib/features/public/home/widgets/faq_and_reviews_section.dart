@@ -5,6 +5,7 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/models/app_review.dart';
 import '../../../../core/supabase/providers.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme_mode.dart';
 import '../../../../core/widgets/responsive_layout.dart';
 
 /// Section Avis des apprenants & parents (avec note moyenne et formulaire d'envoi)
@@ -43,6 +44,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
   @override
   Widget build(BuildContext context) {
     final strings = widget.strings;
+    ref.watch(appThemeProvider);
     final isDesktop = Responsive.isDesktop(context);
     final isMobile = Responsive.isMobile(context);
     final reviewsAsync = ref.watch(publicReviewsProvider);
@@ -50,7 +52,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: isMobile ? 64 : 88),
       decoration: BoxDecoration(
-        color: const Color(0xFF070E20),
+        color: AppColors.backgroundDeep,
         border: Border(
           top: BorderSide(color: AppColors.cardBorder.withValues(alpha: 0.7)),
         ),
@@ -62,7 +64,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
             _buildReviewsHeader(context, strings, isMobile, reviewsAsync),
             const SizedBox(height: 32),
             reviewsAsync.when(
-              loading: () => const Center(
+              loading: () => Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
                   child: CircularProgressIndicator(color: AppColors.cyan),
@@ -150,7 +152,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.star_rounded,
+                Icon(Icons.star_rounded,
                     color: AppColors.gold, size: 16),
                 const SizedBox(width: 6),
                 Text(
@@ -158,7 +160,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
                     'avg': avg.toStringAsFixed(1),
                     'count': '${reviews.length}',
                   }),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.text,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
@@ -184,7 +186,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
         Text(
           strings.t('reviews_subtitle'),
           textAlign: isMobile ? TextAlign.center : TextAlign.start,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textMuted,
             fontSize: 15,
           ),
@@ -198,7 +200,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
       label: Text(strings.t('reviews_cta')),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.cyan,
-        foregroundColor: const Color(0xFF061024),
+        foregroundColor: AppColors.onCyan,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         textStyle: const TextStyle(
           fontFamily: 'Manrope',
@@ -241,12 +243,12 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.reviews_outlined, color: AppColors.cyan, size: 32),
+          Icon(Icons.reviews_outlined, color: AppColors.cyan, size: 32),
           const SizedBox(height: 12),
           Text(
             strings.t('reviews_empty_title'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.text,
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -256,7 +258,7 @@ class _ReviewsSectionState extends ConsumerState<ReviewsSection> {
           Text(
             strings.t('reviews_empty_desc'),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 13.5),
+            style: TextStyle(color: AppColors.textMuted, fontSize: 13.5),
           ),
         ],
       ),
@@ -365,7 +367,7 @@ class _ReviewCard extends StatelessWidget {
                     ),
                     child: Text(
                       _platformLabel(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.cyan,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
@@ -377,7 +379,7 @@ class _ReviewCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 '« ${review.comment} »',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.text,
                   fontSize: 13.8,
                   height: 1.55,
@@ -393,7 +395,7 @@ class _ReviewCard extends StatelessWidget {
                 backgroundColor: AppColors.indigo.withValues(alpha: 0.2),
                 child: Text(
                   initial,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.indigo,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -405,7 +407,7 @@ class _ReviewCard extends StatelessWidget {
                 child: Text(
                   review.displayName,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.text,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -498,16 +500,16 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
       backgroundColor: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: AppColors.cardBorder),
+        side: BorderSide(color: AppColors.cardBorder),
       ),
       title: Row(
         children: [
-          const Icon(Icons.rate_review_rounded, color: AppColors.cyan),
+          Icon(Icons.rate_review_rounded, color: AppColors.cyan),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               strings.t('reviews_dialog_title'),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.text,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -516,7 +518,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
           ),
           IconButton(
             onPressed: () => Navigator.of(context).pop(false),
-            icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
+            icon: Icon(Icons.close_rounded, color: AppColors.textMuted),
           ),
         ],
       ),
@@ -529,7 +531,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
             children: [
               Text(
                 strings.t('reviews_dialog_rating'),
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textMuted,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -561,7 +563,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                     selected: selected,
                     onSelected: (_) => setState(() => _category = c.$1),
                     selectedColor: AppColors.cyan.withValues(alpha: 0.2),
-                    backgroundColor: const Color(0xFF0A1226),
+                    backgroundColor: AppColors.cardSubtle,
                     labelStyle: TextStyle(
                       color: selected ? AppColors.cyan : AppColors.textMuted,
                       fontSize: 12.5,
@@ -576,23 +578,23 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
               const SizedBox(height: 16),
               TextField(
                 controller: _nameCtrl,
-                style: const TextStyle(color: AppColors.text, fontSize: 14),
+                style: TextStyle(color: AppColors.text, fontSize: 14),
                 decoration: InputDecoration(
                   labelText: strings.t('reviews_dialog_name_label'),
                   hintText: strings.t('reviews_dialog_name_hint'),
-                  labelStyle: const TextStyle(color: AppColors.textMuted),
+                  labelStyle: TextStyle(color: AppColors.textMuted),
                   hintStyle: TextStyle(
                     color: AppColors.textMuted.withValues(alpha: 0.5),
                   ),
                   filled: true,
-                  fillColor: const Color(0xFF070E20),
+                  fillColor: AppColors.backgroundDeep,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.cardBorder),
+                    borderSide: BorderSide(color: AppColors.cardBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.cardBorder),
+                    borderSide: BorderSide(color: AppColors.cardBorder),
                   ),
                 ),
               ),
@@ -601,23 +603,23 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                 controller: _commentCtrl,
                 maxLines: 4,
                 maxLength: 500,
-                style: const TextStyle(color: AppColors.text, fontSize: 14),
+                style: TextStyle(color: AppColors.text, fontSize: 14),
                 decoration: InputDecoration(
                   labelText: strings.t('reviews_dialog_comment_label'),
                   hintText: strings.t('reviews_dialog_comment_hint'),
-                  labelStyle: const TextStyle(color: AppColors.textMuted),
+                  labelStyle: TextStyle(color: AppColors.textMuted),
                   hintStyle: TextStyle(
                     color: AppColors.textMuted.withValues(alpha: 0.5),
                   ),
                   filled: true,
-                  fillColor: const Color(0xFF070E20),
+                  fillColor: AppColors.backgroundDeep,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.cardBorder),
+                    borderSide: BorderSide(color: AppColors.cardBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.cardBorder),
+                    borderSide: BorderSide(color: AppColors.cardBorder),
                   ),
                 ),
               ),
@@ -625,7 +627,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                 const SizedBox(height: 8),
                 Text(
                   _error!,
-                  style: const TextStyle(color: AppColors.error, fontSize: 12.5),
+                  style: TextStyle(color: AppColors.error, fontSize: 12.5),
                 ),
               ],
             ],
@@ -637,25 +639,25 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
           onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
           child: Text(
             strings.t('reviews_dialog_cancel'),
-            style: const TextStyle(color: AppColors.textMuted),
+            style: TextStyle(color: AppColors.textMuted),
           ),
         ),
         ElevatedButton(
           onPressed: _submitting ? null : _submit,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.cyan,
-            foregroundColor: const Color(0xFF061024),
+            foregroundColor: AppColors.onCyan,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
           ),
           child: _submitting
-              ? const SizedBox(
+              ? SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFF061024),
+                    color: AppColors.onCyan,
                   ),
                 )
               : Text(strings.t('reviews_dialog_submit')),

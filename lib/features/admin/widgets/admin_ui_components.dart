@@ -12,7 +12,7 @@ class AdminAmbientBackdrop extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const Positioned.fill(
+        Positioned.fill(
           child: ColoredBox(color: AppColors.background),
         ),
         const Positioned.fill(
@@ -107,7 +107,7 @@ class AdminTopBar extends StatelessWidget {
       height: 68,
       decoration: BoxDecoration(
         color: const Color(0xFF0D162C).withValues(alpha: 0.96),
-        border: const Border(
+        border: Border(
           bottom: BorderSide(color: AppColors.cardBorder, width: 1),
         ),
         boxShadow: [
@@ -137,11 +137,11 @@ class AdminTopBar extends StatelessWidget {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF091124),
+                        color: AppColors.backgroundDeep,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: AppColors.cardBorder),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_back_rounded,
                         color: AppColors.text,
                         size: 19,
@@ -165,7 +165,7 @@ class AdminTopBar extends StatelessWidget {
               ),
               child: Image.asset(
                 'assets/images/logo.png',
-                errorBuilder: (_, __, ___) => const Icon(
+                errorBuilder: (_, __, ___) => Icon(
                   Icons.admin_panel_settings_rounded,
                   color: AppColors.cyan,
                   size: 20,
@@ -208,7 +208,7 @@ class AdminTopBar extends StatelessWidget {
                               color: AppColors.gold.withValues(alpha: 0.35),
                             ),
                           ),
-                          child: const Text(
+                          child: Text(
                             'ADMIN',
                             style: TextStyle(
                               fontFamily: 'Manrope',
@@ -228,7 +228,7 @@ class AdminTopBar extends StatelessWidget {
                       subtitle!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 11.5,
                         color: AppColors.textMuted,
@@ -380,7 +380,7 @@ class _AdminKpiCardState extends State<_AdminKpiCard> {
                     d.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Manrope',
                       color: AppColors.textMuted,
                       fontSize: 12.5,
@@ -407,7 +407,7 @@ class _AdminKpiCardState extends State<_AdminKpiCard> {
               d.value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
@@ -472,7 +472,7 @@ class AdminPillTabBar<T> extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(compact ? 3 : 4),
       decoration: BoxDecoration(
-        color: const Color(0xFF091124),
+        color: AppColors.backgroundDeep,
         borderRadius: BorderRadius.circular(13),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -767,7 +767,7 @@ class AdminActionButton extends StatefulWidget {
   final IconData icon;
   final String? label;
   final String tooltip;
-  final Color color;
+  final Color? color;
   final VoidCallback? onPressed;
 
   const AdminActionButton({
@@ -775,7 +775,7 @@ class AdminActionButton extends StatefulWidget {
     required this.icon,
     this.label,
     required this.tooltip,
-    this.color = AppColors.cyan,
+    this.color,
     this.onPressed,
   });
 
@@ -789,7 +789,7 @@ class _AdminActionButtonState extends State<AdminActionButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
-    final c = enabled ? widget.color : AppColors.textMuted;
+    final c = enabled ? (widget.color ?? AppColors.cyan) : AppColors.textMuted;
 
     return Tooltip(
       message: widget.tooltip,
@@ -881,7 +881,7 @@ class _AdminGradientButtonState extends State<AdminGradientButton> {
       padding: widget.padding,
       decoration: BoxDecoration(
         gradient: enabled
-            ? const LinearGradient(
+            ? LinearGradient(
                 colors: [AppColors.cyan, AppColors.gold],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -904,7 +904,7 @@ class _AdminGradientButtonState extends State<AdminGradientButton> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (widget.isLoading) ...[
-            const SizedBox(
+            SizedBox(
               width: 16,
               height: 16,
               child: CircularProgressIndicator(

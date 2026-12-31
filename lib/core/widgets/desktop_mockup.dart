@@ -182,7 +182,7 @@ class _DesktopMockupState extends State<DesktopMockup>
                                           Colors.white.withValues(alpha: 0.05),
                                       borderRadius: BorderRadius.circular(999),
                                     ),
-                                    child: const Text(
+                                    child: Text(
                                       'Ngenou Desktop',
                                       style: TextStyle(
                                         fontSize: 10,

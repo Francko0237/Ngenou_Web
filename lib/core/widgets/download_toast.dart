@@ -18,7 +18,7 @@ void showDownloadStartedToast(
         width: isWide ? 380 : null,
         margin: isWide ? null : const EdgeInsets.fromLTRB(16, 0, 16, 20),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        backgroundColor: const Color(0xFF0F1D36),
+        backgroundColor: AppColors.toastBg,
         elevation: 10,
         duration: const Duration(seconds: 3),
         shape: RoundedRectangleBorder(
@@ -37,7 +37,7 @@ void showDownloadStartedToast(
                 color: AppColors.success.withValues(alpha: 0.16),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_circle_rounded,
                 color: AppColors.success,
                 size: 18,
@@ -49,10 +49,10 @@ void showDownloadStartedToast(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Téléchargement lancé',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.text,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                       height: 1.2,
@@ -61,8 +61,8 @@ void showDownloadStartedToast(
                   const SizedBox(height: 2),
                   Text(
                     'Ngenou pour $platformLabel',
-                    style: const TextStyle(
-                      color: Color(0xFFCBD5E1),
+                    style: TextStyle(
+                      color: AppColors.textMuted,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                       height: 1.2,
@@ -91,7 +91,7 @@ void showDownloadErrorToast(BuildContext context) {
         width: isWide ? 380 : null,
         margin: isWide ? null : const EdgeInsets.fromLTRB(16, 0, 16, 20),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        backgroundColor: const Color(0xFF2B1218),
+        backgroundColor: AppColors.toastErrorBg,
         elevation: 10,
         duration: const Duration(seconds: 4),
         shape: RoundedRectangleBorder(

@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme_mode.dart';
 import 'download_button.dart';
 import 'language_switcher.dart';
 import 'responsive_layout.dart';
+import 'theme_switcher.dart';
 
 /// Barre de navigation principale du site public Ngenou
 class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
@@ -37,6 +39,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = ref.watch(appStringsProvider);
+    final isDark = ref.watch(appThemeProvider).isDark;
     final isMobile =
         Responsive.isMobile(context) || Responsive.isTablet(context);
 
@@ -85,7 +88,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                       height: 54,
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0C162E).withValues(alpha: 0.85),
+                        color: AppColors.navbarSurface.withValues(alpha: isDark ? 0.85 : 0.92),
                         borderRadius: BorderRadius.circular(999),
                         border: Border.all(
                           color: AppColors.cardBorder.withValues(alpha: 0.85),
@@ -93,7 +96,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.38),
+                            color: Colors.black.withValues(alpha: isDark ? 0.38 : 0.08),
                             blurRadius: 20,
                             offset: const Offset(0, 6),
                           ),
@@ -128,7 +131,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                                     cacheHeight: 64,
                                     filterQuality: FilterQuality.medium,
                                     gaplessPlayback: true,
-                                    errorBuilder: (_, __, ___) => const Icon(
+                                    errorBuilder: (_, __, ___) => Icon(
                                       Icons.school_rounded,
                                       color: AppColors.cyan,
                                       size: 28,
@@ -137,7 +140,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                                   const SizedBox(width: 8),
                                   Text(
                                     'Ngenou',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'Fraunces',
                                       fontSize: 20,
                                       fontWeight: FontWeight.w700,
@@ -150,10 +153,12 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                             ),
                           ),
 
-                          // Langue (tout en haut) + Menu Hamburger
+                          // Thème + Langue + Menu Hamburger
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
+                              const ThemeSwitcher(isCompact: true),
+                              const SizedBox(width: 6),
                               const LanguageSwitcher(isCompact: true),
                               const SizedBox(width: 6),
                               _AnimatedMenuButton(
@@ -184,7 +189,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
           height: 76,
           decoration: BoxDecoration(
             color: AppColors.background.withValues(alpha: 0.80),
-            border: const Border(
+            border: Border(
               bottom: BorderSide(color: AppColors.cardBorder, width: 1),
             ),
           ),
@@ -210,7 +215,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                           cacheHeight: 72,
                           filterQuality: FilterQuality.medium,
                           gaplessPlayback: true,
-                          errorBuilder: (_, __, ___) => const Icon(
+                          errorBuilder: (_, __, ___) => Icon(
                             Icons.school_rounded,
                             color: AppColors.cyan,
                             size: 32,
@@ -219,7 +224,7 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                         const SizedBox(width: 12),
                         Text(
                           'Ngenou',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Fraunces',
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
@@ -258,10 +263,12 @@ class SiteNavbar extends ConsumerWidget implements PreferredSizeWidget {
                   ],
                 ),
 
-                // Sélecteur de langue tout en haut + Bouton Télécharger
-                Row(
+                // Thème + Sélecteur de langue + Bouton Télécharger
+                const Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
+                    ThemeSwitcher(),
+                    SizedBox(width: 10),
                     LanguageSwitcher(),
                     SizedBox(width: 14),
                     DownloadButton(isCompact: true),
@@ -351,7 +358,7 @@ class _MobileMenuSheet extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF0E1830).withValues(alpha: 0.96),
+            color: AppColors.drawerSurface.withValues(alpha: 0.96),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
             border: Border.all(
               color: AppColors.cardBorder.withValues(alpha: 0.6),
@@ -383,14 +390,21 @@ class _MobileMenuSheet extends StatelessWidget {
                       children: [
                         Text(
                           strings.navNavigationTitle,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Fraunces',
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textMuted,
                           ),
                         ),
-                        const LanguageSwitcher(isCompact: true),
+                        const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ThemeSwitcher(isCompact: true),
+                            SizedBox(width: 8),
+                            LanguageSwitcher(isCompact: true),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -504,7 +518,7 @@ class _MenuTileState extends State<_MenuTile> {
               Expanded(
                 child: Text(
                   widget.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     fontSize: 15,
                     fontWeight: FontWeight.w600,

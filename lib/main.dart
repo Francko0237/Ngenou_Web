@@ -8,7 +8,9 @@ import 'core/localization/app_language.dart';
 import 'core/localization/app_strings.dart';
 import 'core/localization/web_l10n.dart';
 import 'core/supabase/supabase_config.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/app_theme_mode.dart';
 import 'routes/app_router.dart';
 
 Future<void> main() async {
@@ -60,10 +62,18 @@ class _NgenouWebAppState extends ConsumerState<NgenouWebApp>
   }
 
   @override
+  void didChangePlatformBrightness() {
+    super.didChangePlatformBrightness();
+    ref.read(appThemeProvider.notifier).handleSystemBrightnessChanged();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final lang = ref.watch(appLanguageProvider);
     final strings = ref.watch(appStringsProvider);
+    final themeState = ref.watch(appThemeProvider);
+    AppColors.isDark = themeState.isDark;
 
     return MaterialApp.router(
       title: strings.appTitle,
@@ -76,7 +86,8 @@ class _NgenouWebAppState extends ConsumerState<NgenouWebApp>
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      themeMode: ThemeMode.dark,
+      themeMode: themeState.materialThemeMode,
+      theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       routerConfig: router,
     );

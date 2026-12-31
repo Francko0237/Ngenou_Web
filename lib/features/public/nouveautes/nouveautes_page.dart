@@ -6,6 +6,7 @@ import '../../../core/localization/app_strings.dart';
 import '../../../core/models/app_release.dart';
 import '../../../core/supabase/providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_mode.dart';
 import '../../../core/widgets/mockup_lightbox.dart';
 import '../../../core/widgets/phone_mockup.dart';
 import '../../../core/utils/download_url_helper.dart';
@@ -23,6 +24,7 @@ class NouveautesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final releasesAsync = ref.watch(publishedReleasesProvider);
     final strings = ref.watch(appStringsProvider);
+    ref.watch(appThemeProvider);
     final isMobile = Responsive.isMobile(context);
 
     return Scaffold(
@@ -37,8 +39,8 @@ class NouveautesPage extends ConsumerWidget {
                 vertical: isMobile ? 40 : 64,
                 horizontal: Responsive.horizontalPadding(context),
               ),
-              decoration: const BoxDecoration(
-                color: Color(0xFF070E20),
+              decoration: BoxDecoration(
+                color: AppColors.backgroundDeep,
                 border: Border(
                   bottom: BorderSide(color: AppColors.cardBorder, width: 1),
                 ),
@@ -61,12 +63,12 @@ class NouveautesPage extends ConsumerWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.history_rounded,
+                          Icon(Icons.history_rounded,
                               color: AppColors.cyan, size: 16),
                           const SizedBox(width: 8),
                           Text(
                             strings.changelogBadge,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.cyan,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -92,7 +94,7 @@ class NouveautesPage extends ConsumerWidget {
                     Text(
                       strings.changelogSubtitle,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 16,
                         height: 1.5,
@@ -109,7 +111,7 @@ class NouveautesPage extends ConsumerWidget {
               child: ResponsiveContainer(
                 maxWidth: 900,
                 child: releasesAsync.when(
-                  loading: () => const Center(
+                  loading: () => Center(
                     child: Padding(
                       padding: EdgeInsets.all(60.0),
                       child: CircularProgressIndicator(color: AppColors.cyan),
@@ -120,7 +122,7 @@ class NouveautesPage extends ConsumerWidget {
                       padding: const EdgeInsets.all(40.0),
                       child: Column(
                         children: [
-                          const Icon(Icons.error_outline_rounded,
+                          Icon(Icons.error_outline_rounded,
                               color: AppColors.error, size: 48),
                           const SizedBox(height: 16),
                           Text(
@@ -128,7 +130,7 @@ class NouveautesPage extends ConsumerWidget {
                               'changelog_load_error',
                               {'error': '$error'},
                             ),
-                            style: const TextStyle(color: AppColors.textMuted),
+                            style: TextStyle(color: AppColors.textMuted),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -147,12 +149,12 @@ class NouveautesPage extends ConsumerWidget {
                           ),
                           child: Column(
                             children: [
-                              const Icon(Icons.inbox_rounded,
+                              Icon(Icons.inbox_rounded,
                                   color: AppColors.textMuted, size: 48),
                               const SizedBox(height: 16),
                               Text(
                                 strings.emptyReleasesTitle,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.text,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -161,7 +163,7 @@ class NouveautesPage extends ConsumerWidget {
                               const SizedBox(height: 8),
                               Text(
                                 strings.emptyReleasesDesc,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.textMuted,
                                   fontSize: 14,
                                 ),
@@ -247,7 +249,7 @@ class _ReleaseCard extends StatelessWidget {
           // En-tête de version
           Container(
             padding: const EdgeInsets.all(28),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(color: AppColors.cardBorder, width: 1),
               ),
@@ -271,7 +273,7 @@ class _ReleaseCard extends StatelessWidget {
                       ),
                       child: Text(
                         'Version ${release.versionName}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.background,
                           fontWeight: FontWeight.w800,
                           fontSize: 13,
@@ -290,7 +292,7 @@ class _ReleaseCard extends StatelessWidget {
                         ),
                         child: Text(
                           strings.latestBadge,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.cyan,
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
@@ -309,7 +311,7 @@ class _ReleaseCard extends StatelessWidget {
                         ),
                         child: Text(
                           strings.t('changelog_mandatory'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.error,
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
@@ -318,7 +320,7 @@ class _ReleaseCard extends StatelessWidget {
                       ),
                     Text(
                       dateStr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 13,
                       ),
@@ -328,7 +330,7 @@ class _ReleaseCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   release.localizedTitle(isFr: strings.isFr),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Fraunces',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
@@ -338,7 +340,7 @@ class _ReleaseCard extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   release.localizedNotes(isFr: strings.isFr),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 15,
                     height: 1.6,
@@ -357,7 +359,7 @@ class _ReleaseCard extends StatelessWidget {
                 children: [
                   Text(
                     strings.t('changelog_features_heading'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Manrope',
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -376,7 +378,7 @@ class _ReleaseCard extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 20),
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF070E20),
+                        color: AppColors.backgroundDeep,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.cardBorder),
                       ),
@@ -393,7 +395,7 @@ class _ReleaseCard extends StatelessWidget {
                                   color: AppColors.cyan.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.check_rounded,
                                   color: AppColors.cyan,
                                   size: 16,
@@ -406,7 +408,7 @@ class _ReleaseCard extends StatelessWidget {
                                   children: [
                                     Text(
                                       featureTitle,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.text,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
@@ -415,7 +417,7 @@ class _ReleaseCard extends StatelessWidget {
                                     const SizedBox(height: 6),
                                     Text(
                                       featureBody,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.textMuted,
                                         fontSize: 14,
                                         height: 1.5,
@@ -501,8 +503,8 @@ class _ReleaseDownloadBar extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
-      decoration: const BoxDecoration(
-        color: Color(0xFF091124),
+      decoration: BoxDecoration(
+        color: AppColors.cardSubtle,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
         border: Border(
           top: BorderSide(color: AppColors.cardBorder, width: 1),
@@ -517,7 +519,7 @@ class _ReleaseDownloadBar extends StatelessWidget {
             children: [
               Text(
                 strings.t('changelog_download_this'),
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.text,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -539,12 +541,12 @@ class _ReleaseDownloadBar extends StatelessWidget {
                       release.linuxUrl!.isNotEmpty) ...[
                     const SizedBox(width: 6),
                     _PlatformBadge(
-                        label: 'Linux', color: const Color(0xFFE2E8F0)),
+                        label: 'Linux', color: AppColors.linuxAccent),
                   ],
                   if (!hasAny)
                     Text(
                       strings.t('changelog_coming_soon'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 12,
                       ),
@@ -722,8 +724,8 @@ class _ReleaseDownloadSheet extends StatelessWidget {
     }
 
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF0A1428),
+      decoration: BoxDecoration(
+        color: AppColors.panelBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         border: Border(
           top: BorderSide(color: AppColors.cardBorder),
@@ -760,7 +762,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
                   color: AppColors.cyan.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.download_for_offline_rounded,
                   color: AppColors.cyan,
                   size: 24,
@@ -771,7 +773,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Ngenou',
                       style: TextStyle(
                         fontFamily: 'Fraunces',
@@ -782,7 +784,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
                     ),
                     Text(
                       'Version ${release.versionName}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.cyan,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -800,7 +802,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
                     color: AppColors.cardBorder.withValues(alpha: 0.5),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.close_rounded,
                     color: AppColors.textMuted,
                     size: 18,
@@ -810,7 +812,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          const Divider(color: AppColors.cardBorder),
+          Divider(color: AppColors.cardBorder),
           const SizedBox(height: 16),
 
           // Sous-titre plateforme
@@ -818,7 +820,7 @@ class _ReleaseDownloadSheet extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               strings.downloadChoosePlatform,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -929,7 +931,7 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
           decoration: BoxDecoration(
             color: _isHovered
                 ? c.withValues(alpha: 0.12)
-                : const Color(0xFF0D1A30),
+                : AppColors.cardSubtle,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: _isHovered
@@ -978,7 +980,7 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
                     ),
                     Text(
                       widget.entry.sublabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         color: AppColors.textMuted,
                       ),
@@ -995,7 +997,7 @@ class _SheetPlatformTileState extends State<_SheetPlatformTile> {
                       widget.entry.fileSize!.isNotEmpty)
                     Text(
                       widget.entry.fileSize!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         color: AppColors.textMuted,
                       ),

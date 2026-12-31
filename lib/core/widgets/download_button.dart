@@ -7,6 +7,7 @@ import '../localization/app_strings.dart';
 import '../models/app_release.dart';
 import '../supabase/providers.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme_mode.dart';
 import '../utils/download_url_helper.dart';
 import 'download_toast.dart';
 import 'platform_logo.dart';
@@ -42,6 +43,7 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
   Widget build(BuildContext context) {
     final latestReleaseAsync = ref.watch(latestReleaseProvider);
     final strings = ref.watch(appStringsProvider);
+    final isDark = ref.watch(appThemeProvider).isDark;
     final release = latestReleaseAsync.value;
 
     // --- Version compacte (Navbar) ---
@@ -89,27 +91,38 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFFFCF9F5), Color(0xFFEDE4D7)],
-                  ),
+                  gradient: isDark
+                      ? const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFFFCF9F5), Color(0xFFEDE4D7)],
+                        )
+                      : const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF172546), Color(0xFF0B1124)],
+                        ),
                   // Carré avec coins légèrement arrondis (non pill)
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color:
-                        Colors.white.withValues(alpha: _isHovered ? 1.0 : 0.95),
+                    color: isDark
+                        ? Colors.white.withValues(alpha: _isHovered ? 1.0 : 0.95)
+                        : const Color(0xFF0F172A).withValues(alpha: 0.9),
                     width: 1.2,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.45),
+                      color: Colors.black.withValues(
+                        alpha: isDark
+                            ? (_isHovered ? 0.45 : 0.35)
+                            : (_isHovered ? 0.24 : 0.16),
+                      ),
                       blurRadius: _isHovered ? 34 : 28,
                       offset: Offset(0, _isHovered ? 12 : 10),
                     ),
                     BoxShadow(
                       color: AppColors.gold
-                          .withValues(alpha: _isHovered ? 0.50 : 0.35),
+                          .withValues(alpha: _isHovered ? 0.42 : 0.24),
                       blurRadius: _isHovered ? 30 : 24,
                       offset: const Offset(0, 4),
                     ),
@@ -121,12 +134,17 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0B1124).withValues(alpha: 0.08),
+                        color: (isDark
+                                ? const Color(0xFF0B1124)
+                                : Colors.white)
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.download_rounded,
-                        color: Color(0xFF0B1124),
+                        color: isDark
+                            ? const Color(0xFF0B1124)
+                            : Colors.white,
                         size: 26,
                       ),
                     ),
@@ -137,9 +155,11 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                       children: [
                         Text(
                           strings.downloadMobileApp,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF55607C),
+                            color: isDark
+                                ? const Color(0xFF55607C)
+                                : const Color(0xFFCBD5E1),
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.3,
                           ),
@@ -147,9 +167,11 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                         const SizedBox(height: 2),
                         Text(
                           strings.downloadApp,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 17.5,
-                            color: Color(0xFF0B1124),
+                            color: isDark
+                                ? const Color(0xFF0B1124)
+                                : Colors.white,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.3,
                           ),
@@ -162,9 +184,11 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
                       turns: _panelOpen ? 0.5 : 0.0,
                       duration: const Duration(milliseconds: 250),
                       curve: Curves.easeOutCubic,
-                      child: const Icon(
+                      child: Icon(
                         Icons.keyboard_arrow_down_rounded,
-                        color: Color(0xFF0B1124),
+                        color: isDark
+                            ? const Color(0xFF0B1124)
+                            : Colors.white,
                         size: 22,
                       ),
                     ),
@@ -181,7 +205,7 @@ class _DownloadButtonState extends ConsumerState<DownloadButton> {
           padding: const EdgeInsets.only(left: 4),
           child: Text(
             releaseMeta,
-            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
           ),
         ),
 
@@ -287,8 +311,12 @@ class _CompactDownloadButtonState
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFAF7F2),
-            foregroundColor: const Color(0xFF0B1124),
+            backgroundColor: AppColors.isDark
+                ? const Color(0xFFFAF7F2)
+                : const Color(0xFF0F172A),
+            foregroundColor: AppColors.isDark
+                ? const Color(0xFF0B1124)
+                : Colors.white,
             elevation: _isHovered ? 6 : 3,
             shadowColor:
                 AppColors.gold.withValues(alpha: _isHovered ? 0.5 : 0.35),
@@ -411,12 +439,12 @@ class _PlatformPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A1428),
+        color: AppColors.panelBg,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.cardBorder, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.55),
+            color: Colors.black.withValues(alpha: AppColors.isDark ? 0.55 : 0.12),
             blurRadius: 36,
             offset: const Offset(0, 14),
           ),
@@ -434,12 +462,12 @@ class _PlatformPanel extends StatelessWidget {
           // En-tête du panneau
           Row(
             children: [
-              const Icon(Icons.download_for_offline_rounded,
+              Icon(Icons.download_for_offline_rounded,
                   color: AppColors.cyan, size: 16),
               const SizedBox(width: 7),
               Text(
                 strings.downloadChoosePlatform,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textMuted,
@@ -455,12 +483,12 @@ class _PlatformPanel extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline_rounded,
+                  Icon(Icons.info_outline_rounded,
                       color: AppColors.textMuted, size: 17),
                   const SizedBox(width: 10),
                   Text(
                     strings.downloadNoFiles,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppColors.textMuted, fontSize: 13),
                   ),
                 ],
@@ -537,23 +565,30 @@ class _PlatformMeta {
   });
 }
 
-const _platformMeta = {
-  PlatformBrand.android: _PlatformMeta(
+final _platformMeta = {
+  PlatformBrand.android: const _PlatformMeta(
     label: 'Android',
     sublabel: 'APK universel',
     accent: Color(0xFF3DDC84),
   ),
-  PlatformBrand.windows: _PlatformMeta(
+  PlatformBrand.windows: const _PlatformMeta(
     label: 'Windows',
     sublabel: 'Installateur .exe',
     accent: Color(0xFF0078D4),
   ),
-  PlatformBrand.linux: _PlatformMeta(
+  PlatformBrand.linux: const _PlatformMeta(
     label: 'Linux',
     sublabel: '.deb / AppImage',
     accent: Color(0xFFE2E8F0),
   ),
 };
+
+Color _platformAccent(PlatformBrand brand) => switch (brand) {
+      PlatformBrand.android =>
+        AppColors.isDark ? const Color(0xFF3DDC84) : const Color(0xFF16A34A),
+      PlatformBrand.windows => const Color(0xFF0078D4),
+      PlatformBrand.linux => AppColors.linuxAccent,
+    };
 
 // ---------------------------------------------------------------------------
 // Tile desktop : carte verticale élégante avec version + taille
@@ -593,7 +628,7 @@ class _PlatformTileState extends State<_PlatformTile> {
   @override
   Widget build(BuildContext context) {
     final meta = _platformMeta[widget.entry.platform]!;
-    final c = meta.accent;
+    final c = _platformAccent(widget.entry.platform);
     final ver = widget.entry.versionName;
     final size = widget.entry.fileSize;
 
@@ -609,7 +644,7 @@ class _PlatformTileState extends State<_PlatformTile> {
           decoration: BoxDecoration(
             color: _isHovered
                 ? c.withValues(alpha: 0.13)
-                : const Color(0xFF0D1A30),
+                : AppColors.cardSubtle,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: _isHovered
@@ -669,7 +704,7 @@ class _PlatformTileState extends State<_PlatformTile> {
                             PlatformBrand.linux =>
                               widget.strings.downloadSubLinux,
                           },
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             color: AppColors.textMuted,
                           ),
@@ -769,7 +804,7 @@ class _PlatformRowState extends State<_PlatformRow> {
   @override
   Widget build(BuildContext context) {
     final meta = _platformMeta[widget.entry.platform]!;
-    final c = meta.accent;
+    final c = _platformAccent(widget.entry.platform);
     final ver = widget.entry.versionName;
     final size = widget.entry.fileSize;
 
@@ -785,7 +820,7 @@ class _PlatformRowState extends State<_PlatformRow> {
           decoration: BoxDecoration(
             color: _isHovered
                 ? c.withValues(alpha: 0.12)
-                : const Color(0xFF0D1A30),
+                : AppColors.cardSubtle,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: _isHovered
@@ -832,7 +867,7 @@ class _PlatformRowState extends State<_PlatformRow> {
                           widget.strings.downloadSubWindows,
                         PlatformBrand.linux => widget.strings.downloadSubLinux,
                       },
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10.5, color: AppColors.textMuted),
                     ),
                   ],

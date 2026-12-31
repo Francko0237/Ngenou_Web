@@ -25,6 +25,12 @@ class AppStrings {
   String get langChoose => t('lang_choose');
   String get langDetectedPrefix => t('lang_detected_prefix');
 
+  // Theme switcher
+  String get themeChoose => t('theme_choose');
+  String get themeAuto => t('theme_auto');
+  String get themeDark => t('theme_dark');
+  String get themeLight => t('theme_light');
+
   // Global / App
   String get appTitle => t('app_title');
 

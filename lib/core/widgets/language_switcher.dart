@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../localization/app_language.dart';
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme_mode.dart';
 
-/// Sélecteur compact de langue (Auto Système + 8 langues) aux couleurs du site.
+/// Sélecteur compact de langue (Auto Système + 8 langues) adaptatif clair/sombre.
 class LanguageSwitcher extends ConsumerWidget {
   final bool isCompact;
 
@@ -18,18 +19,19 @@ class LanguageSwitcher extends ConsumerWidget {
     final currentLang = ref.watch(appLanguageProvider);
     final notifier = ref.read(appLanguageProvider.notifier);
     final strings = ref.watch(appStringsProvider);
+    final themeState = ref.watch(appThemeProvider);
     final isAuto = notifier.isFollowingSystem;
     final detectedLang = AppLanguage.detectSystemLanguage();
 
     return PopupMenuButton<String>(
       tooltip: strings.langChoose,
-      color: const Color(0xFF0B1426),
+      color: AppColors.pillBg,
       surfaceTintColor: Colors.transparent,
       elevation: 16,
       offset: const Offset(0, 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0xFF1E2D4A), width: 1.2),
+        side: BorderSide(color: AppColors.pillBorder, width: 1.2),
       ),
       constraints: const BoxConstraints(minWidth: 225, maxWidth: 260),
       onSelected: (value) {
@@ -71,12 +73,14 @@ class LanguageSwitcher extends ConsumerWidget {
           vertical: isCompact ? 6 : 7,
         ),
         decoration: BoxDecoration(
-          color: const Color(0xFF0B1426),
+          color: AppColors.pillBg,
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: const Color(0xFF1E2D4A), width: 1.2),
+          border: Border.all(color: AppColors.pillBorder, width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
+              color: Colors.black.withValues(
+                alpha: themeState.isDark ? 0.35 : 0.08,
+              ),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),
@@ -141,10 +145,10 @@ class _MenuLangRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? AppColors.cyan : const Color(0xFF121F38),
+            color: selected ? AppColors.cyan : AppColors.cardSubtle,
             borderRadius: BorderRadius.circular(7),
             border: Border.all(
-              color: selected ? AppColors.cyan : const Color(0xFF1E2D4A),
+              color: selected ? AppColors.cyan : AppColors.pillBorder,
             ),
           ),
           child: Text(
@@ -153,7 +157,7 @@ class _MenuLangRow extends StatelessWidget {
               fontFamily: 'Manrope',
               fontSize: 10.5,
               fontWeight: FontWeight.w800,
-              color: selected ? const Color(0xFF061024) : AppColors.textMuted,
+              color: selected ? AppColors.onCyan : AppColors.textMuted,
               letterSpacing: 0.3,
             ),
           ),
@@ -177,7 +181,7 @@ class _MenuLangRow extends StatelessWidget {
               if (subtitle != null && subtitle!.isNotEmpty)
                 Text(
                   subtitle!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     fontSize: 11,
                     color: AppColors.textMuted,
@@ -187,7 +191,7 @@ class _MenuLangRow extends StatelessWidget {
           ),
         ),
         if (selected)
-          const Icon(
+          Icon(
             Icons.check_rounded,
             size: 16,
             color: AppColors.cyan,

@@ -58,9 +58,9 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: AppColors.cardBorder),
+          side: BorderSide(color: AppColors.cardBorder),
         ),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: AppColors.error, size: 26),
             SizedBox(width: 12),
@@ -78,12 +78,12 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         ),
         content: Text(
           'Êtes-vous certain de vouloir supprimer définitivement la version ${release.versionName} (${release.title}) ?\n\nCette action est irréversible et supprimera également toutes ses fonctionnalités associées.',
-          style: const TextStyle(color: AppColors.textMuted, height: 1.5),
+          style: TextStyle(color: AppColors.textMuted, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(
+            child: Text(
               'Annuler',
               style: TextStyle(color: AppColors.textMuted),
             ),
@@ -208,20 +208,20 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: AppColors.cardBorder),
+          side: BorderSide(color: AppColors.cardBorder),
         ),
-        title: const Text(
+        title: Text(
           'Supprimer cet avis ?',
           style: TextStyle(fontFamily: 'Fraunces', color: AppColors.text),
         ),
         content: Text(
           'L\'avis de ${review.displayName} sera supprimé définitivement.',
-          style: const TextStyle(color: AppColors.textMuted),
+          style: TextStyle(color: AppColors.textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(
+            child: Text(
               'Annuler',
               style: TextStyle(color: AppColors.textMuted),
             ),
@@ -245,7 +245,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         ref.invalidate(publicReviewsProvider);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text('Avis supprimé.'),
               backgroundColor: AppColors.success,
               behavior: SnackBarBehavior.floating,
@@ -295,7 +295,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF091124),
+                      color: AppColors.backgroundDeep,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(color: AppColors.cardBorder),
                     ),
@@ -305,7 +305,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         Container(
                           width: 7,
                           height: 7,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: AppColors.success,
                             shape: BoxShape.circle,
                           ),
@@ -313,7 +313,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         const SizedBox(width: 7),
                         Text(
                           adminEmail,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 12,
                             color: AppColors.textMuted,
@@ -443,7 +443,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         const SizedBox(height: 6),
         Text(
           subtitle,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Manrope',
             fontSize: 13.5,
             color: AppColors.textMuted,
@@ -539,7 +539,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                       setState(() => _searchQuery = val.trim()),
                   decoration: InputDecoration(
                     hintText: 'Rechercher une version, un titre...',
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.search_rounded,
                       color: AppColors.textMuted,
                       size: 19,
@@ -597,7 +597,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
 
         // Liste des versions
         releasesAsync.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: Padding(
               padding: EdgeInsets.all(64),
               child: CircularProgressIndicator(color: AppColors.cyan),
@@ -608,13 +608,13 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
             leftAccentColor: AppColors.error,
             child: Row(
               children: [
-                const Icon(Icons.error_outline_rounded,
+                Icon(Icons.error_outline_rounded,
                     color: AppColors.error, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Erreur de chargement des versions : $e',
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(color: AppColors.error),
                   ),
                 ),
               ],
@@ -654,14 +654,14 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                           color: AppColors.cyan.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.search_off_rounded,
                           color: AppColors.cyan,
                           size: 32,
                         ),
                       ),
                       const SizedBox(height: 16),
-                      const Text(
+                      Text(
                         'Aucune version trouvée avec ces critères.',
                         style: TextStyle(
                           fontFamily: 'Manrope',
@@ -671,7 +671,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      const Text(
+                      Text(
                         'Modifiez votre recherche ou créez une nouvelle version.',
                         style: TextStyle(
                           color: AppColors.textMuted,
@@ -832,7 +832,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   showDot: true,
                 ),
                 if (release.forceUpdate)
-                  const AdminStatusPill(
+                  AdminStatusPill(
                     label: 'Obligatoire',
                     color: AppColors.error,
                     icon: Icons.priority_high_rounded,
@@ -848,7 +848,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.calendar_today_outlined,
                       size: 12.5,
                       color: AppColors.textMuted,
@@ -856,7 +856,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                     const SizedBox(width: 5),
                     Text(
                       dateStr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         color: AppColors.textMuted,
                         fontSize: 12,
@@ -872,7 +872,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
             // Titre & aperçu des notes
             Text(
               release.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 17.5,
                 fontWeight: FontWeight.w700,
@@ -885,7 +885,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               release.notes,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 color: AppColors.textMuted,
                 fontSize: 13.5,
@@ -893,7 +893,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               ),
             ),
             const SizedBox(height: 16),
-            const Divider(color: AppColors.cardBorder, height: 1),
+            Divider(color: AppColors.cardBorder, height: 1),
             const SizedBox(height: 14),
 
             // Barre inférieure : plateformes + actions
@@ -914,14 +914,14 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF091124),
+                        color: AppColors.backgroundDeep,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.cardBorder),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.auto_awesome_outlined,
                             size: 13,
                             color: AppColors.cyan,
@@ -929,7 +929,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                           const SizedBox(width: 5),
                           Text(
                             '${release.features.length} nouveauté${release.features.length > 1 ? 's' : ''}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Manrope',
                               color: AppColors.textMuted,
                               fontSize: 11.5,
@@ -1066,7 +1066,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
     bool isMobile,
   ) {
     return reviewsAsync.when(
-      loading: () => const Center(
+      loading: () => Center(
         child: Padding(
           padding: EdgeInsets.all(64),
           child: CircularProgressIndicator(color: AppColors.cyan),
@@ -1077,13 +1077,13 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
         leftAccentColor: AppColors.error,
         child: Row(
           children: [
-            const Icon(Icons.error_outline_rounded,
+            Icon(Icons.error_outline_rounded,
                 color: AppColors.error, size: 22),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 'Erreur de chargement des avis : $e',
-                style: const TextStyle(color: AppColors.error),
+                style: TextStyle(color: AppColors.error),
               ),
             ),
           ],
@@ -1169,7 +1169,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                           setState(() => _reviewSearchQuery = val.trim()),
                       decoration: InputDecoration(
                         hintText: 'Rechercher un auteur, un avis...',
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           Icons.search_rounded,
                           color: AppColors.textMuted,
                           size: 19,
@@ -1213,7 +1213,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   horizontal: 32,
                   vertical: 48,
                 ),
-                child: const Center(
+                child: Center(
                   child: Column(
                     children: [
                       Icon(
@@ -1282,7 +1282,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                   child: Center(
                     child: Text(
                       initial,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         color: AppColors.text,
                         fontSize: 15,
@@ -1300,7 +1300,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         review.displayName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Manrope',
                           color: AppColors.text,
                           fontSize: 14.5,
@@ -1312,7 +1312,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                         '${review.appPlatform.toUpperCase()} · $dateStr',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Manrope',
                           color: AppColors.textMuted,
                           fontSize: 11.5,
@@ -1361,7 +1361,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
             const SizedBox(height: 10),
             Text(
               review.comment,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 color: AppColors.text,
                 fontSize: 14,
@@ -1369,7 +1369,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
               ),
             ),
             const SizedBox(height: 14),
-            const Divider(color: AppColors.cardBorder, height: 1),
+            Divider(color: AppColors.cardBorder, height: 1),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -1579,7 +1579,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
               children: [
                 Container(
                   height: 3,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: AppColors.brandGradient,
                   ),
                 ),
@@ -1600,7 +1600,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
                                 color: AppColors.indigo.withValues(alpha: 0.3),
                               ),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.cloud_sync_rounded,
                               color: AppColors.indigo,
                               size: 22,
@@ -1611,7 +1611,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Mettre à jour un fichier',
                                   style: TextStyle(
                                     fontFamily: 'Fraunces',
@@ -1622,7 +1622,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
                                 ),
                                 Text(
                                   'Version ${widget.release.versionName}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontFamily: 'Manrope',
                                     fontSize: 12.5,
                                     color: AppColors.textMuted,
@@ -1633,7 +1633,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
                           ),
                           IconButton(
                             onPressed: () => Navigator.pop(context),
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.close_rounded,
                               color: AppColors.textMuted,
                               size: 20,
@@ -1644,7 +1644,7 @@ class _PlatformUpdateDialogState extends ConsumerState<_PlatformUpdateDialog> {
                         ],
                       ),
                       const SizedBox(height: 18),
-                      const Text(
+                      Text(
                         'Sélectionnez la plateforme à mettre à jour :',
                         style: TextStyle(
                           fontFamily: 'Manrope',
@@ -1791,7 +1791,7 @@ class _PlatformSelectCardState extends State<_PlatformSelectCard> {
                     ),
                     Text(
                       widget.info.sublabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 11.5,
                         color: AppColors.textMuted,

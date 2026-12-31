@@ -113,7 +113,7 @@ class PhoneMockup extends StatelessWidget {
                             memCacheHeight: (calculatedHeight * 2.2).toInt(),
                             placeholder: (context, url) => Container(
                               color: AppColors.card,
-                              child: const Center(
+                              child: Center(
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
                                   color: AppColors.cyan,
@@ -122,7 +122,7 @@ class PhoneMockup extends StatelessWidget {
                             ),
                             errorWidget: (context, url, error) => Container(
                               color: AppColors.card,
-                              child: const Icon(
+                              child: Icon(
                                 Icons.broken_image_rounded,
                                 color: AppColors.textMuted,
                               ),
@@ -212,7 +212,7 @@ class PhoneMockup extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               caption!,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 13,
               ),

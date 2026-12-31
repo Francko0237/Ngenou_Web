@@ -320,7 +320,7 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog>
                                     ),
                                     child: Text(
                                       '${_currentIndex + 1} / ${widget.items.length}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.cyan,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
@@ -425,7 +425,7 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog>
                                                     filterQuality:
                                                         FilterQuality.high,
                                                     placeholder: (_, __) =>
-                                                        const SizedBox(
+                                                        SizedBox(
                                                       width: 240,
                                                       height: 240,
                                                       child: Center(
@@ -436,7 +436,7 @@ class _MockupLightboxDialogState extends State<_MockupLightboxDialog>
                                                       ),
                                                     ),
                                                     errorWidget: (_, __, ___) =>
-                                                        const SizedBox(
+                                                        SizedBox(
                                                       width: 240,
                                                       height: 240,
                                                       child: Center(

@@ -242,5 +242,9 @@
   "legal_a5_b4_t": "Propriété intellectuelle : ",
   "legal_a5_b4_b": "La marque, le logo, le code et l'architecture de Ngenou appartiennent exclusivement à Yamga Mokube Franck Daniel (tous droits réservés). Les contenus créés par l'utilisateur lui appartiennent ; en publiant dans un espace public ou un groupe, il autorise Ngenou à les afficher aux membres concernés.",
   "legal_a5_b5_t": "Loi applicable & juridiction : ",
-  "legal_a5_b5_b": "Les présentes CGU sont régies par les lois en vigueur en République du Cameroun, sous réserve des règles internationales impératives de protection des consommateurs et des données personnelles."
+  "legal_a5_b5_b": "Les présentes CGU sont régies par les lois en vigueur en République du Cameroun, sous réserve des règles internationales impératives de protection des consommateurs et des données personnelles.",
+  "theme_choose": "Changer le thème",
+  "theme_auto": "Automatique (Système)",
+  "theme_dark": "Sombre",
+  "theme_light": "Clair"
 }

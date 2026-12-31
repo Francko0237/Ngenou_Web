@@ -242,5 +242,9 @@
   "legal_a5_b4_t": "Geistiges Eigentum: ",
   "legal_a5_b4_b": "Die Marke Ngenou, das Logo, der Quellcode und die Architektur gehören ausschließlich Yamga Mokube Franck Daniel (alle Rechte vorbehalten). Von dir erstellte Inhalte bleiben dein Eigentum; durch das Veröffentlichen in einem öffentlichen Feed oder einer Gruppe erlaubst du Ngenou, sie den jeweiligen Mitgliedern anzuzeigen.",
   "legal_a5_b5_t": "Anwendbares Recht & Gerichtsstand: ",
-  "legal_a5_b5_b": "Diese Nutzungsbedingungen unterliegen den Gesetzen der Republik Kamerun, unbeschadet zwingender internationaler Verbraucherschutz- und Datenschutzvorschriften."
+  "legal_a5_b5_b": "Diese Nutzungsbedingungen unterliegen den Gesetzen der Republik Kamerun, unbeschadet zwingender internationaler Verbraucherschutz- und Datenschutzvorschriften.",
+  "theme_choose": "Design wechseln",
+  "theme_auto": "Automatisch (System)",
+  "theme_dark": "Dunkel",
+  "theme_light": "Hell"
 }

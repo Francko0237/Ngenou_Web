@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_mode.dart';
 import '../../../core/widgets/responsive_layout.dart';
 import '../../../core/widgets/site_footer.dart';
 import '../../../core/widgets/site_navbar.dart';
@@ -48,6 +49,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
     final isDesktop = Responsive.isDesktop(context);
     final isMobile = Responsive.isMobile(context);
     final strings = ref.watch(appStringsProvider);
+    ref.watch(appThemeProvider);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -61,8 +63,8 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                 vertical: isMobile ? 40 : 64,
                 horizontal: Responsive.horizontalPadding(context),
               ),
-              decoration: const BoxDecoration(
-                color: Color(0xFF070E20),
+              decoration: BoxDecoration(
+                color: AppColors.backgroundDeep,
                 border: Border(
                   bottom: BorderSide(color: AppColors.cardBorder, width: 1),
                 ),
@@ -85,7 +87,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                     Text(
                       strings.legalPageSubtitle,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 15,
                       ),
@@ -145,7 +147,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
         children: [
           Text(
             strings.legalSideSummary.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textMuted,
               fontWeight: FontWeight.w700,
               fontSize: 12,
@@ -238,24 +240,24 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 strings.t('legal_a1_p1'),
-                style: const TextStyle(color: AppColors.text, height: 1.6),
+                style: TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 12),
               Text(
                 strings.t('legal_a1_p2'),
-                style: const TextStyle(color: AppColors.textMuted, height: 1.6),
+                style: TextStyle(color: AppColors.textMuted, height: 1.6),
               ),
               const SizedBox(height: 12),
               Wrap(
                 children: [
                   Text(
                     strings.t('legal_a1_p3'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
                   InkWell(
                     onTap: _openEmail,
-                    child: const Text(
+                    child: Text(
                       'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
@@ -263,7 +265,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                       ),
                     ),
                   ),
-                  const Text('.', style: TextStyle(color: AppColors.textMuted)),
+                  Text('.', style: TextStyle(color: AppColors.textMuted)),
                 ],
               ),
             ],
@@ -282,7 +284,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 strings.t('legal_a2_intro'),
-                style: const TextStyle(color: AppColors.text, height: 1.6),
+                style: TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
@@ -329,7 +331,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 strings.t('legal_a3_intro'),
-                style: const TextStyle(color: AppColors.text, height: 1.6),
+                style: TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
@@ -360,7 +362,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 strings.t('legal_a4_intro'),
-                style: const TextStyle(color: AppColors.text, height: 1.6),
+                style: TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
@@ -375,12 +377,12 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                 children: [
                   Text(
                     strings.t('legal_a4_email_prefix'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
                   InkWell(
                     onTap: _openEmail,
-                    child: const Text(
+                    child: Text(
                       'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
@@ -390,7 +392,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
                   ),
                   Text(
                     strings.t('legal_a4_email_suffix'),
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: AppColors.textMuted, height: 1.6),
                   ),
                 ],
@@ -411,7 +413,7 @@ class _ConfidentialitePageState extends ConsumerState<ConfidentialitePage> {
             children: [
               Text(
                 strings.t('legal_a5_intro'),
-                style: const TextStyle(color: AppColors.text, height: 1.6),
+                style: TextStyle(color: AppColors.text, height: 1.6),
               ),
               const SizedBox(height: 14),
               _BulletPoint(
@@ -588,7 +590,7 @@ class _LegalArticle extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          const Divider(color: AppColors.cardBorder),
+          Divider(color: AppColors.cardBorder),
           const SizedBox(height: 20),
           child,
         ],
@@ -614,7 +616,7 @@ class _BulletPoint extends StatelessWidget {
             margin: const EdgeInsets.only(top: 8),
             width: 5,
             height: 5,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.cyan,
               shape: BoxShape.circle,
             ),
@@ -627,14 +629,14 @@ class _BulletPoint extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.text,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   TextSpan(
                     text: body,
-                    style: const TextStyle(color: AppColors.textMuted),
+                    style: TextStyle(color: AppColors.textMuted),
                   ),
                 ],
               ),

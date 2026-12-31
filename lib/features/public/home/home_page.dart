@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_mode.dart';
 import '../../../core/widgets/desktop_mockup.dart';
 import '../../../core/widgets/download_button.dart';
 import '../../../core/widgets/gradient_text.dart';
@@ -111,6 +112,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final strings = ref.watch(appStringsProvider);
+    ref.watch(appThemeProvider);
     if (_precachedLangCode != null &&
         _precachedLangCode != strings.language.code) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -380,7 +382,7 @@ class _HeroSectionState extends State<_HeroSection>
           Container(
             width: 7,
             height: 7,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.cyan,
               shape: BoxShape.circle,
             ),
@@ -388,7 +390,7 @@ class _HeroSectionState extends State<_HeroSection>
           const SizedBox(width: 8),
           Text(
             widget.strings.heroBadge,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Manrope',
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
@@ -643,7 +645,7 @@ class _ExploreButtonState extends State<_ExploreButton> {
             children: [
               Text(
                 widget.label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -653,7 +655,7 @@ class _ExploreButtonState extends State<_ExploreButton> {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 margin: EdgeInsets.only(left: _hovering ? 10 : 8),
-                child: const Icon(
+                child: Icon(
                   Icons.arrow_forward_rounded,
                   color: AppColors.text,
                   size: 16,
@@ -690,7 +692,7 @@ class _HeroSpec extends StatelessWidget {
         const SizedBox(width: 9),
         Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textMuted,
             fontSize: 13,
             fontWeight: FontWeight.w500,
@@ -872,7 +874,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
     Widget content = Container(
       padding: const EdgeInsets.symmetric(vertical: 80),
       decoration: BoxDecoration(
-        color: const Color(0xFF060D1E),
+        color: AppColors.backgroundDeep,
         border: Border.symmetric(
           horizontal: BorderSide(
             color: AppColors.cardBorder.withValues(alpha: 0.7),
@@ -955,7 +957,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                             const SizedBox(height: 18),
                             Text(
                               activeTab.caption,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textMuted,
                                 fontSize: 13,
                               ),
@@ -1057,7 +1059,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
               const SizedBox(height: 14),
               Text(
                 tab.description,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textMuted,
                   fontSize: 14,
                   height: 1.6,
@@ -1079,7 +1081,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                       Expanded(
                         child: Text(
                           f,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.text,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
@@ -1177,7 +1179,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
             const SizedBox(height: 14),
             Text(
               tab.description,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textMuted,
                 fontSize: 14,
                 height: 1.55,
@@ -1196,7 +1198,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                     Expanded(
                       child: Text(
                         f,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.text,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -1231,7 +1233,7 @@ class _ShowcaseSectionState extends State<_ShowcaseSection> {
                   const SizedBox(height: 10),
                   Text(
                     tab.caption,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 12,
                     ),
@@ -1394,7 +1396,7 @@ class _BentoFeaturesSectionState extends State<_BentoFeaturesSection> {
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF060C1C),
+          color: AppColors.backgroundDeep,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: Colors.white.withValues(alpha: 0.08),
@@ -1654,7 +1656,7 @@ class _BentoCardState extends State<_BentoCard> {
                 const SizedBox(height: 18),
                 Text(
                   widget.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Fraunces',
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
@@ -1665,7 +1667,7 @@ class _BentoCardState extends State<_BentoCard> {
                 const SizedBox(height: 10),
                 Text(
                   widget.body,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 14,
                     height: 1.6,
@@ -1737,18 +1739,18 @@ class _SecurityBadgeVisual extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.cyan.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: const Border(
+        border: Border(
           left: BorderSide(color: AppColors.cyan, width: 3),
         ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.shield_outlined, color: AppColors.cyan, size: 16),
+          Icon(Icons.shield_outlined, color: AppColors.cyan, size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               badgeText,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.cyan,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
@@ -1802,7 +1804,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
         vertical: isMobile ? 12 : 14,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF070E20),
+        color: AppColors.backgroundDeep,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.cardBorder),
       ),
@@ -1816,7 +1818,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.phone_android_rounded,
                             color: AppColors.cyan,
                             size: 16,
@@ -1826,7 +1828,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                             child: Text(
                               widget.strings.bentoSyncPhone,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.text,
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
@@ -1842,7 +1844,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                         mainAxisAlignment: MainAxisAlignment.end,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.cloud_done_rounded,
                             color: AppColors.success,
                             size: 16,
@@ -1852,7 +1854,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                             child: Text(
                               widget.strings.bentoSyncAccount,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.text,
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
@@ -1873,7 +1875,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.phone_android_rounded,
                       color: AppColors.cyan,
                       size: 18,
@@ -1881,7 +1883,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                     const SizedBox(width: 8),
                     Text(
                       widget.strings.bentoSyncPhone,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.text,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -1895,7 +1897,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.cloud_done_rounded,
                       color: AppColors.success,
                       size: 18,
@@ -1903,7 +1905,7 @@ class _SyncNodeVisualState extends State<_SyncNodeVisual>
                     const SizedBox(width: 8),
                     Text(
                       widget.strings.bentoSyncAccount,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.text,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -2008,11 +2010,7 @@ class _DownloadCtaSection extends StatelessWidget {
                 vertical: isDesktop ? 52 : 40,
               ),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0D1C3A), Color(0xFF0A1328)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: AppColors.ctaBannerGradient,
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
                   color: AppColors.cardBorder.withValues(alpha: 0.8),
@@ -2139,7 +2137,7 @@ class _DownloadCtaSection extends StatelessWidget {
       children: [
         Text(
           strings.ctaTitle,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Fraunces',
             fontSize: 28,
             fontWeight: FontWeight.w700,
@@ -2150,7 +2148,7 @@ class _DownloadCtaSection extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           strings.ctaSubtitle,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textMuted,
             fontSize: 15,
             height: 1.65,
@@ -2258,13 +2256,13 @@ class _FaqSectionState extends State<_FaqSection> {
                 Text(
                   widget.strings.faqContactPrefix,
                   style:
-                      const TextStyle(color: AppColors.textMuted, fontSize: 15),
+                      TextStyle(color: AppColors.textMuted, fontSize: 15),
                 ),
                 MouseRegion(
                   cursor: SystemMouseCursors.click,
                   child: GestureDetector(
                     onTap: _openSupportEmail,
-                    child: const Text(
+                    child: Text(
                       'support@ngenou.top',
                       style: TextStyle(
                         color: AppColors.cyan,
@@ -2327,7 +2325,7 @@ class _FaqSectionState extends State<_FaqSection> {
                           ),
                           title: Text(
                             item.question,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -2339,7 +2337,7 @@ class _FaqSectionState extends State<_FaqSection> {
                               padding: const EdgeInsets.fromLTRB(24, 0, 24, 22),
                               child: Text(
                                 item.answer,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.textMuted,
                                   fontSize: 14,
                                   height: 1.65,

@@ -55,7 +55,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
         const SizedBox(height: 22),
 
         statsAsync.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: Padding(
               padding: EdgeInsets.all(64),
               child: CircularProgressIndicator(color: AppColors.cyan),
@@ -66,7 +66,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             leftAccentColor: AppColors.error,
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.error_outline_rounded,
                   color: AppColors.error,
                   size: 22,
@@ -75,7 +75,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                 Expanded(
                   child: Text(
                     'Impossible de charger les statistiques : $e',
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(color: AppColors.error),
                   ),
                 ),
               ],
@@ -204,14 +204,14 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                         color: AppColors.cyan.withValues(alpha: 0.25),
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.bar_chart_rounded,
                       color: AppColors.cyan,
                       size: 18,
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -235,7 +235,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                   ),
                 ],
               ),
-              const Row(
+              Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _LegendDot(color: AppColors.cyan, label: 'Vues'),
@@ -255,7 +255,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.cardBorder),
               ),
-              child: const Column(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
@@ -376,7 +376,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
@@ -396,7 +396,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             const SizedBox(width: 6),
             Text(
               '(total ${_fmtInt(totalCount)})',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 11.5,
                 color: AppColors.textMuted,
@@ -432,7 +432,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
           const SizedBox(height: 18),
 
           // Pages populaires
-          const Text(
+          Text(
             'PAGES LES PLUS CONSULTÉES',
             style: TextStyle(
               fontFamily: 'Manrope',
@@ -444,7 +444,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
           ),
           const SizedBox(height: 10),
           if (stats.topPages.isEmpty)
-            const Text(
+            Text(
               'En attente des premières visites.',
               style: TextStyle(
                 fontFamily: 'Manrope',
@@ -467,7 +467,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                             _prettyPath(p.name),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -477,7 +477,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                         ),
                         Text(
                           _fmtInt(p.count),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Manrope',
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -498,7 +498,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             }),
 
           const SizedBox(height: 14),
-          const Divider(color: AppColors.cardBorder, height: 1),
+          Divider(color: AppColors.cardBorder, height: 1),
           const SizedBox(height: 14),
 
           // Langues FR / EN
@@ -574,7 +574,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             subtitle: 'Origine géographique et sites référents',
           ),
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'PRINCIPAUX PAYS',
             style: TextStyle(
               fontFamily: 'Manrope',
@@ -586,7 +586,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
           ),
           const SizedBox(height: 10),
           if (stats.topCountries.isEmpty)
-            const Text(
+            Text(
               'Aucune donnée géographique pour le moment.',
               style: TextStyle(
                 fontFamily: 'Manrope',
@@ -609,9 +609,9 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                   .toList(),
             ),
           const SizedBox(height: 18),
-          const Divider(color: AppColors.cardBorder, height: 1),
+          Divider(color: AppColors.cardBorder, height: 1),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'SOURCES DE TRAFIC EXTERNES',
             style: TextStyle(
               fontFamily: 'Manrope',
@@ -623,7 +623,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
           ),
           const SizedBox(height: 10),
           if (stats.topReferrers.isEmpty)
-            const Text(
+            Text(
               'Trafic direct uniquement (aucun référent externe sur la période).',
               style: TextStyle(
                 fontFamily: 'Manrope',
@@ -642,7 +642,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.link_rounded,
                             size: 14,
                             color: AppColors.textMuted,
@@ -653,7 +653,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                               r.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Manrope',
                                 fontSize: 13,
                                 color: AppColors.text,
@@ -666,7 +666,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
                     ),
                     Text(
                       _fmtInt(r.count),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -777,7 +777,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -791,7 +791,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
           ],
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Manrope',
               fontSize: 14.5,
               fontWeight: FontWeight.w800,
@@ -824,7 +824,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Manrope',
               fontSize: 11,
               color: AppColors.textMuted,
@@ -836,7 +836,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             children: [
               Text(
                 _fmtInt(count),
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
@@ -884,7 +884,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 15.5,
                   fontWeight: FontWeight.w700,
@@ -893,7 +893,7 @@ class _AdminStatsPanelState extends ConsumerState<AdminStatsPanel> {
               ),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 11.5,
                   color: AppColors.textMuted,
@@ -991,7 +991,7 @@ class _LegendDot extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Manrope',
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -1031,7 +1031,7 @@ class _DualBarChartPainter extends CustomPainter {
       ..color = AppColors.cardBorder.withValues(alpha: 0.55)
       ..strokeWidth = 1;
 
-    final labelStyle = const TextStyle(
+    final labelStyle = TextStyle(
       fontFamily: 'Manrope',
       color: AppColors.textMuted,
       fontSize: 10,

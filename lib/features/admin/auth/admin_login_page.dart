@@ -293,7 +293,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                           // Liseré supérieur dégradé Ngenou (cyan -> or)
                           Container(
                             height: 3.5,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               gradient: AppColors.brandGradient,
                             ),
                           ),
@@ -332,8 +332,8 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                       ),
                                       child: Container(
                                         padding: const EdgeInsets.all(14),
-                                        decoration: const BoxDecoration(
-                                          color: Color(0xFF0B1426),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.cardSubtle,
                                           shape: BoxShape.circle,
                                         ),
                                         child: Image.asset(
@@ -341,7 +341,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                           width: 44,
                                           height: 44,
                                           errorBuilder: (_, __, ___) =>
-                                              const Icon(
+                                              Icon(
                                             Icons.lock_rounded,
                                             color: AppColors.cyan,
                                             size: 32,
@@ -367,7 +367,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                               .withValues(alpha: 0.35),
                                         ),
                                       ),
-                                      child: const Row(
+                                      child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Icon(
@@ -391,7 +391,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 14),
-                                  const Center(
+                                  Center(
                                     child: Text(
                                       'Espace Administration',
                                       textAlign: TextAlign.center,
@@ -405,7 +405,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 8),
-                                  const Center(
+                                  Center(
                                     child: Text(
                                       'Gérez les versions, la traduction IA et les avis utilisateurs de Ngenou.',
                                       textAlign: TextAlign.center,
@@ -436,7 +436,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const Icon(
+                                          Icon(
                                             Icons.error_outline_rounded,
                                             color: AppColors.error,
                                             size: 19,
@@ -445,7 +445,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                           Expanded(
                                             child: Text(
                                               _errorMessage!,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontFamily: 'Manrope',
                                                 color: AppColors.error,
                                                 fontSize: 13,
@@ -531,7 +531,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                   const SizedBox(height: 22),
 
                                   // Séparateur "OU"
-                                  const Row(
+                                  Row(
                                     children: [
                                       Expanded(
                                         child: Divider(
@@ -564,7 +564,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                   const SizedBox(height: 20),
 
                                   // Champ Email
-                                  const Text(
+                                  Text(
                                     'Adresse email administrateur',
                                     style: TextStyle(
                                       fontFamily: 'Manrope',
@@ -578,7 +578,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                     controller: _emailController,
                                     keyboardType: TextInputType.emailAddress,
                                     enabled: !isBusy && !isLocked,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintText: 'admin@ngenou.com',
                                       prefixIcon: Icon(
                                         Icons.email_outlined,
@@ -600,7 +600,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                   const SizedBox(height: 18),
 
                                   // Champ Mot de passe
-                                  const Text(
+                                  Text(
                                     'Mot de passe',
                                     style: TextStyle(
                                       fontFamily: 'Manrope',
@@ -616,7 +616,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                                     enabled: !isBusy && !isLocked,
                                     decoration: InputDecoration(
                                       hintText: '••••••••••••',
-                                      prefixIcon: const Icon(
+                                      prefixIcon: Icon(
                                         Icons.lock_outline_rounded,
                                         color: AppColors.textMuted,
                                         size: 19,
@@ -677,12 +677,12 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                   // Lien retour discret sous la carte
                   TextButton.icon(
                     onPressed: () => context.go('/'),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back_rounded,
                       size: 16,
                       color: AppColors.textMuted,
                     ),
-                    label: const Text(
+                    label: Text(
                       'Retour au site public ngenou.top',
                       style: TextStyle(
                         fontFamily: 'Manrope',
