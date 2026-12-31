@@ -440,6 +440,32 @@
       <div class="loader-bar"></div>
     </div>
   </div>
+  <script>
+    (function () {
+      function detectLang() {
+        try {
+          var saved = (localStorage.getItem('flutter.ngenou_web_language_pref') || '').toLowerCase();
+          if (saved.indexOf('fr') !== -1) return 'fr';
+          if (saved.indexOf('en') !== -1) return 'en';
+        } catch (_) {}
+        var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var code = (langs[i] || '').toLowerCase();
+          if (code.indexOf('fr') === 0) return 'fr';
+          if (code.indexOf('en') === 0) return 'en';
+        }
+        return 'en';
+      }
+      var lang = detectLang();
+      document.documentElement.lang = lang;
+      if (lang === 'en') {
+        var el = document.getElementById('loading-indicator');
+        if (el) el.setAttribute('aria-label', 'Loading Ngenou…');
+        var tag = document.querySelector('#loading-indicator .loader-tagline');
+        if (tag) tag.textContent = 'Learn · Progress · Master';
+      }
+    })();
+  </script>
 
   <script>
     // Nettoie les anciens Service Workers Flutter bloqués (cause des chargements > 1 min sur Chrome/Opera GX)
@@ -528,12 +554,17 @@
 
       function getLang() {
         try {
-          var saved = (localStorage.getItem('flutter.ngenou_web_language') || '').toLowerCase();
-          if (saved.indexOf('en') !== -1) return 'en';
+          var saved = (localStorage.getItem('flutter.ngenou_web_language_pref') || '').toLowerCase();
           if (saved.indexOf('fr') !== -1) return 'fr';
+          if (saved.indexOf('en') !== -1) return 'en';
         } catch (_) {}
-        var nav = (navigator.language || 'fr').toLowerCase();
-        return nav.indexOf('en') === 0 ? 'en' : 'fr';
+        var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < langs.length; i++) {
+          var code = (langs[i] || '').toLowerCase();
+          if (code.indexOf('fr') === 0) return 'fr';
+          if (code.indexOf('en') === 0) return 'en';
+        }
+        return 'en';
       }
 
       function sendView() {
