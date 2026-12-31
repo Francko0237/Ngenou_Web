@@ -228,6 +228,22 @@
   <!-- ═══════════════════════════════════════════════════════════
        Styles du loading screen
   ═══════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var mode = 'dark';
+      try {
+        var saved = (localStorage.getItem('flutter.ngenou_web_theme_pref') || '').replace(/["'\s]/g, '').toLowerCase();
+        if (saved === 'light' || saved === 'dark') {
+          mode = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          mode = 'light';
+        }
+      } catch (_) {}
+      if (mode === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; }
 
@@ -237,6 +253,26 @@
       padding: 0;
       color: #F3EEE2;
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html.theme-light body {
+      background-color: #F6F8FC;
+      color: #0F172A;
+    }
+
+    html.theme-light #loading-indicator {
+      background: radial-gradient(ellipse 80% 60% at 50% 45%,
+        rgba(2, 132, 199, 0.08) 0%,
+        rgba(246, 248, 252, 0) 70%),
+        #F6F8FC;
+    }
+
+    html.theme-light .loader-name { color: #0F172A; }
+    html.theme-light .loader-tagline { color: #475569; }
+    html.theme-light .loader-bar-wrap { background: rgba(15, 23, 42, 0.08); }
+    html.theme-light .loader-logo-ring {
+      border-top-color: #0284C7;
+      border-right-color: rgba(217, 119, 6, 0.45);
     }
 
     /* ── Conteneur principal ───────────────────────────────── */
@@ -491,7 +527,7 @@
   <script>
     // Force les navigateurs ayant un ancien cache immutable de MaterialIcons à charger la police à jour.
     (function () {
-      var v = '4549427537e8';
+      var v = '78b68b2fa1c6';
       if (!v || v.indexOf('__') === 0) return;
       function bust(url) {
         if (typeof url !== 'string') return url;
