@@ -74,7 +74,7 @@ class AppStrings {
   String get heroSpecSecurity =>
       isFr ? 'Données sauvegardées en sécurité' : 'Securely backed up data';
   String get heroSpecBilingual =>
-      isFr ? 'Français & Anglais' : 'French & English';
+      isFr ? '8 langues (FR, EN, ES, DE, AR, HI, PT, ZH)' : '8 languages (FR, EN, ES, DE, AR, HI, PT, ZH)';
 
   // ---------------------------------------------------------------------------
   // Showcase Section
@@ -293,8 +293,8 @@ class AppStrings {
       ? 'Une interface claire, des premiers pas guidés'
       : 'A clean interface, guided first steps';
   String get bento4Body => isFr
-      ? 'Interface bilingue (Français & Anglais) synchronisée avec votre compte, mode sombre, badges de progression et bulles d\'aide relançables à tout moment.'
-      : 'Bilingual interface (French & English) synced to your account, dark mode, progress badges, and guided tips you can replay anytime.';
+      ? 'Interface multilingue (8 langues : FR, EN, ES, DE, AR avec RTL, HI, PT, ZH) synchronisée avec votre compte, mode sombre, badges de progression et bulles d\'aide relançables à tout moment.'
+      : 'Multilingual interface (8 languages: FR, EN, ES, DE, AR with RTL, HI, PT, ZH) synced to your account, dark mode, progress badges, and guided tips you can replay anytime.';
 
   // ---------------------------------------------------------------------------
   // Download CTA Section
@@ -360,8 +360,8 @@ class AppStrings {
       ? 'Dans quelles langues l\'application et le site sont-ils disponibles ?'
       : 'Which languages are the app and website available in?';
   String get faq7Answer => isFr
-      ? 'Ngenou (application et site officiel) est 100 % bilingue français et anglais : interface, cours intégrés, génération IA, emplois du temps et page Nouveautés. La langue est synchronisée avec votre compte et modifiable à tout moment.'
-      : 'Ngenou (both app and official website) is 100% bilingual in French and English: interface, built-in courses, AI generation, timetables, and the Releases page. Your language stays synced with your account and can be changed anytime.';
+      ? 'L\'application Ngenou est disponible en 8 langues (français, anglais, espagnol, allemand, arabe avec support RTL, hindi, portugais et chinois simplifié) : interface, génération IA, emplois du temps et défis. Le site officiel est disponible en français et en anglais. La langue est synchronisée avec votre compte et modifiable à tout moment.'
+      : 'The Ngenou app is available in 8 languages (French, English, Spanish, German, Arabic with RTL support, Hindi, Portuguese, and Simplified Chinese): interface, AI generation, timetables, and challenges. The official website is available in French and English. Your language stays synced with your account and can be changed anytime.';
 
   String get faq8Question => isFr
       ? 'Comment supprimer définitivement mon compte et mes données ?'

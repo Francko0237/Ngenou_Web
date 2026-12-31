@@ -21,7 +21,7 @@
 
 ## Présentation
 
-Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'administration sécurisée** de l'écosystème [Ngenou](https://github.com/Francko0237/Ngenou) (application d'étude tout-en-un pour Android, Windows et Linux).
+Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'administration sécurisée** de l'écosystème [Ngenou](https://github.com/Francko0237/Ngenou) (application d'étude tout-en-un en **8 langues** : FR, EN, ES, DE, AR, HI, PT, ZH, pour Android, Windows et Linux).
 
 - **Gratuit actuellement** (Ngenou IA Flash illimité + quota quotidien Pro) ; des options premium optionnelles pourront être envisagées ultérieurement en toute transparence.
 - **Public & Mineurs** : autonomie dès 13 ans, supervision parentale/enseignante pour le primaire (espace Parent dédié prévu après la v2.0.0).
@@ -34,7 +34,7 @@ Ce dépôt héberge le **site officiel bilingue (FR/EN)** et la **console d'admi
 |---|---|---|
 | `/` | Public | Vitrine bilingue FR/EN, aperçus mobile/desktop, téléchargement direct (Android/Windows/Linux), avis et FAQ (8 questions) |
 | `/nouveautes` | Public | Historique **bilingue FR/EN** des versions publiées (avec les mêmes captures d'écran dans les deux langues) |
-| `/confidentialite` | Public | Politique de confidentialité & CGU **v2.0.0** (Cameroun, RGPD, Supabase + Cloudflare R2, mineurs, analytics sans cookie) |
+| `/confidentialite` | Public | Politique de confidentialité & CGU **v2.0.0** (RGPD, Supabase + Cloudflare R2, mineurs, analytics sans cookie) |
 | `/api/download` | API | Proxy de téléchargement direct : **Cloudflare R2** (`dl.ngenou.top`) prioritaire avec bascule automatique vers **GitHub Releases** + journalisation des téléchargements |
 | `/api/track` | API | Mesure d'audience légère et sans cookie tiers des pages publiques (stockée dans Supabase `site_analytics_events`) |
 | `/admin/login` | 🔒 Admin | Connexion sécurisée (Google OAuth / e-mail + anti-bruteforce + contrôle `profiles.role = 'admin'`) |
@@ -125,7 +125,7 @@ Un bug d'affichage, un lien de téléchargement cassé ou une suggestion d'amél
 ## Licence
 
 Ce dépôt et le site **Ngenou Web** sont sous **licence propriétaire**.  
-**© 2024–2026 Ngenou — Yamga Mokube Franck Daniel (République du Cameroun). Tous droits réservés.**  
+**© 2024–2026 Ngenou — Yamga Mokube Franck Daniel. Tous droits réservés.**  
 Toute reproduction, redistribution ou utilisation commerciale sans autorisation écrite préalable est interdite.
 
 <div align="center">

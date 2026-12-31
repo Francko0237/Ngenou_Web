@@ -595,7 +595,7 @@ class _SubmitReviewDialogState extends ConsumerState<_SubmitReviewDialog> {
                       ? 'Prénom ou pseudo (optionnel)'
                       : 'Name or nickname (optional)',
                   hintText: isFr
-                      ? 'Ex : Samuel · Terminale D'
+                      ? 'Ex : Alex · Sciences / Bac'
                       : 'Ex: Sarah · High school',
                   labelStyle: const TextStyle(color: AppColors.textMuted),
                   hintStyle: TextStyle(
