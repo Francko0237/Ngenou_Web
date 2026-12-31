@@ -198,7 +198,7 @@ class NouveautesPage extends ConsumerWidget {
   }
 }
 
-class _ReleaseCard extends StatelessWidget {
+class _ReleaseCard extends StatefulWidget {
   final AppRelease release;
   final bool isLatest;
   final AppStrings strings;
@@ -210,277 +210,413 @@ class _ReleaseCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    String dateStr = strings.t('changelog_recently');
-    if (release.publishedAt != null) {
-      try {
-        dateStr = DateFormat('d MMMM yyyy', strings.language.intlLocale)
-            .format(release.publishedAt!);
-      } catch (_) {
-        final d = release.publishedAt!;
-        dateStr = '${d.day}/${d.month}/${d.year}';
-      }
+  State<_ReleaseCard> createState() => _ReleaseCardState();
+}
+
+class _ReleaseCardState extends State<_ReleaseCard> {
+  bool _expanded = false;
+  bool _hovered = false;
+
+  String _formatDateTime() {
+    final publishedAt = widget.release.publishedAt;
+    if (publishedAt == null) return widget.strings.t('changelog_recently');
+    final localDate = publishedAt.toLocal();
+    try {
+      return DateFormat('d MMMM yyyy · HH:mm', widget.strings.language.intlLocale)
+          .format(localDate);
+    } catch (_) {
+      final d = localDate;
+      return '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year} · '
+          '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
     }
+  }
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 40),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: isLatest
-              ? AppColors.cyan.withValues(alpha: 0.6)
-              : AppColors.cardBorder,
-          width: isLatest ? 1.5 : 1,
-        ),
-        boxShadow: isLatest
-            ? [
-                BoxShadow(
-                  color: AppColors.cyan.withValues(alpha: 0.1),
-                  blurRadius: 30,
-                  offset: const Offset(0, 10),
-                ),
-              ]
-            : [],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // En-tête de version
-          Container(
-            padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: AppColors.cardBorder, width: 1),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: AppColors.brandGradient,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        'Version ${release.versionName}',
-                        style: TextStyle(
-                          color: AppColors.background,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    if (isLatest)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.cyan.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          strings.latestBadge,
-                          style: TextStyle(
-                            color: AppColors.cyan,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                    if (release.forceUpdate)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.error.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          strings.t('changelog_mandatory'),
-                          style: TextStyle(
-                            color: AppColors.error,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                    Text(
-                      dateStr,
-                      style: TextStyle(
-                        color: AppColors.textMuted,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  release.localizedTitle(isFr: strings.isFr),
-                  style: TextStyle(
-                    fontFamily: 'Fraunces',
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.text,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  release.localizedNotes(isFr: strings.isFr),
-                  style: TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 15,
-                    height: 1.6,
-                  ),
-                ),
-              ],
-            ),
+  @override
+  Widget build(BuildContext context) {
+    final release = widget.release;
+    final isLatest = widget.isLatest;
+    final strings = widget.strings;
+    final isMobile = Responsive.isMobile(context);
+    final dateStr = _formatDateTime();
+    final headerPadding = EdgeInsets.all(isMobile ? 20 : 28);
+    final notesText = release.localizedNotes(isFr: strings.isFr);
+
+    final borderColor = _expanded
+        ? (isLatest
+            ? AppColors.cyan.withValues(alpha: 0.72)
+            : AppColors.cyan.withValues(alpha: 0.42))
+        : (_hovered
+            ? AppColors.cyan.withValues(alpha: isLatest ? 0.78 : 0.45)
+            : (isLatest
+                ? AppColors.cyan.withValues(alpha: 0.6)
+                : AppColors.cardBorder));
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
+        margin: const EdgeInsets.only(bottom: 20),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: borderColor,
+            width: isLatest || _expanded ? 1.5 : 1,
           ),
-
-          // Fonctionnalités de cette version
-          if (release.features.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.all(28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    strings.t('changelog_features_heading'),
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.text,
-                    ),
+          boxShadow: isLatest || _expanded
+              ? [
+                  BoxShadow(
+                    color: AppColors.cyan.withValues(alpha: _expanded ? 0.12 : 0.08),
+                    blurRadius: _expanded ? 30 : 22,
+                    offset: const Offset(0, 10),
                   ),
-                  const SizedBox(height: 20),
-                  ...release.features.map((feature) {
-                    final images = feature.effectiveImageUrls;
-                    final featureTitle =
-                        feature.localizedTitle(isFr: strings.isFr);
-                    final featureBody =
-                        feature.localizedBody(isFr: strings.isFr);
-
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 20),
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppColors.backgroundDeep,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.cardBorder),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(top: 2),
-                                padding: const EdgeInsets.all(6),
-                                decoration: BoxDecoration(
-                                  color: AppColors.cyan.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Icon(
-                                  Icons.check_rounded,
-                                  color: AppColors.cyan,
-                                  size: 16,
-                                ),
+                ]
+              : [],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // En-tête cliquable : version, badges, date + heure, grand titre & chevron
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  mouseCursor: SystemMouseCursors.click,
+                  onTap: () => setState(() => _expanded = !_expanded),
+                  child: Container(
+                    padding: headerPadding,
+                    decoration: BoxDecoration(
+                      border: _expanded
+                          ? Border(
+                              bottom: BorderSide(
+                                color: AppColors.cardBorder,
+                                width: 1,
                               ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      featureTitle,
-                                      style: TextStyle(
-                                        color: AppColors.text,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      featureBody,
-                                      style: TextStyle(
-                                        color: AppColors.textMuted,
-                                        fontSize: 14,
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          if (images.isNotEmpty) ...[
-                            const SizedBox(height: 20),
-                            Center(
+                            )
+                          : null,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
                               child: Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: 16,
-                                runSpacing: 16,
-                                children: List.generate(images.length, (i) {
-                                  final imgUrl =
-                                      strings.resolveScreenshotPath(images[i]);
-                                  final isNet = imgUrl.startsWith('http');
-                                  return MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    child: GestureDetector(
-                                      onTap: () => showMockupLightbox(
-                                        context,
-                                        items: images
-                                            .map(
-                                              (u) => MockupPreviewItem(
-                                                imagePath: strings
-                                                    .resolveScreenshotPath(u),
-                                                isNetwork: u.startsWith('http'),
-                                                label: featureTitle,
-                                              ),
-                                            )
-                                            .toList(),
-                                        initialIndex: i,
-                                        title: featureTitle,
-                                        isDesktopMockup: false,
-                                      ),
-                                      child: PhoneMockup(
-                                        imagePath: imgUrl,
-                                        isNetwork: isNet,
-                                        width: images.length == 1 ? 220 : 185,
-                                        enablePreview: false,
+                                spacing: 12,
+                                runSpacing: 8,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      gradient: AppColors.brandGradient,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      'Version ${release.versionName}',
+                                      style: TextStyle(
+                                        color: AppColors.background,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
                                       ),
                                     ),
-                                  );
-                                }),
+                                  ),
+                                  if (isLatest)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.cyan
+                                            .withValues(alpha: 0.15),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        strings.latestBadge,
+                                        style: TextStyle(
+                                          color: AppColors.cyan,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                  if (release.forceUpdate)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.error
+                                            .withValues(alpha: 0.2),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        strings.t('changelog_mandatory'),
+                                        style: TextStyle(
+                                          color: AppColors.error,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.schedule_rounded,
+                                        size: 13.5,
+                                        color: AppColors.textMuted,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        dateStr,
+                                        style: TextStyle(
+                                          color: AppColors.textMuted,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Container(
+                              width: 36,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: _expanded
+                                    ? AppColors.cyan.withValues(alpha: 0.14)
+                                    : AppColors.backgroundDeep,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: _expanded
+                                      ? AppColors.cyan.withValues(alpha: 0.45)
+                                      : AppColors.cardBorder,
+                                ),
+                              ),
+                              child: AnimatedRotation(
+                                turns: _expanded ? 0.5 : 0.0,
+                                duration: const Duration(milliseconds: 220),
+                                curve: Curves.easeOutCubic,
+                                child: Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  color: _expanded
+                                      ? AppColors.cyan
+                                      : AppColors.textMuted,
+                                  size: 22,
+                                ),
                               ),
                             ),
                           ],
-                        ],
-                      ),
-                    );
-                  }),
-                ],
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          release.localizedTitle(isFr: strings.isFr),
+                          style: TextStyle(
+                            fontFamily: 'Fraunces',
+                            fontSize: isMobile ? 20 : 24,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-            ),
 
-          // Action de téléchargement spécifique à cette version
-          _ReleaseDownloadBar(release: release, strings: strings),
-        ],
+              // Détails déroulants (notes + fonctionnalités + téléchargement)
+              AnimatedCrossFade(
+                duration: const Duration(milliseconds: 240),
+                sizeCurve: Curves.easeOutCubic,
+                crossFadeState: _expanded
+                    ? CrossFadeState.showSecond
+                    : CrossFadeState.showFirst,
+                firstChild: const SizedBox.shrink(),
+                secondChild: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (notesText.trim().isNotEmpty)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          isMobile ? 20 : 28,
+                          isMobile ? 20 : 24,
+                          isMobile ? 20 : 28,
+                          release.features.isNotEmpty ? 0 : (isMobile ? 20 : 24),
+                        ),
+                        child: Text(
+                          notesText,
+                          style: TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 15,
+                            height: 1.6,
+                          ),
+                        ),
+                      ),
+
+                    if (release.features.isNotEmpty)
+                      Padding(
+                        padding: EdgeInsets.all(isMobile ? 20 : 28),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              strings.t('changelog_features_heading'),
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            ...release.features.map((feature) {
+                              final images = feature.effectiveImageUrls;
+                              final featureTitle =
+                                  feature.localizedTitle(isFr: strings.isFr);
+                              final featureBody =
+                                  feature.localizedBody(isFr: strings.isFr);
+
+                              return Container(
+                                margin: const EdgeInsets.only(bottom: 20),
+                                padding: const EdgeInsets.all(20),
+                                decoration: BoxDecoration(
+                                  color: AppColors.backgroundDeep,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(
+                                    color: AppColors.cardBorder,
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          margin: const EdgeInsets.only(top: 2),
+                                          padding: const EdgeInsets.all(6),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.cyan
+                                                .withValues(alpha: 0.15),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                          child: Icon(
+                                            Icons.check_rounded,
+                                            color: AppColors.cyan,
+                                            size: 16,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                featureTitle,
+                                                style: TextStyle(
+                                                  color: AppColors.text,
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 6),
+                                              Text(
+                                                featureBody,
+                                                style: TextStyle(
+                                                  color: AppColors.textMuted,
+                                                  fontSize: 14,
+                                                  height: 1.5,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    if (images.isNotEmpty) ...[
+                                      const SizedBox(height: 20),
+                                      Center(
+                                        child: Wrap(
+                                          alignment: WrapAlignment.center,
+                                          spacing: 16,
+                                          runSpacing: 16,
+                                          children:
+                                              List.generate(images.length, (i) {
+                                            final imgUrl =
+                                                strings.resolveScreenshotPath(
+                                              images[i],
+                                            );
+                                            final isNet =
+                                                imgUrl.startsWith('http');
+                                            return MouseRegion(
+                                              cursor: SystemMouseCursors.click,
+                                              child: GestureDetector(
+                                                onTap: () => showMockupLightbox(
+                                                  context,
+                                                  items: images
+                                                      .map(
+                                                        (u) =>
+                                                            MockupPreviewItem(
+                                                          imagePath: strings
+                                                              .resolveScreenshotPath(
+                                                            u,
+                                                          ),
+                                                          isNetwork: u
+                                                              .startsWith(
+                                                            'http',
+                                                          ),
+                                                          label: featureTitle,
+                                                        ),
+                                                      )
+                                                      .toList(),
+                                                  initialIndex: i,
+                                                  title: featureTitle,
+                                                  isDesktopMockup: false,
+                                                ),
+                                                child: PhoneMockup(
+                                                  imagePath: imgUrl,
+                                                  isNetwork: isNet,
+                                                  width: images.length == 1
+                                                      ? 220
+                                                      : 185,
+                                                  enablePreview: false,
+                                                ),
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              );
+                            }),
+                          ],
+                        ),
+                      ),
+
+                    // Action de téléchargement spécifique à cette version
+                    _ReleaseDownloadBar(release: release, strings: strings),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
