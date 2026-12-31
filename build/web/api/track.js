@@ -82,7 +82,9 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const lang = payload.lang === 'en' ? 'en' : 'fr';
+  const SUPPORTED_LANGS = new Set(['fr', 'en', 'es', 'de', 'ar', 'hi', 'pt', 'zh']);
+  const rawLang = typeof payload.lang === 'string' ? payload.lang.trim().toLowerCase().split(/[-_]/)[0] : '';
+  const lang = SUPPORTED_LANGS.has(rawLang) ? rawLang : 'en';
   const deviceType = inferDeviceType(payload.device_type, userAgent);
   const referrerHost = normalizeReferrerHost(payload.referrer || req.headers?.referer);
   const rawCountry = String(req.headers?.['x-vercel-ip-country'] || '').trim().toUpperCase();
