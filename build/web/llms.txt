@@ -1,8 +1,8 @@
 # Ngenou
 
-> Ngenou (v2.0.0) est une application d'étude tout-en-un bilingue (français & anglais) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Progresse · Maîtrise ».
+> Ngenou (v2.0.0) est une application d'étude tout-en-un multilingue (8 langues : français, anglais, espagnol, allemand, arabe RTL, hindi, portugais, chinois simplifié) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Progresse · Maîtrise ».
 
-Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun). Site officiel : https://www.ngenou.top/. Contact : `support@ngenou.top`.
+Ngenou est édité par **Yamga Mokube Franck Daniel**. Site officiel : https://www.ngenou.top/. Contact : `support@ngenou.top`.
 
 ## Modèle économique & Public
 - **Gratuit actuellement** : toutes les fonctionnalités d'étude, **Ngenou IA Flash illimité** et un quota quotidien **Pro**. Des formules premium optionnelles pourront être proposées ultérieurement en toute transparence.
@@ -14,7 +14,7 @@ Ngenou est édité par **Yamga Mokube Franck Daniel** (République du Cameroun).
 - **Messagerie privée & de groupe** : réponses en glissant, réactions, notes vocales, images compressées et PDF (5 Mo max par fichier).
 - **Planning, tâches & défis quotidiens** : emploi du temps avec alarmes locales, export PDF, séries de jours et suivi de progression.
 - **Ngenou IA (tuteur pédagogique socratique)** : guide étape par étape avec dictée vocale, synthèse audio et OCR.
-- **Bilingue FR / EN** : application et site officiel intégralement disponibles en français et en anglais.
+- **Multilingue (8 langues)** : application disponible en FR, EN, ES, DE, AR (RTL), HI, PT et ZH ; site officiel disponible en FR et EN.
 
 ## Plateformes & Téléchargement
 - Android (APK universel 32 & 64 bits, ~43,7 Mo)
