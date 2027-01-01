@@ -132,6 +132,51 @@ async function resolveGitHubDirectUrl(githubUrl) {
   return githubUrl;
 }
 
+function detectRequestedAndroidAbi(req) {
+  const qAbi = typeof req.query?.abi === 'string'
+    ? req.query.abi.trim().toLowerCase()
+    : '';
+  if (qAbi === 'universal') return null;
+  if (qAbi === 'arm64' || qAbi === 'arm64-v8a') return 'arm64';
+  if (qAbi === 'armv7' || qAbi === 'armeabi-v7a') return 'armv7';
+
+  // Client Hints (Chromium Android: Chrome, Edge, Samsung Internet, Brave, Opera)
+  const arch = String(req.headers?.['sec-ch-ua-arch'] || '').replace(/"/g, '').toLowerCase();
+  const bitness = String(req.headers?.['sec-ch-ua-bitness'] || '').replace(/"/g, '').trim();
+  const ua = String(req.headers?.['user-agent'] || '');
+  const isAndroid = /android/i.test(ua);
+  if (isAndroid && arch.includes('arm')) {
+    if (bitness === '64') return 'arm64';
+    if (bitness === '32') return 'armv7';
+  }
+
+  // Only trust explicit non-reduced Android tokens; otherwise stay null (= universal APK)
+  if (isAndroid) {
+    if (/aarch64|arm64/i.test(ua)) return 'arm64';
+    if (/armv7|armeabi/i.test(ua)) return 'armv7';
+  }
+  return null;
+}
+
+function buildAbiVariantFileName(fileName, abi) {
+  if (!abi || !/\.apk$/i.test(fileName)) return null;
+  if (/-(arm64|armv7)\.apk$/i.test(fileName)) return null;
+  return fileName.replace(/\.apk$/i, `-${abi}.apk`);
+}
+
+async function headOk(url, timeoutMs = 4000) {
+  try {
+    const check = await fetch(url, {
+      method: 'HEAD',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    return check.ok;
+  } catch (_) {
+    return false;
+  }
+}
+
 module.exports = async function handler(req, res) {
   const rawUrl = typeof req.query?.url === 'string' ? req.query.url.trim() : '';
 
@@ -143,27 +188,59 @@ module.exports = async function handler(req, res) {
   const r2Match = rawUrl.match(ALLOWED_R2_RE);
   if (r2Match) {
     const [, platform, fileName] = r2Match;
-    try {
-      const check = await fetch(rawUrl, {
-        method: 'HEAD',
-        redirect: 'manual',
-        signal: AbortSignal.timeout(4000),
-      });
-      if (check.ok) {
+    const requestedAbi = platform === 'android' ? detectRequestedAndroidAbi(req) : null;
+    const abiFileName = requestedAbi ? buildAbiVariantFileName(fileName, requestedAbi) : null;
+
+    // 1. Try ABI-specific lightweight APK on R2 first (if detected & Android)
+    if (abiFileName) {
+      const abiR2Url = `https://dl.ngenou.top/android/${abiFileName}`;
+      if (await headOk(abiR2Url)) {
         await logDownloadEvent({
           req,
           platform,
-          fileName,
-          source: 'cloudflare-r2',
+          fileName: abiFileName,
+          source: `cloudflare-r2-${requestedAbi}`,
         });
         res.setHeader('Cache-Control', 'no-store');
-        res.setHeader('X-Download-Source', 'cloudflare-r2');
-        res.writeHead(302, { Location: rawUrl });
+        res.setHeader('X-Download-Source', `cloudflare-r2-${requestedAbi}`);
+        res.writeHead(302, { Location: abiR2Url });
         res.end();
         return;
       }
-    } catch (_) {
-      // Failover below to GitHub Releases mirror.
+    }
+
+    // 2. Fallback to universal file on R2
+    if (await headOk(rawUrl)) {
+      await logDownloadEvent({
+        req,
+        platform,
+        fileName,
+        source: 'cloudflare-r2',
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Download-Source', 'cloudflare-r2');
+      res.writeHead(302, { Location: rawUrl });
+      res.end();
+      return;
+    }
+
+    // 3. Failover to GitHub Releases mirror (ABI first if detected, then universal)
+    if (abiFileName) {
+      const abiGhUrl = `${GITHUB_BASE}/android/${abiFileName}`;
+      if (await headOk(abiGhUrl)) {
+        const directAbiUrl = await resolveGitHubDirectUrl(abiGhUrl);
+        await logDownloadEvent({
+          req,
+          platform,
+          fileName: abiFileName,
+          source: `github-fallback-${requestedAbi}`,
+        });
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('X-Download-Source', `github-fallback-${requestedAbi}`);
+        res.writeHead(302, { Location: directAbiUrl });
+        res.end();
+        return;
+      }
     }
 
     const githubMirror = `${GITHUB_BASE}/${platform}/${fileName}`;
