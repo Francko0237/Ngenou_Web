@@ -1,0 +1,89 @@
+{
+  "id": "wordle_primaire",
+  "words_by_lang": {
+    "fr": [
+      {
+        "word": "LIVRE",
+        "hint": "Objet plein de pages pour lire et apprendre."
+      },
+      {
+        "word": "COURS",
+        "hint": "Leçon enseignée par un professeur."
+      },
+      {
+        "word": "CLASSE",
+        "hint": "Salle où les élèves travaillent ensemble."
+      },
+      {
+        "word": "CAHIER",
+        "hint": "Sert à écrire ses notes et exercices."
+      },
+      {
+        "word": "STYLO",
+        "hint": "Outil pour écrire avec de l’encre."
+      },
+      {
+        "word": "REGLE",
+        "hint": "Sert à tracer des lignes bien droites."
+      },
+      {
+        "word": "SAVOIR",
+        "hint": "Ce que l’on acquiert en étudiant."
+      },
+      {
+        "word": "NOTES",
+        "hint": "Résultats ou résumé écrit d’une leçon."
+      },
+      {
+        "word": "ECOLE",
+        "hint": "Lieu où l’on apprend chaque jour."
+      },
+      {
+        "word": "OMBRE",
+        "hint": "Zone sombre créée quand on bloque la lumière."
+      }
+    ],
+    "en": [
+      {
+        "word": "BOOKS",
+        "hint": "Objects full of pages to read and learn."
+      },
+      {
+        "word": "CLASS",
+        "hint": "Group or room where students study."
+      },
+      {
+        "word": "STUDY",
+        "hint": "Focus time to learn something new."
+      },
+      {
+        "word": "RULER",
+        "hint": "Tool used to draw straight lines."
+      },
+      {
+        "word": "WRITE",
+        "hint": "Put letters and ideas onto paper."
+      },
+      {
+        "word": "SOLVE",
+        "hint": "Find the answer to a problem."
+      },
+      {
+        "word": "NOTES",
+        "hint": "Short written summary of a lesson."
+      },
+      {
+        "word": "BRAIN",
+        "hint": "Organ that helps you think and remember."
+      },
+      {
+        "word": "LEARN",
+        "hint": "Gain knowledge or a new skill."
+      },
+      {
+        "word": "QUIZZ",
+        "hint": "Short test to check understanding."
+      }
+    ]
+  }
+}

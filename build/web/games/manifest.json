@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "updated_at": "2027-01-01",
+  "games": [
+    {
+      "id": "snake_primaire",
+      "engine": "snake_math",
+      "version": "1.0.0",
+      "min_level_rank": 1,
+      "subject": "Mathématiques",
+      "icon": "snake",
+      "color": "#10B981",
+      "base_points": 12,
+      "titles": {
+        "fr": "Snake Calcul Express",
+        "en": "Snake Quick Math",
+        "es": "Serpiente Cálculo",
+        "de": "Schlange Kopfrechnen",
+        "ar": "ثعبان الحساب السريع",
+        "hi": "स्नेक तेज़ गणित",
+        "pt": "Cobra Cálculo Rápido",
+        "zh": "贪吃蛇速算"
+      },
+      "descriptions": {
+        "fr": "Mange la bonne réponse des additions, soustractions et multiplications pour grandir.",
+        "en": "Eat the right answer to additions, subtractions and multiplications to grow.",
+        "es": "Come la respuesta correcta de sumas, restas y multiplicaciones.",
+        "de": "Friss die richtige Antwort für Addition, Subtraktion und Multiplikation.",
+        "ar": "التهم الإجابة الصحيحة للجمع والطرح والضرب لتنمو.",
+        "hi": "बढ़ने के लिए जोड़, घटाव और गुणा का सही उत्तर खाएं।",
+        "pt": "Coma a resposta certa das somas, subtrações e multiplicações.",
+        "zh": "吃掉加减乘的正确答案让贪吃蛇变长。"
+      },
+      "bundle_path": "snake_primaire/bundle.json",
+      "size_bytes": 132,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "snake_multiples",
+      "engine": "snake_math",
+      "version": "1.0.0",
+      "min_level_rank": 2,
+      "subject": "Mathématiques",
+      "icon": "snake",
+      "color": "#3B82F6",
+      "base_points": 15,
+      "titles": {
+        "fr": "Snake Multiples",
+        "en": "Snake Multiples",
+        "es": "Serpiente Múltiplos",
+        "de": "Schlange Vielfache",
+        "ar": "ثعبان المضاعفات",
+        "hi": "स्नेक गुणज",
+        "pt": "Cobra Múltiplos",
+        "zh": "贪吃蛇倍数"
+      },
+      "descriptions": {
+        "fr": "Repère rapidement les multiples et entraîne tes réflexes de divisibilité.",
+        "en": "Spot multiples quickly and sharpen your divisibility reflexes.",
+        "es": "Identifica múltiplos rápido y mejora tu divisibilidad.",
+        "de": "Erkenne Vielfache schnell und trainiere Teilbarkeit.",
+        "ar": "اكتشف المضاعفات بسرعة ودرّب مهارات القسمة.",
+        "hi": "तेज़ी से गुणज पहचानें और विभाज्यता का अभ्यास करें।",
+        "pt": "Identifique múltiplos rapidamente e treine divisibilidade.",
+        "zh": "快速识别倍数，训练整除直觉。"
+      },
+      "bundle_path": "snake_multiples/bundle.json",
+      "size_bytes": 90,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "snake_relatifs",
+      "engine": "snake_math",
+      "version": "1.0.0",
+      "min_level_rank": 2,
+      "subject": "Mathématiques",
+      "icon": "snake",
+      "color": "#0EA5E9",
+      "base_points": 16,
+      "titles": {
+        "fr": "Snake Nombres Relatifs",
+        "en": "Snake Signed Numbers",
+        "es": "Serpiente Enteros",
+        "de": "Schlange Ganze Zahlen",
+        "ar": "ثعبان الأعداد النسبية",
+        "hi": "स्नेक पूर्णांक",
+        "pt": "Cobra Números Inteiros",
+        "zh": "贪吃蛇正负数"
+      },
+      "descriptions": {
+        "fr": "Maîtrise les additions et soustractions avec des nombres positifs et négatifs.",
+        "en": "Master adding and subtracting positive and negative integers.",
+        "es": "Domina sumas y restas con números positivos y negativos.",
+        "de": "Meistere Plus und Minus mit positiven und negativen Zahlen.",
+        "ar": "أتقن جمع وطرح الأعداد الموجبة والسالبة.",
+        "hi": "धनात्मक और ऋणात्मक संख्याओं के जोड़-घटाव में महारत हासिल करें।",
+        "pt": "Domine somas e subtrações com positivos e negativos.",
+        "zh": "掌握正负数加减心算。"
+      },
+      "bundle_path": "snake_relatifs/bundle.json",
+      "size_bytes": 88,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "snake_powers",
+      "engine": "snake_math",
+      "version": "1.0.0",
+      "min_level_rank": 3,
+      "subject": "Mathématiques",
+      "icon": "snake",
+      "color": "#8B5CF6",
+      "base_points": 20,
+      "titles": {
+        "fr": "Snake Puissances",
+        "en": "Snake Powers",
+        "es": "Serpiente Potencias",
+        "de": "Schlange Potenzen",
+        "ar": "ثعبان القوى والأسس",
+        "hi": "स्नेक घात",
+        "pt": "Cobra Potências",
+        "zh": "贪吃蛇幂运算"
+      },
+      "descriptions": {
+        "fr": "Carrés, cubes et puissances de 2 : vitesse et précision niveau lycée.",
+        "en": "Squares, cubes, and powers of 2 at high-school speed.",
+        "es": "Cuadrados, cubos y potencias de 2 a ritmo de secundaria.",
+        "de": "Quadrate, Kuben und Zweierpotenzen für die Oberstufe.",
+        "ar": "المربعات والمكعبات وقوى العدد 2 بسرعة ودقة.",
+        "hi": "वर्ग, घन और 2 की घात का तेज़ अभ्यास।",
+        "pt": "Quadrados, cubos e potências de 2 com agilidade.",
+        "zh": "平方、立方与 2 的幂次快速挑战。"
+      },
+      "bundle_path": "snake_powers/bundle.json",
+      "size_bytes": 84,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "game_2048_classic",
+      "engine": "game_2048",
+      "version": "1.0.0",
+      "min_level_rank": 1,
+      "subject": "Logique",
+      "icon": "grid",
+      "color": "#14B8A6",
+      "base_points": 12,
+      "titles": {
+        "fr": "2048 Puissances de 2",
+        "en": "2048 Powers of 2",
+        "es": "2048 Potencias de 2",
+        "de": "2048 Zweierpotenzen",
+        "ar": "2048 قوى العدد 2",
+        "hi": "2048 दो की घात",
+        "pt": "2048 Potências de 2",
+        "zh": "2048 二的幂"
+      },
+      "descriptions": {
+        "fr": "Fusionne les nombres identiques pour atteindre 2048 et anticiper tes coups.",
+        "en": "Merge matching numbers to reach 2048 and sharpen strategic planning.",
+        "es": "Combina números iguales para llegar a 2048 y planifica tus jugadas.",
+        "de": "Kombiniere gleiche Zahlen bis 2048 und plane strategisch.",
+        "ar": "ادمج الأرقام المتشابهة للوصول إلى 2048 وطوّر التفكير الاستراتيجي.",
+        "hi": "2048 तक पहुंचने और रणनीति सीखने के लिए समान संख्याएं जोड़ें।",
+        "pt": "Combine números iguais até 2048 e planeje suas jogadas.",
+        "zh": "合并相同数字到达 2048，锻炼空间策略。"
+      },
+      "bundle_path": "game_2048_classic/bundle.json",
+      "size_bytes": 180,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "game_2048_units",
+      "engine": "game_2048",
+      "version": "1.0.0",
+      "min_level_rank": 3,
+      "subject": "Physique & Info",
+      "icon": "science",
+      "color": "#6366F1",
+      "base_points": 18,
+      "titles": {
+        "fr": "2048 Unités Numériques",
+        "en": "2048 Data Units",
+        "es": "2048 Unidades de Datos",
+        "de": "2048 Dateneinheiten",
+        "ar": "2048 وحدات البيانات",
+        "hi": "2048 डेटा इकाइयाँ",
+        "pt": "2048 Unidades de Dados",
+        "zh": "2048 存储单位"
+      },
+      "descriptions": {
+        "fr": "Fusionne les ordres de grandeur : 1 o → Ko → Mo → Go → To → Po.",
+        "en": "Merge data scales seamlessly: 1 B → KB → MB → GB → TB → PB.",
+        "es": "Combina escalas de datos: 1 B → KB → MB → GB → TB → PB.",
+        "de": "Verbinde Datengrößen: 1 B → KB → MB → GB → TB → PB.",
+        "ar": "ادمج وحدات القياس الرقمية من البايت حتى البيتابايت.",
+        "hi": "डेटा इकाइयों को मिलाएं: 1 B → KB → MB → GB → TB → PB।",
+        "pt": "Combine escalas de dados: 1 B → KB → MB → GB → TB → PB.",
+        "zh": "合并存储单位：1 B → KB → MB → GB → TB → PB。"
+      },
+      "bundle_path": "game_2048_units/bundle.json",
+      "size_bytes": 196,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "game_2048_binary",
+      "engine": "game_2048",
+      "version": "1.0.0",
+      "min_level_rank": 4,
+      "subject": "Informatique",
+      "icon": "code",
+      "color": "#F59E0B",
+      "base_points": 24,
+      "titles": {
+        "fr": "2048 Binaire",
+        "en": "2048 Binary",
+        "es": "2048 Binario",
+        "de": "2048 Binär",
+        "ar": "2048 الثنائي",
+        "hi": "2048 बाइनरी",
+        "pt": "2048 Binário",
+        "zh": "2048 二进制"
+      },
+      "descriptions": {
+        "fr": "Défi supérieur : fusionne directement les puissances en base 2 (10, 100, 1000…).",
+        "en": "University challenge: merge powers directly in base 2 (10, 100, 1000…).",
+        "es": "Reto universitario: combina potencias directamente en base 2.",
+        "de": "Uni-Challenge: kombiniere Zweierpotenzen direkt im Binärsystem.",
+        "ar": "تحدي جامعي: ادمج قوى الاثنين مباشرة بالنظام الثنائي.",
+        "hi": "विश्वविद्यालय स्तर: बाइनरी में दो की घात मिलाएं।",
+        "pt": "Desafio universitário: combine potências em base 2.",
+        "zh": "大学进阶：直接在二进制下合并 2 的幂。"
+      },
+      "bundle_path": "game_2048_binary/bundle.json",
+      "size_bytes": 197,
+      "size_label": "1 Ko"
+    },
+    {
+      "id": "wordle_primaire",
+      "engine": "wordle",
+      "version": "1.0.0",
+      "min_level_rank": 1,
+      "subject": "Vocabulaire",
+      "icon": "wordle",
+      "color": "#EC4899",
+      "base_points": 15,
+      "titles": {
+        "fr": "Mot du jour · École",
+        "en": "Word Guess · School",
+        "es": "Palabra del día · Escuela",
+        "de": "Wort-Rätsel · Schule",
+        "ar": "كلمة اليوم · مدرسة",
+        "hi": "आज का शब्द · स्कूल",
+        "pt": "Palavra do dia · Escola",
+        "zh": "每日猜词 · 校园"
+      },
+      "descriptions": {
+        "fr": "Devine le mot d’école caché en 6 essais grâce aux indices couleur.",
+        "en": "Guess the hidden school word in 6 tries using color clues.",
+        "es": "Adivina la palabra escolar oculta en 6 intentos.",
+        "de": "Errate das versteckte Schulwort in 6 Versuchen.",
+        "ar": "خمّن الكلمة المدرسية المخفية خلال 6 محاولات.",
+        "hi": "रंग संकेतों से 6 प्रयासों में स्कूल का शब्द खोजें।",
+        "pt": "Adivinhe a palavra escolar oculta em 6 tentativas.",
+        "zh": "根据颜色提示在 6 次内猜出隐藏词汇。"
+      },
+      "bundle_path": "wordle_primaire/bundle.json",
+      "size_bytes": 2059,
+      "size_label": "2 Ko"
+    },
+    {
+      "id": "wordle_sciences",
+      "engine": "wordle",
+      "version": "1.0.0",
+      "min_level_rank": 3,
+      "subject": "Sciences",
+      "icon": "science",
+      "color": "#F97316",
+      "base_points": 22,
+      "titles": {
+        "fr": "Mot du jour · Sciences",
+        "en": "Word Guess · Science",
+        "es": "Palabra del día · Ciencias",
+        "de": "Wort-Rätsel · Wissenschaft",
+        "ar": "كلمة اليوم · علوم",
+        "hi": "आज का शब्द · विज्ञान",
+        "pt": "Palavra do dia · Ciências",
+        "zh": "每日猜词 · 科学"
+      },
+      "descriptions": {
+        "fr": "Vocabulaire scientifique (physique, chimie, SVT, maths) à retrouver en 6 coups.",
+        "en": "Scientific vocabulary (physics, chemistry, biology, math) in 6 tries.",
+        "es": "Vocabulario científico para descubrir en 6 intentos.",
+        "de": "Wissenschaftliche Begriffe in 6 Versuchen erraten.",
+        "ar": "مفردات علمية في الفيزياء والكيمياء والأحياء خلال 6 محاولات.",
+        "hi": "6 प्रयासों में वैज्ञानिक शब्दावली खोजें।",
+        "pt": "Vocabulário científico para descobrir em 6 tentativas.",
+        "zh": "在 6 次尝试内猜出科学核心词汇。"
+      },
+      "bundle_path": "wordle_sciences/bundle.json",
+      "size_bytes": 2074,
+      "size_label": "2 Ko"
+    }
+  ]
+}
