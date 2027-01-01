@@ -1,0 +1,6 @@
+{
+  "id": "snake_powers",
+  "mode": "powers",
+  "max_number": 12,
+  "tick_ms": 235
+}

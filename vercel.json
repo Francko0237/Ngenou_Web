@@ -2,7 +2,7 @@
   "rewrites": [
     { "source": "/nouveautes", "destination": "/nouveautes.html" },
     { "source": "/confidentialite", "destination": "/confidentialite.html" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|games/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -45,6 +45,13 @@
       "source": "/(.*\\.wasm)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/games/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },
     {

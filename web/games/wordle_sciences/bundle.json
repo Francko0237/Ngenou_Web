@@ -1,0 +1,89 @@
+{
+  "id": "wordle_sciences",
+  "words_by_lang": {
+    "fr": [
+      {
+        "word": "ATOME",
+        "hint": "Unité de base de la matière."
+      },
+      {
+        "word": "FORCE",
+        "hint": "Grandeur mesurée en newton (N)."
+      },
+      {
+        "word": "ANGLE",
+        "hint": "Ouverture entre deux demi-droites."
+      },
+      {
+        "word": "CELLULE",
+        "hint": "Unité structurale des êtres vivants."
+      },
+      {
+        "word": "PROTON",
+        "hint": "Particule positive du noyau atomique."
+      },
+      {
+        "word": "ONDES",
+        "hint": "Propagation d’énergie sans transport de matière."
+      },
+      {
+        "word": "VECTEUR",
+        "hint": "Objet mathématique à norme, direction et sens."
+      },
+      {
+        "word": "MASSE",
+        "hint": "Quantité de matière mesurée en kilogrammes."
+      },
+      {
+        "word": "FLUIDE",
+        "hint": "Liquide ou gaz capable de s’écouler."
+      },
+      {
+        "word": "MATRICE",
+        "hint": "Tableau rectangulaire de nombres."
+      }
+    ],
+    "en": [
+      {
+        "word": "ATOMS",
+        "hint": "Basic building blocks of matter."
+      },
+      {
+        "word": "FORCE",
+        "hint": "Physical quantity measured in newtons."
+      },
+      {
+        "word": "ANGLE",
+        "hint": "Opening formed by two rays."
+      },
+      {
+        "word": "PROTON",
+        "hint": "Positively charged particle in a nucleus."
+      },
+      {
+        "word": "WAVES",
+        "hint": "Energy traveling without bulk matter transport."
+      },
+      {
+        "word": "VECTOR",
+        "hint": "Quantity with magnitude and direction."
+      },
+      {
+        "word": "MATRIX",
+        "hint": "Rectangular grid of numbers."
+      },
+      {
+        "word": "NEUTRON",
+        "hint": "Neutral particle inside the nucleus."
+      },
+      {
+        "word": "ENERGY",
+        "hint": "Capacity to do work, measured in joules."
+      },
+      {
+        "word": "OPTICS",
+        "hint": "Branch of physics studying light."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "snake_relatifs",
+  "mode": "relatifs",
+  "max_number": 18,
+  "tick_ms": 245
+}

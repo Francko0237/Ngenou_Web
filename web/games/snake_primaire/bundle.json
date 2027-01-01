@@ -1,0 +1,11 @@
+{
+  "id": "snake_primaire",
+  "mode": "arithmetic",
+  "ops": [
+    "+",
+    "-",
+    "*"
+  ],
+  "max_number": 12,
+  "tick_ms": 270
+}

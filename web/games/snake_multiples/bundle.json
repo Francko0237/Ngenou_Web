@@ -1,0 +1,6 @@
+{
+  "id": "snake_multiples",
+  "mode": "multiples",
+  "max_number": 12,
+  "tick_ms": 250
+}
