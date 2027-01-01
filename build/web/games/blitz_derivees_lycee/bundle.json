@@ -1,0 +1,106 @@
+{
+  "id": "blitz_derivees_lycee",
+  "mode": "custom",
+  "questions": [
+    {
+      "prompt": "f(x) = x² → f'(x) = ?",
+      "answer": "2x",
+      "options": [
+        "2x",
+        "x",
+        "x²",
+        "2"
+      ]
+    },
+    {
+      "prompt": "f(x) = x³ → f'(x) = ?",
+      "answer": "3x²",
+      "options": [
+        "3x²",
+        "x²",
+        "3x",
+        "2x³"
+      ]
+    },
+    {
+      "prompt": "f(x) = sin(x) → f'(x) = ?",
+      "answer": "cos(x)",
+      "options": [
+        "cos(x)",
+        "−cos(x)",
+        "−sin(x)",
+        "1"
+      ]
+    },
+    {
+      "prompt": "f(x) = cos(x) → f'(x) = ?",
+      "answer": "−sin(x)",
+      "options": [
+        "−sin(x)",
+        "sin(x)",
+        "−cos(x)",
+        "0"
+      ]
+    },
+    {
+      "prompt": "f(x) = eˣ → f'(x) = ?",
+      "answer": "eˣ",
+      "options": [
+        "eˣ",
+        "x·eˣ",
+        "ln(x)",
+        "1"
+      ]
+    },
+    {
+      "prompt": "f(x) = ln(x) → f'(x) = ?",
+      "answer": "1/x",
+      "options": [
+        "1/x",
+        "ln(x)",
+        "eˣ",
+        "−1/x²"
+      ]
+    },
+    {
+      "prompt": "f(x) = 5x + 7 → f'(x) = ?",
+      "answer": "5",
+      "options": [
+        "5",
+        "5x",
+        "7",
+        "12"
+      ]
+    },
+    {
+      "prompt": "f(x) = 1/x → f'(x) = ?",
+      "answer": "−1/x²",
+      "options": [
+        "−1/x²",
+        "1/x²",
+        "ln(x)",
+        "−1/x"
+      ]
+    },
+    {
+      "prompt": "cos(0) = ?",
+      "answer": "1",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "√2/2"
+      ]
+    },
+    {
+      "prompt": "sin(π/2) = ?",
+      "answer": "1",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "1/2"
+      ]
+    }
+  ]
+}
