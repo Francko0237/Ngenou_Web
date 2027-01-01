@@ -1,0 +1,45 @@
+{
+  "id": "memory_elements",
+  "pairs": [
+    [
+      "H",
+      "Hydrogène"
+    ],
+    [
+      "O",
+      "Oxygène"
+    ],
+    [
+      "C",
+      "Carbone"
+    ],
+    [
+      "N",
+      "Azote"
+    ],
+    [
+      "Fe",
+      "Fer"
+    ],
+    [
+      "Au",
+      "Or"
+    ],
+    [
+      "Ag",
+      "Argent"
+    ],
+    [
+      "Na",
+      "Sodium"
+    ],
+    [
+      "Cl",
+      "Chlore"
+    ],
+    [
+      "Cu",
+      "Cuivre"
+    ]
+  ]
+}

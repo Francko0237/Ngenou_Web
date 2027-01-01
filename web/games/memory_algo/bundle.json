@@ -1,0 +1,37 @@
+{
+  "id": "memory_algo",
+  "pairs": [
+    [
+      "O(1)",
+      "Constante"
+    ],
+    [
+      "O(log n)",
+      "Dichotomie"
+    ],
+    [
+      "O(n)",
+      "Linéaire"
+    ],
+    [
+      "LIFO",
+      "Pile (Stack)"
+    ],
+    [
+      "FIFO",
+      "File (Queue)"
+    ],
+    [
+      "TCP",
+      "Connexion fiable"
+    ],
+    [
+      "UDP",
+      "Sans connexion"
+    ],
+    [
+      "RAM",
+      "Mémoire vive"
+    ]
+  ]
+}
