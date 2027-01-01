@@ -1,6 +1,6 @@
 # Ngenou
 
-> Ngenou (v2.5.0) est une application d'étude tout-en-un multilingue (8 langues : français, anglais, espagnol, allemand, arabe RTL, hindi, portugais, chinois simplifié) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Progresse · Maîtrise ».
+> Ngenou (v2.5.1) est une application d'étude tout-en-un multilingue (8 langues : français, anglais, espagnol, allemand, arabe RTL, hindi, portugais, chinois simplifié) pour élèves et étudiants du primaire à l'université, disponible sur Android, Windows et Linux. Slogan : « Apprends · Progresse · Maîtrise ».
 
 Ngenou est édité par **Yamga Mokube Franck Daniel**. Site officiel : https://www.ngenou.top/. Contact : `support@ngenou.top`.
 
